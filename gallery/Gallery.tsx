@@ -46,6 +46,7 @@ import {
   SkeletonRows,
   SkeletonTableRows,
   SplitButton,
+  Table,
   ThemeToggle,
   Toast,
   Tooltip,
@@ -53,6 +54,7 @@ import {
   useThemeSync,
   useToast,
   Workspace,
+  type TableColumn,
   type ThemeChoice,
 } from '../src';
 
@@ -664,6 +666,53 @@ export function Gallery() {
         </div>
       </Section>
       <Section
+        title="Table"
+        note="A native table, named by a caption. Sortable headers say which column sorts and which way. The actions column is named for screen readers only. Empty, loading and error replace the body with the product's own words. On a narrow screen the table scrolls inside its own region."
+      >
+        <Table
+          label="Sessions"
+          columns={SESSION_COLUMNS}
+          rows={SESSIONS}
+          rowKey={(s) => s.id}
+          defaultSort={{ key: 'seen', direction: 'descending' }}
+          empty="No sessions."
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="min-w-0">
+            <p className="mb-1.5 text-xs text-subtle">Empty</p>
+            <Table label="Sessions, empty" columns={SESSION_COLUMNS} rows={[]} rowKey={(s) => s.id} empty="Nobody is signed in." />
+          </div>
+          <div className="min-w-0">
+            <p className="mb-1.5 text-xs text-subtle">Loading</p>
+            <Table label="Sessions, loading" columns={SESSION_COLUMNS} rows={[]} rowKey={(s) => s.id} empty="" loading />
+          </div>
+          <div className="min-w-0">
+            <p className="mb-1.5 text-xs text-subtle">Error</p>
+            <Table
+              label="Sessions, error"
+              columns={SESSION_COLUMNS}
+              rows={[]}
+              rowKey={(s) => s.id}
+              empty=""
+              error={
+                <span className="inline-flex items-center gap-3">
+                  Sessions could not be loaded.
+                  <Button size="sm" variant="secondary">
+                    Try again
+                  </Button>
+                </span>
+              }
+            />
+          </div>
+        </div>
+        <div>
+          <p className="mb-1.5 text-xs text-subtle">At 320px: the table scrolls, the page does not</p>
+          <div className="w-[320px] max-w-full rounded-field border border-border">
+            <Table label="Sessions, narrow" columns={SESSION_COLUMNS} rows={SESSIONS} rowKey={(s) => s.id} empty="" />
+          </div>
+        </div>
+      </Section>
+      <Section
         title="Skeletons"
         note="The shape of what is coming, not the word Loading. Each one mirrors the layout it stands in, and none of them appears before the wait passes 300ms."
       >
@@ -697,6 +746,36 @@ export function Gallery() {
     </div>
   );
 }
+
+interface SessionRow {
+  readonly id: string;
+  readonly device: string;
+  readonly started: string;
+  readonly seen: string;
+}
+
+const SESSIONS: SessionRow[] = [
+  { id: 'laptop', device: 'Laptop', started: '2026-12-05 09:12', seen: '2026-12-05 15:40' },
+  { id: 'phone', device: 'Phone', started: '2026-12-05 14:03', seen: '2026-12-05 14:20' },
+  { id: 'tablet', device: 'Tablet', started: '2026-12-04 21:47', seen: '2026-12-04 22:05' },
+];
+
+const SESSION_COLUMNS: TableColumn<SessionRow>[] = [
+  { key: 'device', header: 'Device', cell: (s) => s.device, rowHeader: true, sort: (a, b) => a.device.localeCompare(b.device) },
+  { key: 'started', header: 'Started', cell: (s) => s.started, sort: (a, b) => a.started.localeCompare(b.started) },
+  { key: 'seen', header: 'Last active', cell: (s) => s.seen, sort: (a, b) => a.seen.localeCompare(b.seen) },
+  {
+    key: 'actions',
+    header: 'Actions',
+    headerHidden: true,
+    align: 'end',
+    cell: (s) => (
+      <IconButton label={`End session on ${s.device}`}>
+        <Trash2 className="h-4 w-4" aria-hidden />
+      </IconButton>
+    ),
+  },
+];
 
 function Section({
   title,

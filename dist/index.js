@@ -14,6 +14,7 @@ export * from './Kbd';
 export * from './Page';
 export * from './Person';
 export * from './Skeleton';
+export * from './Table';
 export * from './SplitButton';
 export * from './Toast';
 export * from './Tooltip';
