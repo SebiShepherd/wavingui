@@ -38,6 +38,11 @@ interface AccountMenuProps {
   /** The groups above sign-out, divided by a rule. Leave out a group with nothing to choose. */
   readonly groups: readonly AccountMenuGroup[];
   readonly onSignOut: () => void;
+  /**
+   * Stands in the circle instead of the initials, e.g. a person glyph in a
+   * product with one operator, where a letter names nobody (WavingPanel#24).
+   */
+  readonly glyph?: ReactNode;
   /** The rail is icon-only; the trigger is then the face alone and the menu opens over the content beside it. */
   readonly collapsed?: boolean;
   /** Gallery only: render the menu open so its states can be reviewed. */
@@ -62,6 +67,7 @@ interface AccountMenuProps {
  */
 export function AccountMenu({
   person,
+  glyph,
   context,
   groups,
   onSignOut,
@@ -125,7 +131,9 @@ export function AccountMenu({
         open ? 'bg-surface-raised' : ''
       }`}
     >
-      <Avatar name={name} initials={personInitials(person, L.signedIn)} imageUrl={person.imageUrl} tone="accent" />
+      <Avatar name={name} initials={personInitials(person, L.signedIn)} imageUrl={person.imageUrl} tone="accent">
+        {glyph}
+      </Avatar>
       {!collapsed && (
         <>
           <span className="min-w-0 flex-1">
@@ -164,8 +172,9 @@ export function AccountMenu({
         >
           <div ref={menuRef} role="menu" aria-label={L.account} onKeyDown={onMenuKeyDown}>
             {/* Only when collapsed: a menu that acts on an account should name
-                it, but the expanded trigger already does. */}
-            {collapsed && <p className="truncate px-2.5 py-1.5 text-xs text-subtle">{email || L.signedIn}</p>}
+                it, but the expanded trigger already does. Without an address,
+                the context names it ("signed in with Laptop"). */}
+            {collapsed && <p className="truncate px-2.5 py-1.5 text-xs text-subtle">{email || context || L.signedIn}</p>}
             {visibleGroups.map((group, g) => (
               <Fragment key={g}>
                 {group.label && (
