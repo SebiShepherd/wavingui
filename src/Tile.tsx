@@ -22,7 +22,7 @@ export interface TileProps {
   readonly title: string;
   /** A 20px glyph, decorative: `<Mail className="h-5 w-5" aria-hidden />`. */
   readonly icon?: ReactNode;
-  /** One line; longer text is cut with an ellipsis. Also takes a search snippet. */
+  /** Up to two lines, then an ellipsis. Also takes a search snippet. */
   readonly description?: ReactNode;
   /** Quiet, after the description: a group, a date. */
   readonly meta?: ReactNode;
@@ -51,7 +51,7 @@ export function Tile({ href, title, icon, description, meta, layout = 'tile' }: 
         >
           {title}
         </Link>
-        {description && <p className={`mt-0.5 text-sm text-muted [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg ${stacked ? 'truncate' : 'line-clamp-2'}`}>{description}</p>}
+        {description && <p className={`mt-0.5 text-sm text-muted [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg line-clamp-2`}>{description}</p>}
         {meta && <p className="mt-1 text-xs text-subtle">{meta}</p>}
       </div>
     </div>

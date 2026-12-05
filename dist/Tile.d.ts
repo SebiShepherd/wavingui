@@ -19,7 +19,7 @@ export interface TileProps {
     readonly title: string;
     /** A 20px glyph, decorative: `<Mail className="h-5 w-5" aria-hidden />`. */
     readonly icon?: ReactNode;
-    /** One line; longer text is cut with an ellipsis. Also takes a search snippet. */
+    /** Up to two lines, then an ellipsis. Also takes a search snippet. */
     readonly description?: ReactNode;
     /** Quiet, after the description: a group, a date. */
     readonly meta?: ReactNode;
