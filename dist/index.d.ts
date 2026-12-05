@@ -19,6 +19,7 @@ export * from './Prose';
 export * from './SettingsCard';
 export * from './Skeleton';
 export * from './Table';
+export * from './Tile';
 export * from './SplitButton';
 export * from './Toast';
 export * from './Tooltip';
