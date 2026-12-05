@@ -20,7 +20,7 @@ Every row traces to the research list "What the first version must have".
 | TB4 | Sortable columns: a button in the header, `aria-sort` only on the sorted column, a visible direction mark, a default sort. Sorting is done by the kit on the rows it is given. | must-have 4 |
 | TB5 | A column whose header is read but not shown, for row actions. Actions are the product's own controls. | must-have 5 |
 | TB6 | Empty, loading and error states that replace the table body; the product supplies the words, so it can tell "nothing yet" from "no results". Loading shows rows shaped like the table after the kit's usual delay. | must-haves 6 to 8 |
-| TB7 | Column alignment to the start or the end, and wrapping before truncation. | must-have 9 |
+| TB7 | Column alignment to the start or the end. Cells keep their value whole by default and the table scrolls instead; a column marked for free text wraps, and nothing truncates. | must-have 9; keeping dates and hostnames whole is this kit's own choice, after a date broke at its hyphen at 320px |
 
 ## Not in the first version
 
