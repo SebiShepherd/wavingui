@@ -6,6 +6,9 @@ import {
   Check,
   Gauge,
   Home,
+  KeyRound,
+  Laptop,
+  Pencil,
   Plus,
   Search,
   Settings,
@@ -16,6 +19,8 @@ import {
 import wavingeye from '@wavingeye/brand/wavingeye/paths.json';
 import {
   ActionBar,
+  AUTH_CARD,
+  AuthShell,
   Avatar,
   AvatarSelector,
   Badge,
@@ -39,8 +44,11 @@ import {
   PageHeader,
   Person,
   Rail,
+  Row,
+  RowList,
   SEARCH_INPUT,
   SEARCH_PILL,
+  SettingsCard,
   SkeletonCards,
   SkeletonLines,
   SkeletonRows,
@@ -663,6 +671,122 @@ export function Gallery() {
         <div>
           <Overline>Overline</Overline>
           <p className="mt-1.5 text-sm text-fg">The label over a group of fields or tags.</p>
+        </div>
+      </Section>
+      <Section
+        title="Settings cards and rows"
+        note="A card with icon, title and description, and the framed list of things the account holds. The own session carries the This device badge and no action; every other session offers Sign out. A passkey shows its reach and its date, with rename and remove. A row being renamed is replaced by its form. A card without an icon sets its description closer."
+      >
+        <div className="space-y-4 rounded-field bg-bg p-4">
+          <SettingsCard
+            icon={<Laptop className="h-4 w-4 text-accent" aria-hidden />}
+            title="Where you are signed in"
+            description="Every session this account holds. End one you do not recognise, or end all of them, including this one."
+          >
+            <RowList label="Your sessions">
+              <Row
+                primary="Linux"
+                secondary="Firefox"
+                badges={<Badge tone="accent">This device</Badge>}
+                detail="203.0.113.7 · last active just now"
+              />
+              <Row
+                primary="iPhone"
+                secondary="Safari"
+                detail="198.51.100.24 · last active 2 hours ago"
+                action={
+                  <Button type="button" size="sm" variant="ghost">
+                    Sign out
+                  </Button>
+                }
+              />
+              <Row
+                primary="curl"
+                secondary=""
+                badges={<Badge tone="neutral">Not a browser</Badge>}
+                detail="No address recorded · last active yesterday"
+                action={
+                  <Button type="button" size="sm" variant="ghost">
+                    Sign out
+                  </Button>
+                }
+              />
+            </RowList>
+          </SettingsCard>
+          <SettingsCard
+            icon={<KeyRound className="h-4 w-4 text-accent" aria-hidden />}
+            title="Passkeys"
+            description="Sign in with the device instead of a password. Each one is created on a device and may be synced by its keychain to the others."
+          >
+            <RowList label="Your passkeys">
+              <Row
+                primary="Work laptop"
+                detail="Synced across devices · added 3 Dec 2026"
+                action={
+                  <div className="flex items-center gap-1">
+                    <Button type="button" size="sm" variant="ghost" aria-label="Rename Work laptop">
+                      <Pencil className="h-4 w-4" aria-hidden />
+                    </Button>
+                    <Button type="button" size="sm" variant="ghost" aria-label="Remove Work laptop">
+                      <Trash2 className="h-4 w-4" aria-hidden />
+                    </Button>
+                  </div>
+                }
+              />
+              <Row primary="Security key">
+                <form className="flex min-w-0 flex-1 items-center gap-2" onSubmit={(e) => e.preventDefault()}>
+                  <label htmlFor="galleryPasskeyName" className="sr-only">
+                    Passkey name
+                  </label>
+                  <input id="galleryPasskeyName" defaultValue="Security key" className={`${FIELD_INPUT} h-8 max-w-xs`} />
+                  <Button type="submit" size="sm" variant="primary">
+                    Save
+                  </Button>
+                  <Button type="button" size="sm" variant="ghost">
+                    Cancel
+                  </Button>
+                </form>
+              </Row>
+            </RowList>
+          </SettingsCard>
+          <SettingsCard title="Your password" description="Changing it asks for the current one first.">
+            <p className="mt-4 text-sm text-muted">The form sits here.</p>
+          </SettingsCard>
+        </div>
+      </Section>
+      <Section
+        title="Auth frame"
+        note="The frame every screen outside the app wears: the product's mark and wordmark, the card the form sits in, one line at the foot. It fills the viewport, as it does in the product."
+      >
+        <div className="overflow-hidden rounded-field border border-border">
+          <AuthShell mark={wavingeye.mark} wordmark="WAVINGEYE" foot="The line the product puts at the foot.">
+            <form className={AUTH_CARD} onSubmit={(e) => e.preventDefault()}>
+              <div className="space-y-1.5">
+                <label htmlFor="galleryEmail" className="text-[13.5px] text-muted">
+                  Email
+                </label>
+                <input id="galleryEmail" type="email" placeholder="you@company.com" className={`h-[42px] ${FIELD_INPUT}`} />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="galleryPassword" className="text-[13.5px] text-muted">
+                  Password
+                </label>
+                <input id="galleryPassword" type="password" placeholder="••••••••" className={`h-[42px] ${FIELD_INPUT}`} />
+              </div>
+              <Button type="submit" variant="primary" className="h-[42px] w-full text-sm">
+                Sign in
+              </Button>
+              <div className="flex items-center gap-3 text-xs text-subtle">
+                <span className="h-px flex-1 bg-border" />
+                or
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              <Button type="button" className="h-[42px] w-full text-sm">
+                <KeyRound className="h-4 w-4" aria-hidden />
+                Sign in with a passkey
+              </Button>
+            </form>
+          </AuthShell>
         </div>
       </Section>
       <Section

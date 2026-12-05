@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react';
+import { type MarkPath } from './BrandMark';
+/**
+ * The frame every screen outside the app wears: the mark, the card, the line at
+ * the foot. Sign-in, asking for a reset link, and choosing a new password are
+ * three steps of one errand, and a person walking them should not feel handed
+ * between three products.
+ *
+ * Lifted unchanged from Hikaru's `apps/web/src/app/auth/AuthShell.tsx`
+ * (wavingui#10, spec 0003). Only what Hikaru hardcoded about itself became a
+ * prop: the mark, the wordmark and the line at the foot.
+ */
+interface AuthShellProps {
+    /** The product's mark, from `@wavingeye/brand/<product>/paths.json`. */
+    readonly mark: MarkPath;
+    /** The product's name as it is set beside the mark, e.g. "HIKARU". */
+    readonly wordmark: string;
+    /** The one line under the card. */
+    readonly foot: ReactNode;
+    readonly children: ReactNode;
+}
+export declare function AuthShell({ mark, wordmark, foot, children }: AuthShellProps): import("react").JSX.Element;
+/** The card the forms sit in, so every step has one edge and one shadow. */
+export declare const AUTH_CARD = "space-y-4 rounded-[18px] border border-border bg-surface p-6 shadow-card";
+export {};
