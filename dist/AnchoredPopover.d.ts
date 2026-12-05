@@ -8,6 +8,12 @@ interface AnchoredPopoverProps {
     /** Accessible name for the panel, where it needs one of its own. */
     readonly label?: string;
     readonly className?: string;
+    /**
+     * The side to prefer. It flips when that side cannot hold the panel and the
+     * other has more room. `above` is for a trigger that sits at the foot of
+     * something, as the account menu does at the foot of the rail.
+     */
+    readonly side?: 'below' | 'above';
 }
-export declare function AnchoredPopover({ anchorRef, onDismiss, children, label, className, }: AnchoredPopoverProps): import("react").ReactPortal;
+export declare function AnchoredPopover({ anchorRef, onDismiss, children, label, className, side, }: AnchoredPopoverProps): import("react").ReactPortal;
 export {};

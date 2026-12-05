@@ -16,6 +16,10 @@ export const ENGLISH = {
     navigation: 'Navigation',
     comingSoon: (label) => `${label}, coming soon`,
     switchTheme: (to) => `Switch to the ${to} theme`,
+    account: 'Account',
+    accountOf: (email) => `Account: ${email}`,
+    signedIn: 'Signed in',
+    signOut: 'Sign out',
 };
 const LabelsContext = createContext(ENGLISH);
 export function LabelsProvider({ labels, children, }) {

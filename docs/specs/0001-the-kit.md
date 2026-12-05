@@ -221,7 +221,8 @@ Each is checkable on the running gallery or in a consumer without reading code.
   every screen of every consumer, so they get their own packet after the move.
 - **An i18n library.** Label props cover every current need.
 - **Domain components** (tag colours, related records, module icon map,
-  notifications feed, account menu): they stay in Hikaru.
+  notifications feed): they stay in Hikaru. The account menu left this list
+  with the decision of 2026-12-05 above (spec 0004).
 - **Native toolkits (GTK, Qt) and React Native.** A native product would take the
   tokens only.
 

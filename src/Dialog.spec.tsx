@@ -47,4 +47,11 @@ describe('Dialog', () => {
     render(<ConfirmDialog title="Delete?" body="Gone for good." confirmLabel="Delete" destructive onConfirm={() => undefined} onCancel={() => undefined} />);
     expect(document.activeElement?.textContent).toBe('Cancel');
   });
+
+  it('draws the destructive confirm as a solid danger action (wavingui#16)', () => {
+    render(<ConfirmDialog title="Delete?" body="Gone for good." confirmLabel="Delete" destructive onConfirm={() => undefined} onCancel={() => undefined} />);
+    const confirm = screen.getByRole('button', { name: 'Delete' });
+    expect(confirm.className).toContain('bg-danger ');
+    expect(confirm.className).not.toContain('bg-danger-wash');
+  });
 });
