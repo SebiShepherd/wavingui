@@ -46,6 +46,7 @@ import {
   Overline,
   PageHeader,
   Person,
+  Prose,
   Rail,
   Row,
   RowList,
@@ -255,6 +256,10 @@ export function Gallery() {
             <Plus className="h-[18px] w-[18px]" aria-hidden />
           </IconButton>
         </div>
+      </Section>
+
+      <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">
+        <Prose html={PROSE_SAMPLE} />
       </Section>
 
       <Section title="Confirm dialog" note="Only for what cannot be undone; everything else gets an undo toast.">
@@ -938,6 +943,19 @@ const ACCOUNT_GROUPS = [
     ],
   },
 ];
+
+const PROSE_SAMPLE = `<h2>Check the state</h2>
+<p>Run this on the server. A healthy answer lists one snapshot per night; the newest is from <code>03:00</code> today.</p>
+<pre><code>sudo restic -r /srv/backup snapshots --latest 3
+sudo systemctl status vps-backup.timer
+</code></pre>
+<h3>Where it lives</h3>
+<table><thead><tr><th>What</th><th>Path</th></tr></thead><tbody>
+<tr><td>Script</td><td><code>/opt/infra/backup/vps-backup.sh</code></td></tr>
+<tr><td>Password</td><td><code>/root/.restic-password</code></td></tr>
+</tbody></table>
+<ul><li>Backups run nightly.</li><li>A failure sends a notification.</li></ul>
+<ol><li>Open the tunnel.</li><li>Sign in over SSH.</li></ol>`;
 
 const ORGANISATIONS = {
   label: 'Organizations',

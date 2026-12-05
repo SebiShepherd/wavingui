@@ -30,6 +30,10 @@ export interface Labels {
   /** Who the menu acts on, when there is neither a name nor an address. */
   readonly signedIn: string;
   readonly signOut: string;
+  /** The copy button on a code block in `Prose`, and what it announces. */
+  readonly copyCode: string;
+  readonly copied: string;
+  readonly notCopied: string;
 }
 
 export const ENGLISH: Labels = {
@@ -52,6 +56,9 @@ export const ENGLISH: Labels = {
   accountOf: (email) => `Account: ${email}`,
   signedIn: 'Signed in',
   signOut: 'Sign out',
+  copyCode: 'Copy code',
+  copied: 'Copied',
+  notCopied: 'Could not copy',
 };
 
 const LabelsContext = createContext<Labels>(ENGLISH);
