@@ -35,7 +35,7 @@ export function Tile({ href, title, icon, description, meta, layout = 'tile' }: 
   const stacked = layout === 'tile';
   return (
     <div
-      className={`relative flex items-start gap-3 p-4 transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent ${CARD} ${
+      className={`relative flex h-full items-start gap-3 p-4 transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent ${CARD} ${
         stacked ? 'sm:flex-col sm:gap-2.5 sm:p-5' : ''
       }`}
     >
