@@ -16,6 +16,33 @@ fonts, primitives, templates, the rules that bound them, and the machinery that
 proves them. It does not own what a screen is for. UX and product decisions
 stay with each product.
 
+## What every product with accounts shares (decided 2026-12-05)
+
+The line above, the kit owns what a screen is made of and not what it is for,
+left a grey zone: blocks that are not one product's business but that every
+product with sign-in needs. Hikaru built them outside its `ui/` folder
+(`auth/AuthShell.tsx`, `shell/AccountMenu.tsx`, the sessions and passkeys of
+`settings/platform/SecuritySection.tsx`), the first extraction of the kit took
+only `ui/`, and WavingPanel then built its own versions of the same things.
+
+Sponsor decision of 2026-12-05 (in the WavingPanel build session, see #9):
+one pattern for the same process in every app. So:
+
+- **A product with accounts takes these from the kit and does not build its
+  own:** the frame of every screen outside the app (sign-in, recovery, reset),
+  the account menu with sign-out, and the rows that show where one is signed
+  in and with which passkeys. A product needing something the kit version
+  lacks extends the kit, it does not fork the block.
+- **Where one product already has the block, it moves into the kit as that
+  product has it** (#10, #11 from Hikaru, #9 next); the second product does
+  not get a second design.
+- **Exception: products without accounts.** KnowYourLimit has no account, no
+  server and no sign-in ("No account, no telemetry, no server", its README),
+  so none of these blocks applies to it. Such a product uses the rest of the
+  kit and simply has no sign-in screens.
+- **Before building any shared interaction in a product** (account, sign-out,
+  navigation, settings, confirmations), look in the kit and in Hikaru first.
+
 ## Where it sits
 
 ```
