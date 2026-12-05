@@ -66,3 +66,12 @@ heading anchors, and editing. WavingPanel adopts `Prose` in its packet 0005.
 - W3C, Understanding 1.4.8 Visual Presentation: https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html, read 2026-12-05
 - W3C, Understanding 1.4.10 Reflow: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html, read 2026-12-05
 - W3C, Understanding 4.1.3 Status Messages: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html, read 2026-12-05
+
+## Changed in v0.5.2
+
+A long path in a table cell wraps at any character instead of staying on one
+line. On one line it was cut at the column edge with no visible sign that the
+table scrolls (WavingPanel evaluator run mxaw0ne2, a 70 character Compose
+path); a wrapped path stays whole and readable, which WCAG 1.4.10 prefers to
+scrolling wherever the content allows it.
+
