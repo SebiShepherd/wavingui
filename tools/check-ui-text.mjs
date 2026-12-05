@@ -60,6 +60,12 @@ const SPOKEN_ATTRIBUTES = new Set([
   'hint',
   'emptyMessage',
   'subject',
+  // The kit's own props that carry copy: AuthShell, SettingsCard, Row.
+  'wordmark',
+  'foot',
+  'primary',
+  'secondary',
+  'detail',
 ]);
 
 /**

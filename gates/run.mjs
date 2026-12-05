@@ -7,6 +7,7 @@ const GATES = [
   ['node', ['gates/check-palette.mjs']],
   ['node', ['gates/check-dist.mjs']],
   ['node', ['tools/check-ui-text.mjs']],
+  ['node', ['gates/check-prose.mjs']],
 ];
 
 for (const [command, args] of GATES) {

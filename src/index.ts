@@ -1,5 +1,6 @@
 export * from './ActionBar';
 export * from './AnchoredPopover';
+export * from './AuthShell';
 export * from './Avatar';
 export * from './Badge';
 export * from './BrandMark';
@@ -13,6 +14,7 @@ export * from './HexColorPicker';
 export * from './Kbd';
 export * from './Page';
 export * from './Person';
+export * from './SettingsCard';
 export * from './Skeleton';
 export * from './Table';
 export * from './SplitButton';
