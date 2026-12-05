@@ -17,7 +17,7 @@ import { Tooltip } from './Tooltip';
  * so the last strip of the app sits below the fold with no way to reach it.
  */
 export function AppFrame({ rail, bar, children, }) {
-    return (_jsxs("div", { className: "flex h-dvh overflow-hidden bg-bg text-fg", children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "min-h-0 flex-1 overflow-hidden", children: children })] })] }));
+    return (_jsxs("div", { className: "flex h-dvh overflow-hidden bg-bg text-fg", children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "relative min-h-0 flex-1 overflow-hidden", children: children })] })] }));
 }
 /** The global bar's frame: one height, one surface. Its contents are the product's. */
 export function TopBar({ children }) {
