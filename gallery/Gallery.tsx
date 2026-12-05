@@ -261,19 +261,6 @@ export function Gallery() {
         </div>
       </Section>
 
-      <Section title="Tiles" note="Entry points to pages: the whole tile is the link. Rows below sm; the row layout at every width for search hits.">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Tile href="#mail" title="Mail" icon={<Mail className="h-5 w-5" />} description="Mailboxes, aliases and forwards" />
-          <Tile href="#sites" title="Sites and Caddy" icon={<Globe className="h-5 w-5" />} description="Static sites, certificates and the proxy in front of them" />
-          <Tile href="#backup" title="Backup" icon={<Archive className="h-5 w-5" />} description="Nightly restic run to the NAS" />
-        </div>
-        <Tile href="#backup" layout="row" title="Backup" icon={<Archive className="h-5 w-5" />} meta="Security and care" description={<>… check that the last <mark>backup</mark> ran: read the newest line of the log …</>} />
-      </Section>
-
-      <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">
-        <Prose html={PROSE_SAMPLE} />
-      </Section>
-
       <Section title="Confirm dialog" note="Only for what cannot be undone; everything else gets an undo toast.">
         <div className="flex flex-wrap items-center gap-6">
           <Button variant="danger" onClick={() => setConfirming(true)}>
@@ -904,6 +891,19 @@ export function Gallery() {
             </Card>
           </div>
         </div>
+      </Section>
+
+      <Section title="Tiles" note="Entry points to pages: the whole tile is the link. Rows below sm; the row layout at every width for search hits.">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Tile href="#mail" title="Mail" icon={<Mail className="h-5 w-5" />} description="Mailboxes, aliases and forwards" />
+          <Tile href="#sites" title="Sites and Caddy" icon={<Globe className="h-5 w-5" />} description="Static sites, certificates and the proxy in front of them" />
+          <Tile href="#backup" title="Backup" icon={<Archive className="h-5 w-5" />} description="Nightly restic run to the NAS" />
+        </div>
+        <Tile href="#backup" layout="row" title="Backup" icon={<Archive className="h-5 w-5" />} meta="Security and care" description={<>… check that the last <mark>backup</mark> ran: read the newest line of the log …</>} />
+      </Section>
+
+      <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">
+        <Prose html={PROSE_SAMPLE} />
       </Section>
     </div>
   );
