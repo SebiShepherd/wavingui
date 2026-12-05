@@ -75,3 +75,13 @@ table scrolls (WavingPanel evaluator run mxaw0ne2, a 70 character Compose
 path); a wrapped path stays whole and readable, which WCAG 1.4.10 prefers to
 scrolling wherever the content allows it.
 
+## Changed in v0.5.3
+
+`AppFrame`'s main area is positioned (`relative`). `Prose` announces copies in
+a visually hidden live region, which is absolutely placed; with no positioned
+ancestor it hung off the page at its place below a long text, so the whole
+document grew to the text's height and scrolled with the rail, behind a second
+scrollbar (WavingPanel acceptance of packet 0005, measured 3709px against a
+900px window). The fix sits in the frame, so every such element in every
+product is held, not only this one.
+

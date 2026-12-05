@@ -31,7 +31,11 @@ export function AppFrame({
       {rail}
       <div className="flex min-w-0 flex-1 flex-col">
         {bar}
-        <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
+        {/* relative: an absolutely placed child without a positioned ancestor of its
+            own (a visually hidden live region, say) is held here. Without it, it
+            hangs off the page at its place in the content, and a long page makes
+            the whole document scroll, rail and all, with a second scrollbar. */}
+        <main className="relative min-h-0 flex-1 overflow-hidden">{children}</main>
       </div>
     </div>
   );
