@@ -34,5 +34,13 @@ interface RowProps {
     /** Replaces the labels and the action, for a row being edited in place. */
     readonly children?: ReactNode;
 }
+/**
+ * On a phone the labels wrap as whole words onto further lines instead of one
+ * label folding into a column beside the others, and the action holds the top
+ * of the row rather than floating in the middle of a taller one (wavingui#17).
+ * From a list 384px wide (`@sm`, a container query on `RowList`) the row is
+ * Hikaru's: one line, everything centred. The list's width decides rather than
+ * the window's, because a narrow column on a wide screen is the same case.
+ */
 export declare function Row({ primary, secondary, badges, detail, action, children }: RowProps): import("react").JSX.Element;
 export {};

@@ -1,3 +1,4 @@
+export * from './AccountMenu';
 export * from './ActionBar';
 export * from './AnchoredPopover';
 export * from './AuthShell';

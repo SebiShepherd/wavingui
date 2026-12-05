@@ -51,6 +51,12 @@ interface AnchoredPopoverProps {
   /** Accessible name for the panel, where it needs one of its own. */
   readonly label?: string;
   readonly className?: string;
+  /**
+   * The side to prefer. It flips when that side cannot hold the panel and the
+   * other has more room. `above` is for a trigger that sits at the foot of
+   * something, as the account menu does at the foot of the rail.
+   */
+  readonly side?: 'below' | 'above';
 }
 
 export function AnchoredPopover({
@@ -59,6 +65,7 @@ export function AnchoredPopover({
   children,
   label,
   className = '',
+  side = 'below',
 }: AnchoredPopoverProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   // Nothing is drawn until the first measurement, so the panel never appears at
@@ -75,7 +82,8 @@ export function AnchoredPopover({
 
     const below = window.innerHeight - rect.bottom - MARGIN;
     const above = rect.top - MARGIN;
-    const flip = height > below && above > below;
+    const flip = side === 'below' ? height > below && above > below : height > above && below > above;
+    const up = (side === 'above') !== flip;
 
     // Held inside the viewport horizontally: a menu on a right-hand column
     // would otherwise hang off the edge of the window.
@@ -86,11 +94,11 @@ export function AnchoredPopover({
     );
     const left = Math.max(MARGIN, Math.min(rect.left, window.innerWidth - panelWidth - MARGIN));
     setBox({
-      top: flip ? Math.max(MARGIN, rect.top - height - GAP) : rect.bottom + GAP,
+      top: up ? Math.max(MARGIN, rect.top - height - GAP) : rect.bottom + GAP,
       left,
       width: panelWidth,
     });
-  }, [anchorRef]);
+  }, [anchorRef, side]);
 
   useLayoutEffect(() => {
     place();

@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Archive,
   Bell,
+  Building2,
   Check,
   Gauge,
   Home,
@@ -15,9 +16,11 @@ import {
   ShieldCheck,
   Tag,
   Trash2,
+  UserCog,
 } from 'lucide-react';
 import wavingeye from '@wavingeye/brand/wavingeye/paths.json';
 import {
+  AccountMenu,
   ActionBar,
   AUTH_CARD,
   AuthShell,
@@ -165,6 +168,47 @@ export function Gallery() {
         </div>
       </Section>
 
+      <Section
+        title="Account menu"
+        note="Identity at the foot of the rail, and the menu that acts on it: the product's items, then sign-out, labelled. Collapsed, the trigger is the face alone and the menu opens over the content beside the rail, naming the account at its top. Expanded, it opens above the trigger at the trigger's width. With more than one organisation, the switch is a group of checked items and the chevrons become the switcher's pair."
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="space-y-2">
+            <p className="text-sm text-muted">Closed, expanded and collapsed:</p>
+            <div className="flex h-80 overflow-hidden rounded-field border border-border">
+              <Rail items={RAIL_ITEMS} footer={<AccountMenu collapsed person={GRACE} groups={ACCOUNT_GROUPS} onSignOut={noop} />} />
+              <div className="flex w-full flex-col justify-end bg-surface p-2">
+                <AccountMenu person={GRACE} context="Acme" groups={ACCOUNT_GROUPS} onSignOut={noop} />
+              </div>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm text-muted">Open beside a collapsed rail:</p>
+            <div className="flex h-80 overflow-hidden rounded-field border border-border">
+              <Rail
+                items={RAIL_ITEMS}
+                footer={<AccountMenu collapsed defaultOpen person={ADA} groups={ACCOUNT_GROUPS} onSignOut={noop} />}
+              />
+              <GalleryPane label="content" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm text-muted">Open above, with an organisation switch:</p>
+            <div className="flex h-80 overflow-hidden rounded-field border border-border">
+              <div className="flex w-full flex-col justify-end bg-surface p-2">
+                <AccountMenu
+                  defaultOpen
+                  person={{ ...ADA, email: 'ada@globex.example', imageUrl: SAMPLE_FACE }}
+                  context="Acme"
+                  groups={[ORGANISATIONS, ...ACCOUNT_GROUPS]}
+                  onSignOut={noop}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section title="Brand mark" note="The product hands the kit its mark from @wavingeye/brand; the tile inverts in dark.">
         <div className="flex items-center gap-4">
           <BrandMark mark={wavingeye.mark} size="sm" />
@@ -214,9 +258,16 @@ export function Gallery() {
       </Section>
 
       <Section title="Confirm dialog" note="Only for what cannot be undone; everything else gets an undo toast.">
-        <Button variant="danger" onClick={() => setConfirming(true)}>
-          Delete limit
-        </Button>
+        <div className="flex flex-wrap items-center gap-6">
+          <Button variant="danger" onClick={() => setConfirming(true)}>
+            Delete limit
+          </Button>
+          <div className="flex items-center gap-2.5">
+            <span className="text-sm text-muted">Its footer, standing:</span>
+            <Button variant="secondary">Cancel</Button>
+            <Button variant="danger-solid">Delete for good</Button>
+          </div>
+        </div>
         <ConfirmDialog
           open={confirming}
           title="Delete this limit?"
@@ -678,41 +729,7 @@ export function Gallery() {
         note="A card with icon, title and description, and the framed list of things the account holds. The own session carries the This device badge and no action; every other session offers Sign out. A passkey shows its reach and its date, with rename and remove. A row being renamed is replaced by its form. A card without an icon sets its description closer."
       >
         <div className="space-y-4 rounded-field bg-bg p-4">
-          <SettingsCard
-            icon={<Laptop className="h-4 w-4 text-accent" aria-hidden />}
-            title="Where you are signed in"
-            description="Every session this account holds. End one you do not recognise, or end all of them, including this one."
-          >
-            <RowList label="Your sessions">
-              <Row
-                primary="Linux"
-                secondary="Firefox"
-                badges={<Badge tone="accent">This device</Badge>}
-                detail="203.0.113.7 · last active just now"
-              />
-              <Row
-                primary="iPhone"
-                secondary="Safari"
-                detail="198.51.100.24 · last active 2 hours ago"
-                action={
-                  <Button type="button" size="sm" variant="ghost">
-                    Sign out
-                  </Button>
-                }
-              />
-              <Row
-                primary="curl"
-                secondary=""
-                badges={<Badge tone="neutral">Not a browser</Badge>}
-                detail="No address recorded · last active yesterday"
-                action={
-                  <Button type="button" size="sm" variant="ghost">
-                    Sign out
-                  </Button>
-                }
-              />
-            </RowList>
-          </SettingsCard>
+          <SessionsCard />
           <SettingsCard
             icon={<KeyRound className="h-4 w-4 text-accent" aria-hidden />}
             title="Passkeys"
@@ -752,6 +769,10 @@ export function Gallery() {
           <SettingsCard title="Your password" description="Changing it asks for the current one first.">
             <p className="mt-4 text-sm text-muted">The form sits here.</p>
           </SettingsCard>
+          <p className="text-sm text-muted">In a list narrower than 384px, as on a 390px phone: the labels wrap as whole words and the action holds the top.</p>
+          <div className="max-w-[358px]">
+            <SessionsCard phoneBrowser="Mobile Safari 18.2 on iOS" />
+          </div>
         </div>
       </Section>
       <Section
@@ -900,6 +921,74 @@ const SESSION_COLUMNS: TableColumn<SessionRow>[] = [
     ),
   },
 ];
+
+const RAIL_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home', icon: <Home className="h-5 w-5" aria-hidden />, active: true },
+  { id: 'limits', label: 'Limits', href: '#limits', icon: <Gauge className="h-5 w-5" aria-hidden /> },
+];
+
+const ADA = { name: 'Ada Lovelace', email: 'ada@acme.example' };
+const GRACE = { name: 'Grace Hopper', email: 'grace@acme.example' };
+
+const ACCOUNT_GROUPS = [
+  {
+    items: [
+      { label: 'Profile', icon: <UserCog className="h-4 w-4 shrink-0" aria-hidden />, onSelect: () => undefined },
+      { label: 'Security', icon: <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden />, onSelect: () => undefined },
+    ],
+  },
+];
+
+const ORGANISATIONS = {
+  label: 'Organizations',
+  items: ['Acme', 'Globex'].map((name) => ({
+    label: name,
+    icon: <Building2 className="h-4 w-4 shrink-0" aria-hidden />,
+    checked: name === 'Acme',
+    onSelect: () => undefined,
+  })),
+};
+
+/** The sessions card, drawn twice: at the gallery's width and at a phone's. */
+function SessionsCard({ phoneBrowser = 'Safari' }: { readonly phoneBrowser?: string }) {
+  return (
+    <SettingsCard
+      icon={<Laptop className="h-4 w-4 text-accent" aria-hidden />}
+      title="Where you are signed in"
+      description="Every session this account holds. End one you do not recognise, or end all of them, including this one."
+    >
+      <RowList label="Your sessions">
+        <Row
+          primary="Linux"
+          secondary="Firefox"
+          badges={<Badge tone="accent">This device</Badge>}
+          detail="203.0.113.7 · last active just now"
+        />
+        <Row
+          primary="iPhone"
+          secondary={phoneBrowser}
+          detail="198.51.100.24 · last active 2 hours ago"
+          action={
+            <Button type="button" size="sm" variant="ghost">
+              Sign out
+            </Button>
+          }
+        />
+        <Row
+          primary="curl"
+          secondary=""
+          badges={<Badge tone="neutral">Not a browser</Badge>}
+          detail="No address recorded · last active yesterday"
+          action={
+            <Button type="button" size="sm" variant="ghost">
+              Sign out
+            </Button>
+          }
+        />
+      </RowList>
+    </SettingsCard>
+  );
+}
 
 function Section({
   title,

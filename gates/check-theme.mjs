@@ -71,6 +71,10 @@ for (const [rule, floor] of Object.entries(floors)) {
 }
 for (const on of ['bg', 'surface']) checks.push({ rule: 'brand tile', ink: 'brand-tile', on, ratio: 3 });
 checks.push({ rule: 'brand mark', ink: 'brand-tile-on', on: 'brand-tile', ratio: 3 });
+// The solid danger button (`danger-solid`, the destructive confirm) writes in
+// `surface` on `danger`. No brand role names that pair, so the kit holds it to
+// the text floor itself.
+checks.push({ rule: 'danger fill', ink: 'surface', on: 'danger', ratio: 4.5 });
 
 const failures = [];
 for (const [theme, set] of [['light', light], ['dark', dark]]) {

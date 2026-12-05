@@ -40,7 +40,7 @@ const MARGIN = 8;
  * of five words spread across half a metre.
  */
 const MAX_WIDTH = 420;
-export function AnchoredPopover({ anchorRef, onDismiss, children, label, className = '', }) {
+export function AnchoredPopover({ anchorRef, onDismiss, children, label, className = '', side = 'below', }) {
     const panelRef = useRef(null);
     // Nothing is drawn until the first measurement, so the panel never appears at
     // the top-left corner for a frame before it finds its trigger.
@@ -55,17 +55,18 @@ export function AnchoredPopover({ anchorRef, onDismiss, children, label, classNa
         const width = panel?.offsetWidth ?? rect.width;
         const below = window.innerHeight - rect.bottom - MARGIN;
         const above = rect.top - MARGIN;
-        const flip = height > below && above > below;
+        const flip = side === 'below' ? height > below && above > below : height > above && below > above;
+        const up = (side === 'above') !== flip;
         // Held inside the viewport horizontally: a menu on a right-hand column
         // would otherwise hang off the edge of the window.
         const panelWidth = Math.min(Math.max(rect.width, width), MAX_WIDTH, window.innerWidth - 2 * MARGIN);
         const left = Math.max(MARGIN, Math.min(rect.left, window.innerWidth - panelWidth - MARGIN));
         setBox({
-            top: flip ? Math.max(MARGIN, rect.top - height - GAP) : rect.bottom + GAP,
+            top: up ? Math.max(MARGIN, rect.top - height - GAP) : rect.bottom + GAP,
             left,
             width: panelWidth,
         });
-    }, [anchorRef]);
+    }, [anchorRef, side]);
     useLayoutEffect(() => {
         place();
         // A second pass once the panel has been measured: the first runs before the

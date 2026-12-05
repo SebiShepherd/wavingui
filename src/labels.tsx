@@ -24,6 +24,12 @@ export interface Labels {
   readonly navigation: string;
   readonly comingSoon: (label: string) => string;
   readonly switchTheme: (to: 'light' | 'dark') => string;
+  /** The account menu's name, and its trigger's when there is no address. */
+  readonly account: string;
+  readonly accountOf: (email: string) => string;
+  /** Who the menu acts on, when there is neither a name nor an address. */
+  readonly signedIn: string;
+  readonly signOut: string;
 }
 
 export const ENGLISH: Labels = {
@@ -42,6 +48,10 @@ export const ENGLISH: Labels = {
   navigation: 'Navigation',
   comingSoon: (label) => `${label}, coming soon`,
   switchTheme: (to) => `Switch to the ${to} theme`,
+  account: 'Account',
+  accountOf: (email) => `Account: ${email}`,
+  signedIn: 'Signed in',
+  signOut: 'Sign out',
 };
 
 const LabelsContext = createContext<Labels>(ENGLISH);

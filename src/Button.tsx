@@ -3,7 +3,7 @@ import { useLink } from './link';
 import { opticalText } from './opticalText';
 import { Tooltip, type TooltipSide } from './Tooltip';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'warning' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'warning' | 'ghost';
 export type ButtonSize = 'sm' | 'md';
 
 /**
@@ -26,11 +26,18 @@ export type ButtonSize = 'sm' | 'md';
  * primary action for the eye at rest, and it is almost never what the screen
  * wants next. It is unmistakable the moment it is read, which is when it
  * matters.
+ *
+ * `danger-solid` is the one exception, and it has one home: the confirm action
+ * of a `ConfirmDialog`. There the destruction is exactly what the surface wants
+ * next, the dialog exists only to ask for it, and a wash made it the palest
+ * thing in the frame (wavingui#16). It never stands on a screen at rest. Its
+ * ink is `surface`, which the theme gate holds against `danger` in both themes.
  */
 const VARIANT: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-accent-on font-semibold hover:bg-accent-strong',
   secondary: 'border border-border bg-bg text-muted font-medium hover:text-fg hover:bg-surface',
   danger: 'bg-danger-wash text-danger font-semibold hover:brightness-95',
+  'danger-solid': 'bg-danger text-surface font-semibold hover:brightness-95',
   warning: 'bg-warning-wash text-warning font-semibold hover:brightness-95',
   ghost: 'text-muted font-medium hover:bg-surface-raised hover:text-fg',
 };

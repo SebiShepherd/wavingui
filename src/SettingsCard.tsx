@@ -41,7 +41,7 @@ export function SettingsCard({ icon, title, description, children }: SettingsCar
 /** The framed list inside a settings card. `label` is its accessible name. */
 export function RowList({ label, children }: { readonly label: string; readonly children: ReactNode }) {
   return (
-    <ul aria-label={label} className="mt-4 divide-y divide-border rounded-card border border-border">
+    <ul aria-label={label} className="@container mt-4 divide-y divide-border rounded-card border border-border">
       {children}
     </ul>
   );
@@ -62,14 +62,22 @@ interface RowProps {
   readonly children?: ReactNode;
 }
 
+/**
+ * On a phone the labels wrap as whole words onto further lines instead of one
+ * label folding into a column beside the others, and the action holds the top
+ * of the row rather than floating in the middle of a taller one (wavingui#17).
+ * From a list 384px wide (`@sm`, a container query on `RowList`) the row is
+ * Hikaru's: one line, everything centred. The list's width decides rather than
+ * the window's, because a narrow column on a wide screen is the same case.
+ */
 export function Row({ primary, secondary, badges, detail, action, children }: RowProps) {
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
+    <li className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-[13px] @sm:items-center">
       {children ?? (
         <>
           <div className="min-w-0 flex-1">
             {secondary !== undefined || badges ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="font-medium text-fg">{primary}</span>
                 {secondary !== undefined && <span className="text-muted">{secondary}</span>}
                 {badges}

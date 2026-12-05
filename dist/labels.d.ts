@@ -23,6 +23,12 @@ export interface Labels {
     readonly navigation: string;
     readonly comingSoon: (label: string) => string;
     readonly switchTheme: (to: 'light' | 'dark') => string;
+    /** The account menu's name, and its trigger's when there is no address. */
+    readonly account: string;
+    readonly accountOf: (email: string) => string;
+    /** Who the menu acts on, when there is neither a name nor an address. */
+    readonly signedIn: string;
+    readonly signOut: string;
 }
 export declare const ENGLISH: Labels;
 export declare function LabelsProvider({ labels, children, }: {

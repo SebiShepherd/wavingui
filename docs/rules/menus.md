@@ -24,6 +24,10 @@ which is how the same defect shipped twice in different components.
   below the trigger against the panel's measured height, and puts the panel
   above when below cannot hold it. A panel that is drawn first and measured
   never is a panel that hangs off the bottom of the window.
+- **A trigger at the foot of something prefers above.** The account menu sits
+  at the foot of the rail, where below is the window's edge, so it asks
+  `AnchoredPopover` for `side="above"`. That is the same flip with the other
+  side preferred, not a second positioning behaviour (spec 0004).
 - **It follows its trigger** on scroll and resize, with the scroll listener
   captured, because a trigger usually sits inside a scrolling pane rather than
   on the document.

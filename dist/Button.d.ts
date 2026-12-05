@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { type TooltipSide } from './Tooltip';
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'warning' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'warning' | 'ghost';
 export type ButtonSize = 'sm' | 'md';
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export declare function buttonClass(variant?: ButtonVariant, size?: ButtonSize, className?: string): string;

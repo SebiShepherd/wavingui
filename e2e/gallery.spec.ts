@@ -138,6 +138,24 @@ test.describe('the gallery', () => {
     expect(box?.width ?? 0, 'the menu has no width where it opened').toBeGreaterThan(0);
   });
 
+  test('the account menu opens above its trigger and is driven by the keyboard (wavingui#9)', async ({ page }) => {
+    await openGallery(page);
+    // The closed, expanded one: Grace's trigger with her name on it.
+    const trigger = page.getByRole('button', { name: 'Account: grace@acme.example' }).last();
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.getByRole('menu', { name: 'Account' }).last();
+    await expect(menu.getByRole('menuitem', { name: 'Profile' })).toBeFocused();
+    const [menuBox, triggerBox] = [await menu.locator('..').boundingBox(), await trigger.boundingBox()];
+    expect((menuBox?.y ?? 0) + (menuBox?.height ?? 0), 'the menu is not above its trigger').toBeLessThanOrEqual(triggerBox?.y ?? 0);
+    expect(Math.round(menuBox?.width ?? 0), 'the menu is not as wide as its trigger').toBe(Math.round(triggerBox?.width ?? 0));
+    await page.keyboard.press('End');
+    await expect(menu.getByRole('menuitem', { name: 'Sign out' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  });
+
   test('a dialog leaves with a motion, then is gone (wavingui#1)', async ({ page }) => {
     await openGallery(page);
     const opener = page.getByRole('button', { name: 'Lock for a while' });
