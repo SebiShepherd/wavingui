@@ -85,3 +85,11 @@ scrollbar (WavingPanel acceptance of packet 0005, measured 3709px against a
 900px window). The fix sits in the frame, so every such element in every
 product is held, not only this one.
 
+## Changed in v0.6.1
+
+Code blocks wrap long lines (`pre-wrap`, breaking anywhere) instead of
+scrolling sideways: in WavingPanel run mxb0lvo0 two personas read commands cut
+at the right edge, because the scrollbar of a scrolling block only shows on
+hover or touch. The copy button turns into a tick for two seconds and takes
+the name "Copied", so sighted users see the copy as well as hear it.
+

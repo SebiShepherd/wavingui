@@ -16,6 +16,12 @@ import { useLabels } from './labels';
  * than by the product's renderer, so the words come from the kit's labels and
  * the click needs no inline handler.
  */
+// lucide "copy" and "check", inline so the kit adds no runtime icon dependency here.
+const COPY =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const CHECK =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
 export function Prose({ html, label, className = '' }: { readonly html: string; readonly label?: string; readonly className?: string }) {
   const labels = useLabels();
   const ref = useRef<HTMLDivElement>(null);
@@ -35,19 +41,24 @@ export function Prose({ html, label, className = '' }: { readonly html: string; 
       button.type = 'button';
       button.className = 'prose-copy';
       button.setAttribute('aria-label', labels.copyCode);
-      // lucide "copy", inline so the kit adds no runtime icon dependency here.
-      button.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      button.innerHTML = COPY;
       frame.append(button);
     }
   }, [html, labels.copyCode]);
 
   const onClick = async (event: React.MouseEvent) => {
-    const button = (event.target as HTMLElement).closest('.prose-copy');
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.prose-copy');
     const code = button?.parentElement?.querySelector('pre')?.textContent;
     if (!button || code == null) return;
     try {
       await navigator.clipboard.writeText(code.replace(/\n$/, ''));
+      // Seen as well as heard: the glyph turns into a tick for two seconds.
+      button.innerHTML = CHECK;
+      button.setAttribute('aria-label', labels.copied);
+      setTimeout(() => {
+        button.innerHTML = COPY;
+        button.setAttribute('aria-label', labels.copyCode);
+      }, 2000);
       setSaid('');
       // A new string each time, so a second copy is announced again.
       requestAnimationFrame(() => setSaid(labels.copied));
