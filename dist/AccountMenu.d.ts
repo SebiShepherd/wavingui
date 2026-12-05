@@ -29,6 +29,11 @@ interface AccountMenuProps {
     /** The groups above sign-out, divided by a rule. Leave out a group with nothing to choose. */
     readonly groups: readonly AccountMenuGroup[];
     readonly onSignOut: () => void;
+    /**
+     * Stands in the circle instead of the initials, e.g. a person glyph in a
+     * product with one operator, where a letter names nobody (WavingPanel#24).
+     */
+    readonly glyph?: ReactNode;
     /** The rail is icon-only; the trigger is then the face alone and the menu opens over the content beside it. */
     readonly collapsed?: boolean;
     /** Gallery only: render the menu open so its states can be reviewed. */
@@ -50,5 +55,5 @@ interface AccountMenuProps {
  * Presentational: the product brings the person, the items and what each one
  * does. Hikaru's organisation switch is a group whose items carry `checked`.
  */
-export declare function AccountMenu({ person, context, groups, onSignOut, collapsed, defaultOpen, }: AccountMenuProps): import("react").JSX.Element;
+export declare function AccountMenu({ person, glyph, context, groups, onSignOut, collapsed, defaultOpen, }: AccountMenuProps): import("react").JSX.Element;
 export {};

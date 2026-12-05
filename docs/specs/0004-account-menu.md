@@ -78,3 +78,13 @@ brand role names an ink on a danger fill; `surface` clears it in both themes
 Hikaru switches to the kit's `AccountMenu` in its next packet, not here, and
 picks up the two fixes with the kit version it pins. WavingPanel replaces its
 top bar button with the menu in its own packet.
+
+## Added in v0.5.1: one operator
+
+From WavingPanel#24 (sponsor, 2026-12-05): in a product with exactly one
+operator the initial names nobody, so `AccountMenu` takes an optional `glyph`
+that stands in the circle instead of the initials (a person glyph there). The
+collapsed menu's top line falls back to `context` when there is no address,
+so it says which passkey the session came from rather than only "Signed in".
+Hikaru passes an address and no glyph and is unchanged.
+

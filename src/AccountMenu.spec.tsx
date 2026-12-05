@@ -104,4 +104,13 @@ describe('AccountMenu', () => {
     expect(screen.getByRole('menu', { name: 'Konto' })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: 'Abmelden' })).toBeTruthy();
   });
+  it('shows a glyph instead of initials, and the context when there is no address', () => {
+    render(
+      <AccountMenu person={{ name: 'Operator' }} glyph={<svg data-testid="glyph" />} context="signed in with Laptop" groups={[]} onSignOut={() => undefined} collapsed defaultOpen />,
+    );
+    expect(screen.getByTestId('glyph')).toBeTruthy();
+    expect(screen.queryByText('O')).toBeNull();
+    expect(screen.getByRole('menu').textContent).toContain('signed in with Laptop');
+    expect(screen.getAllByRole('menuitem')).toHaveLength(1);
+  });
 });
