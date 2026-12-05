@@ -29,6 +29,10 @@ export interface Labels {
     /** Who the menu acts on, when there is neither a name nor an address. */
     readonly signedIn: string;
     readonly signOut: string;
+    /** The copy button on a code block in `Prose`, and what it announces. */
+    readonly copyCode: string;
+    readonly copied: string;
+    readonly notCopied: string;
 }
 export declare const ENGLISH: Labels;
 export declare function LabelsProvider({ labels, children, }: {

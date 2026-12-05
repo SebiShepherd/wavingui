@@ -15,6 +15,7 @@ export * from './HexColorPicker';
 export * from './Kbd';
 export * from './Page';
 export * from './Person';
+export * from './Prose';
 export * from './SettingsCard';
 export * from './Skeleton';
 export * from './Table';

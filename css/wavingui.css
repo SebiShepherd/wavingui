@@ -465,3 +465,99 @@ body {
     text-box: trim-both cap alphabetic;
   }
 }
+
+/* In the components layer, so a utility class on any element still wins. */
+@layer components {
+/**
+ * Long-form text: documentation pages rendered from Markdown (spec 0005).
+ *
+ * Plain element selectors inside `.prose`, wrapped in `:where()` so a class on
+ * any element still wins (shadcn Typeset does the same). Measurements are
+ * Primer's Markdown body (headings 2, 1.5, 1.25em; code blocks 16px padding,
+ * line height 1.45; inline code 85%), the measure is Tailwind Typography's
+ * 65ch, within WCAG 1.4.8's 80 characters. Tables and code blocks scroll
+ * sideways inside the column, which WCAG 1.4.10 allows for both.
+ */
+.prose {
+  max-width: 65ch;
+  color: var(--color-fg);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.prose :where(h1, h2, h3, h4) {
+  margin: 1.6em 0 0.6em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.prose :where(h1) { font-size: 2em; margin-top: 0; }
+.prose :where(h2) { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--color-border); }
+.prose :where(h3) { font-size: 1.25em; }
+.prose :where(h4) { font-size: 1em; }
+.prose :where(p, ul, ol, table, pre, blockquote, .prose-code) { margin: 0 0 1em; }
+.prose :where(ul, ol) { padding-left: 1.5em; }
+.prose :where(ul) { list-style: disc; }
+.prose :where(ol) { list-style: decimal; }
+.prose :where(li + li) { margin-top: 0.25em; }
+.prose :where(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose :where(strong) { font-weight: 600; }
+.prose :where(blockquote) { padding-left: 1em; border-left: 3px solid var(--color-border); color: var(--color-muted); }
+.prose :where(hr) { margin: 1.5em 0; border: 0; border-top: 1px solid var(--color-border); }
+.prose :where(code) {
+  font-family: var(--font-mono);
+  font-size: 85%;
+  padding: 0.15em 0.35em;
+  border-radius: 0.375rem;
+  background: var(--color-surface-raised);
+}
+.prose :where(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose :where(th, td) { padding: 0.4em 0.8em; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.prose :where(td code) { white-space: nowrap; }
+.prose :where(th) { font-weight: 600; background: var(--color-surface-raised); }
+/* The frame carries the background; the block scrolls inside it and stops
+   short of the button, so the button never covers a command. */
+.prose :where(.prose-code) {
+  position: relative;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-raised);
+}
+.prose :where(pre) {
+  overflow-x: auto;
+  margin: 0 3rem 0 0;
+  padding: 16px 0 16px 16px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.prose :where(pre:not(.prose-code pre)) {
+  margin: 0 0 1em;
+  padding: 16px;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-raised);
+}
+.prose :where(pre code) { padding: 0; background: none; font-size: inherit; }
+.prose :where(pre:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.prose :where(.prose-copy) {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.prose :where(.prose-copy:hover) { color: var(--color-fg); }
+.prose :where(.prose-copy:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.prose :where(.prose-copy svg) { width: 1rem; height: 1rem; }
+}

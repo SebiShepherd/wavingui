@@ -20,6 +20,9 @@ export const ENGLISH = {
     accountOf: (email) => `Account: ${email}`,
     signedIn: 'Signed in',
     signOut: 'Sign out',
+    copyCode: 'Copy code',
+    copied: 'Copied',
+    notCopied: 'Could not copy',
 };
 const LabelsContext = createContext(ENGLISH);
 export function LabelsProvider({ labels, children, }) {
