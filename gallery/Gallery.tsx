@@ -773,7 +773,7 @@ export function Gallery() {
           <SettingsCard title="Your password" description="Changing it asks for the current one first.">
             <p className="mt-4 text-sm text-muted">The form sits here.</p>
           </SettingsCard>
-          <p className="text-sm text-muted">In a list narrower than 384px, as on a 390px phone: the labels wrap as whole words and the action holds the top.</p>
+          <p className="text-sm text-muted">In a list narrower than 384px, as on a 390px phone: the labels wrap as whole words and the action takes its own line under them.</p>
           <div className="max-w-[358px]">
             <SessionsCard phoneBrowser="Mobile Safari 18.2 on iOS" />
           </div>

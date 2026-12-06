@@ -34,3 +34,12 @@ does. Data, Better Auth and every mutation stay in the product.
 Hikaru switches to the kit versions in its next packet, not here. Until then the
 two copies are identical by construction and Hikaru's sign-in baseline is what
 proves the switch changed nothing.
+
+## Changed in v0.6.3
+
+`Row`: in a list narrower than 384px (`@sm`) the action takes its own line
+under the labels. Beside them it squeezed a session's browser, device and
+detail into a five-line column while the own session, without an action, read
+on one line (WavingPanel runs mxb6omim and mxbahkxl, wavingui#27). From 384px
+the action stays at the end of the row, as in Hikaru.
+

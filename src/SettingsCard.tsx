@@ -87,7 +87,9 @@ export function Row({ primary, secondary, badges, detail, action, children }: Ro
             )}
             {detail && <p className="mt-0.5 text-[12.5px] text-subtle">{detail}</p>}
           </div>
-          {action}
+          {/* Below a 384px list the action takes its own line under the labels, so it
+              never squeezes them into a narrow column beside it (wavingui#27). */}
+          {action && <div className="w-full @sm:w-auto">{action}</div>}
         </>
       )}
     </li>
