@@ -67,4 +67,32 @@ describe('RowList and Row', () => {
     expect(screen.queryByText('Work laptop')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Rename' })).toBeNull();
   });
+
+  it('puts a leading kind before the labels and a trailing status after them, on the first line', () => {
+    render(
+      <RowList label="Sites">
+        <Row
+          leading={<span>kind</span>}
+          primary="lab.wavingeye.com"
+          trailing={<span>Running</span>}
+          actionAlign="end"
+          action={<button type="button">Pause</button>}
+        />
+      </RowList>,
+    );
+    const row = screen.getByRole('listitem');
+    const parts = [...row.children].map((child) => child.textContent);
+    expect(parts).toEqual(['kind', 'lab.wavingeye.com', 'Running', 'Pause']);
+    // The action line, when it is a line of its own, is right aligned.
+    expect(row.lastElementChild?.className).toContain('justify-end');
+  });
+
+  it('keeps the action line at the start by default, as existing rows have it', () => {
+    render(
+      <RowList label="Your sessions">
+        <Row primary="iPhone" action={<button type="button">Sign out</button>} />
+      </RowList>,
+    );
+    expect(screen.getByRole('listitem').lastElementChild?.className).not.toContain('justify-end');
+  });
 });

@@ -35,3 +35,10 @@ Whether a table row counts as a "list row" under the budget in
 `docs/rules/surfaces.md` is not decided here. No source answers it
 (research, "Findings"). The consumer decides it in the surface file of each
 screen that uses a table.
+
+## Changed in v0.7.0
+
+A column takes an optional `width` (spec 0007, KG1, from WavingPanel v2 S0, K1
+and P1). Sized columns keep their x position across rows and states; the table
+keeps its automatic layout, so TB3 and TB7 hold: a wider cell widens its column
+and the table scrolls, nothing truncates.

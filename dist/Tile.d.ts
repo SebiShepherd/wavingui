@@ -14,6 +14,7 @@ import type { ReactNode } from 'react';
  * the icon stands above the title, as help centres lay out their category
  * tiles (HubSpot, Zendesk, Intercom).
  */
+export type TileState = 'success' | 'warning' | 'danger';
 export interface TileProps {
     readonly href: string;
     readonly title: string;
@@ -23,7 +24,35 @@ export interface TileProps {
     readonly description?: ReactNode;
     /** Quiet, after the description: a group, a date. */
     readonly meta?: ReactNode;
-    /** `row` keeps the compact row at every width, for search hits. */
-    readonly layout?: 'tile' | 'row';
+    /**
+     * `row` keeps the compact row at every width, for search hits. `entry` is
+     * the row with the icon centred on the text, for the sections of a record's
+     * page: a title and one short line saying where that section stands
+     * (spec 0007, WavingPanel v2 D1).
+     */
+    readonly layout?: 'tile' | 'row' | 'entry';
+    /** `danger` for the entry that destroys: red title, red icon square. */
+    readonly tone?: 'accent' | 'danger';
+    /**
+     * The icon square carries a state in its colour, and the caller's glyph
+     * carries it in its shape (a shield with a tick, a mark, a cross), so the
+     * state never rests on colour alone. A warning or danger state colours the
+     * description too; success leaves it quiet (spec 0007, WavingPanel v2 Z1).
+     */
+    readonly state?: TileState;
 }
-export declare function Tile({ href, title, icon, description, meta, layout }: TileProps): import("react").JSX.Element;
+export declare function Tile({ href, title, icon, description, meta, layout, tone, state }: TileProps): import("react").JSX.Element;
+export interface KindTileProps {
+    /** The kind in words: the tooltip, and the name assistive technology reads. */
+    readonly label: string;
+    /** A 16px glyph (`<FileCode className="h-4 w-4" aria-hidden />`) or a short word such as `PHP`. */
+    readonly children: ReactNode;
+}
+/**
+ * What kind of thing a row or a page is, as a small tinted square: a glyph,
+ * or a short word where no neutral glyph exists (spec 0007, WavingPanel v2
+ * K1). Not a control: no hover, no focus, nothing happens on a press. The
+ * tint is what tells it apart from the bare icon buttons in the same row.
+ * The name is on the square (`role="img"`) and in a tooltip for a pointer.
+ */
+export declare function KindTile({ label, children }: KindTileProps): import("react").JSX.Element;

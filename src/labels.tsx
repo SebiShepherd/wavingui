@@ -34,6 +34,11 @@ export interface Labels {
   readonly copyCode: string;
   readonly copied: string;
   readonly notCopied: string;
+  /** `Pager`: its name, the range it shows, and its two buttons. */
+  readonly pagination: string;
+  readonly pagerRange: (first: number, last: number, total: number) => string;
+  readonly newer: string;
+  readonly older: string;
 }
 
 export const ENGLISH: Labels = {
@@ -59,6 +64,11 @@ export const ENGLISH: Labels = {
   copyCode: 'Copy code',
   copied: 'Copied',
   notCopied: 'Could not copy',
+  pagination: 'Pages',
+  pagerRange: (first, last, total) =>
+    `Entries ${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${total.toLocaleString('en')}`,
+  newer: 'Newer',
+  older: 'Older',
 };
 
 const LabelsContext = createContext<Labels>(ENGLISH);

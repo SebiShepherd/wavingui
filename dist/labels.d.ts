@@ -33,6 +33,11 @@ export interface Labels {
     readonly copyCode: string;
     readonly copied: string;
     readonly notCopied: string;
+    /** `Pager`: its name, the range it shows, and its two buttons. */
+    readonly pagination: string;
+    readonly pagerRange: (first: number, last: number, total: number) => string;
+    readonly newer: string;
+    readonly older: string;
 }
 export declare const ENGLISH: Labels;
 export declare function LabelsProvider({ labels, children, }: {

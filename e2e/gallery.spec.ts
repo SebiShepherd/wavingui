@@ -171,6 +171,59 @@ test.describe('the gallery', () => {
   });
 });
 
+test.describe('the v2 kit parts (spec 0007)', () => {
+  test('a column with a width keeps its x position whatever the rows hold', async ({ page }) => {
+    await openGallery(page);
+    const xs: number[] = [];
+    for (const name of ['Sites, short names', 'Sites, long names', 'Sites, empty']) {
+      const header = page.getByRole('table', { name }).getByRole('columnheader', { name: 'Status' });
+      await header.scrollIntoViewIfNeeded();
+      xs.push(Math.round((await header.boundingBox())?.x ?? -1));
+    }
+    expect(new Set(xs).size, `Status starts at ${xs.join(', ')}`).toBe(1);
+    // The pause button, the last action, stands in the same place on every row.
+    const pauses = page.getByRole('table', { name: /^Sites, (short|long) names$/ }).getByRole('button', { name: /^(Pause|Resume) / });
+    const rights = await pauses.evaluateAll((nodes) => nodes.map((n) => Math.round(n.getBoundingClientRect().right)));
+    expect(rights.length).toBe(4);
+    expect(new Set(rights).size, `pause ends at ${rights.join(', ')}`).toBe(1);
+  });
+
+  test('in a phone-wide list the status stays on the first line and the actions sit right below', async ({ page }) => {
+    await openGallery(page);
+    const row = page.getByRole('list', { name: 'Sites' }).nth(1).getByRole('listitem').first();
+    await row.scrollIntoViewIfNeeded();
+    const [rowBox, badge, pause, address] = await Promise.all([
+      row.boundingBox(),
+      row.locator('span.rounded-pill').first().boundingBox(),
+      row.getByRole('button', { name: /^Pause / }).boundingBox(),
+      row.getByText('example.com', { exact: true }).boundingBox(),
+    ]);
+    if (!rowBox || !badge || !pause || !address) throw new Error('row parts not found');
+    expect(rowBox.width).toBeLessThan(384);
+    expect(badge.y, 'the status left the first line').toBeLessThan(address.y + address.height);
+    expect(pause.y, 'the actions are not on a line of their own').toBeGreaterThan(badge.y + badge.height);
+    // Both end at the row's inner edge (16px padding).
+    expect(Math.abs(rowBox.x + rowBox.width - 16 - (badge.x + badge.width))).toBeLessThanOrEqual(1);
+    expect(Math.abs(rowBox.x + rowBox.width - 16 - (pause.x + pause.width))).toBeLessThanOrEqual(1);
+  });
+
+  test('a disabled primary button does not look like an enabled secondary one', async ({ page }) => {
+    await openGallery(page);
+    const disabled = page.getByRole('button', { name: 'Primary' }).nth(1);
+    const secondary = page.getByRole('button', { name: 'Secondary', exact: true }).first();
+    await disabled.scrollIntoViewIfNeeded();
+    expect(await disabled.isDisabled()).toBe(true);
+    const paint = (el: Element) => getComputedStyle(el).backgroundColor;
+    const [off, on, ground] = await Promise.all([
+      disabled.evaluate(paint),
+      secondary.evaluate(paint),
+      disabled.evaluate((el) => getComputedStyle(el.closest('section') as Element).backgroundColor),
+    ]);
+    expect(off, 'the disabled fill is the secondary fill').not.toBe(on);
+    expect(off, 'the disabled button has no fill on its section').not.toBe(ground);
+  });
+});
+
 test.describe('text sits in the middle of its control', () => {
   test.use({ deviceScaleFactor: 4 });
 

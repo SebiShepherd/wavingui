@@ -58,6 +58,25 @@ interface RowProps {
   readonly detail?: ReactNode;
   /** The row's own controls. Leave it out where the row offers none, as on the own session. */
   readonly action?: ReactNode;
+  /**
+   * Before the labels, which then indent past it on every line: a
+   * `KindTile` (WavingPanel v2, K1).
+   */
+  readonly leading?: ReactNode;
+  /**
+   * At the end of the first line at every width, a status `Badge`. Unlike
+   * `action` it does not take a line of its own in a narrow list; it moves to
+   * the next line, still at the right, only when the longest word of the
+   * labels leaves no room beside it, because a hostname is neither cut nor
+   * broken mid-word (WavingPanel v2, R1).
+   */
+  readonly trailing?: ReactNode;
+  /**
+   * Where the action sits when a narrow list gives it its own line. `start`
+   * (the default) as in Hikaru; `end` puts row actions at the right edge, where
+   * they stand in a wide list too (WavingPanel v2, R1).
+   */
+  readonly actionAlign?: 'start' | 'end';
   /** Replaces the labels and the action, for a row being edited in place. */
   readonly children?: ReactNode;
 }
@@ -70,12 +89,18 @@ interface RowProps {
  * Hikaru's: one line, everything centred. The list's width decides rather than
  * the window's, because a narrow column on a wide screen is the same case.
  */
-export function Row({ primary, secondary, badges, detail, action, children }: RowProps) {
+export function Row({ primary, secondary, badges, detail, action, leading, trailing, actionAlign = 'start', children }: RowProps) {
   return (
     <li className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-[13px] @sm:items-center">
       {children ?? (
         <>
-          <div className="min-w-0 flex-1">
+          {/* Leading and trailing are centred on the first line of the labels
+              (`h-5`, the line's height), whatever their own height. */}
+          {leading && <div className="flex h-5 shrink-0 items-center">{leading}</div>}
+          {/* With a trailing status the labels may not shrink below their longest
+              word: a hostname that does not fit beside the status pushes it to the
+              next line, at the right, instead of running under it. */}
+          <div className={`flex-1 ${trailing ? '' : 'min-w-0'}`}>
             {secondary !== undefined || badges ? (
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="font-medium text-fg">{primary}</span>
@@ -89,7 +114,10 @@ export function Row({ primary, secondary, badges, detail, action, children }: Ro
           </div>
           {/* Below a 384px list the action takes its own line under the labels, so it
               never squeezes them into a narrow column beside it (wavingui#27). */}
-          {action && <div className="w-full @sm:w-auto">{action}</div>}
+          {trailing && <div className="ml-auto flex h-5 shrink-0 items-center">{trailing}</div>}
+          {action && (
+            <div className={`w-full @sm:w-auto ${actionAlign === 'end' ? 'flex justify-end' : ''}`}>{action}</div>
+          )}
         </>
       )}
     </li>

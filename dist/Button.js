@@ -3,6 +3,23 @@ import { useLink } from './link';
 import { opticalText } from './opticalText';
 import { Tooltip } from './Tooltip';
 /**
+ * Disabled is a state of its own, not a paler variant: every framed variant
+ * takes the same grey fill (`border`, which is also the secondary frame, so
+ * the frame disappears into it) and `subtle` ink, as Carbon gives its filled
+ * buttons one `$button-disabled` fill and one disabled ink whatever the
+ * variant (carbondesignsystem.com/components/button/style, read 2026-12-14).
+ * It used to drop the fill and draw the secondary frame instead, so a
+ * disabled primary read as an enabled secondary (WavingPanel#57). Dimming is
+ * still not the answer: at 45% a primary reads as the primary (hikaru#379). The
+ * ink is `subtle` on `border`, 3.97:1 light and 3.94:1 dark; WCAG 1.4.3 sets
+ * no contrast requirement for an inactive control (Understanding 1.4.3, read
+ * 2026-12-14), so the readable label is a choice, not a floor. The
+ * weight stays the variant's, so a button does not change width when it is
+ * enabled. Ghost stays bare: a fill would give it the frame it exists to
+ * avoid.
+ */
+const DISABLED_FILL = 'disabled:bg-border';
+/**
  * The four things a button can be, and nothing else.
  *
  * `primary` is the one thing the screen wants next, `secondary` is everything
@@ -30,11 +47,11 @@ import { Tooltip } from './Tooltip';
  * ink is `surface`, which the theme gate holds against `danger` in both themes.
  */
 const VARIANT = {
-    primary: 'bg-accent text-accent-on font-semibold hover:bg-accent-strong',
-    secondary: 'border border-border bg-bg text-muted font-medium hover:text-fg hover:bg-surface',
-    danger: 'bg-danger-wash text-danger font-semibold hover:brightness-95',
-    'danger-solid': 'bg-danger text-surface font-semibold hover:brightness-95',
-    warning: 'bg-warning-wash text-warning font-semibold hover:brightness-95',
+    primary: `bg-accent text-accent-on font-semibold hover:bg-accent-strong ${DISABLED_FILL}`,
+    secondary: `border border-border bg-bg text-muted font-medium hover:text-fg hover:bg-surface ${DISABLED_FILL}`,
+    danger: `bg-danger-wash text-danger font-semibold hover:brightness-95 ${DISABLED_FILL}`,
+    'danger-solid': `bg-danger text-surface font-semibold hover:brightness-95 ${DISABLED_FILL}`,
+    warning: `bg-warning-wash text-warning font-semibold hover:brightness-95 ${DISABLED_FILL}`,
     ghost: 'text-muted font-medium hover:bg-surface-raised hover:text-fg',
 };
 /**
@@ -45,13 +62,7 @@ const SIZE = {
     sm: 'h-8 px-3.5 text-[13px]',
     md: 'h-[38px] px-4 text-[13.5px]',
 };
-const BASE = 
-// A disabled button drops its fill rather than dimming it. At 45% opacity a
-// filled primary still reads as the primary action, and the difference from
-// the enabled one beside it is a shade - which is the whole complaint in
-// #379: what looks clickable must be clickable. `disabled:` wins over the
-// variant classes because it is written after them at the call site.
-'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:border disabled:border-border disabled:bg-surface disabled:font-medium disabled:text-subtle disabled:shadow-none';
+const BASE = 'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export function buttonClass(variant = 'secondary', size = 'md', className) {
     return `${BASE} ${SIZE[size]} ${VARIANT[variant]} ${className ?? ''}`;

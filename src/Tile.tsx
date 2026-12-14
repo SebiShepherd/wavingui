@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CARD } from './Card';
 import { useLink } from './link';
+import { Tooltip } from './Tooltip';
 
 /**
  * An entry point to one page: icon, title, one line of description, a quiet
@@ -17,6 +18,8 @@ import { useLink } from './link';
  * the icon stands above the title, as help centres lay out their category
  * tiles (HubSpot, Zendesk, Intercom).
  */
+export type TileState = 'success' | 'warning' | 'danger';
+
 export interface TileProps {
   readonly href: string;
   readonly title: string;
@@ -26,34 +29,94 @@ export interface TileProps {
   readonly description?: ReactNode;
   /** Quiet, after the description: a group, a date. */
   readonly meta?: ReactNode;
-  /** `row` keeps the compact row at every width, for search hits. */
-  readonly layout?: 'tile' | 'row';
+  /**
+   * `row` keeps the compact row at every width, for search hits. `entry` is
+   * the row with the icon centred on the text, for the sections of a record's
+   * page: a title and one short line saying where that section stands
+   * (spec 0007, WavingPanel v2 D1).
+   */
+  readonly layout?: 'tile' | 'row' | 'entry';
+  /** `danger` for the entry that destroys: red title, red icon square. */
+  readonly tone?: 'accent' | 'danger';
+  /**
+   * The icon square carries a state in its colour, and the caller's glyph
+   * carries it in its shape (a shield with a tick, a mark, a cross), so the
+   * state never rests on colour alone. A warning or danger state colours the
+   * description too; success leaves it quiet (spec 0007, WavingPanel v2 Z1).
+   */
+  readonly state?: TileState;
 }
 
-export function Tile({ href, title, icon, description, meta, layout = 'tile' }: TileProps) {
+const SQUARE = {
+  accent: 'bg-accent-wash text-accent',
+  danger: 'bg-danger-wash text-danger',
+  success: 'bg-success-wash text-success',
+  warning: 'bg-warning-wash text-warning',
+} as const;
+
+const DESCRIPTION = { success: 'text-muted', warning: 'text-warning', danger: 'text-danger' } as const;
+
+export function Tile({ href, title, icon, description, meta, layout = 'tile', tone = 'accent', state }: TileProps) {
   const Link = useLink();
   const stacked = layout === 'tile';
+  const entry = layout === 'entry';
   return (
     <div
-      className={`relative flex h-full items-start gap-3 p-4 transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent ${CARD} ${
-        stacked ? 'sm:flex-col sm:gap-2.5 sm:p-5' : ''
-      }`}
+      className={`relative flex h-full gap-3 p-4 transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent ${CARD} ${
+        entry ? 'items-center sm:gap-4 sm:p-5' : 'items-start'
+      } ${stacked ? 'sm:flex-col sm:gap-2.5 sm:p-5' : ''}`}
     >
       {icon && (
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-field bg-accent-wash text-accent" aria-hidden>
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-field ${SQUARE[state ?? tone]}`} aria-hidden>
           {icon}
         </span>
       )}
       <div className="w-full min-w-0 flex-1">
         <Link
           href={href}
-          className="block truncate text-[15px] font-semibold text-fg outline-none after:absolute after:inset-0 after:rounded-card after:content-['']"
+          className={`block truncate text-[15px] font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${
+            tone === 'danger' ? 'text-danger' : 'text-fg'
+          }`}
         >
           {title}
         </Link>
-        {description && <p className={`mt-0.5 text-sm text-muted [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg line-clamp-2`}>{description}</p>}
+        {description && (
+          <p
+            className={`mt-0.5 text-sm ${state ? DESCRIPTION[state] : 'text-muted'} [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg line-clamp-2`}
+          >
+            {description}
+          </p>
+        )}
         {meta && <p className="mt-1 text-xs text-subtle">{meta}</p>}
       </div>
     </div>
+  );
+}
+
+export interface KindTileProps {
+  /** The kind in words: the tooltip, and the name assistive technology reads. */
+  readonly label: string;
+  /** A 16px glyph (`<FileCode className="h-4 w-4" aria-hidden />`) or a short word such as `PHP`. */
+  readonly children: ReactNode;
+}
+
+/**
+ * What kind of thing a row or a page is, as a small tinted square: a glyph,
+ * or a short word where no neutral glyph exists (spec 0007, WavingPanel v2
+ * K1). Not a control: no hover, no focus, nothing happens on a press. The
+ * tint is what tells it apart from the bare icon buttons in the same row.
+ * The name is on the square (`role="img"`) and in a tooltip for a pointer.
+ */
+export function KindTile({ label, children }: KindTileProps) {
+  return (
+    <Tooltip label={label}>
+      <span
+        role="img"
+        aria-label={label}
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-field bg-accent-wash text-[11px] font-bold leading-none text-accent"
+      >
+        {children}
+      </span>
+    </Tooltip>
   );
 }

@@ -23,6 +23,10 @@ export const ENGLISH = {
     copyCode: 'Copy code',
     copied: 'Copied',
     notCopied: 'Could not copy',
+    pagination: 'Pages',
+    pagerRange: (first, last, total) => `Entries ${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${total.toLocaleString('en')}`,
+    newer: 'Newer',
+    older: 'Older',
 };
 const LabelsContext = createContext(ENGLISH);
 export function LabelsProvider({ labels, children, }) {

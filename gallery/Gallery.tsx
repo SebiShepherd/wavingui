@@ -2,6 +2,22 @@ import { useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
   Archive,
+  CircleCheck,
+  CircleHelp,
+  CirclePause,
+  CircleX,
+  Container,
+  ExternalLink,
+  FileCode,
+  FolderOpen,
+  GitBranch,
+  HardDrive,
+  Pause,
+  Play,
+  ScrollText,
+  Server,
+  ShieldAlert,
+  ShieldX,
   Globe,
   Mail,
   Bell,
@@ -45,7 +61,10 @@ import {
   HexColorPicker,
   IconButton,
   Kbd,
+  KindTile,
+  LabelsProvider,
   Overline,
+  Pager,
   PageHeader,
   Person,
   Prose,
@@ -860,6 +879,15 @@ export function Gallery() {
             <Table label="Sessions, narrow" columns={SESSION_COLUMNS} rows={SESSIONS} rowKey={(s) => s.id} empty="" />
           </div>
         </div>
+        <div className="space-y-3">
+          <p className="text-xs text-subtle">
+            Columns with a width keep their x position: kind, status and actions are sized, the address takes the rest. Short
+            names, long names and empty line up.
+          </p>
+          <Table label="Sites, short names" columns={SITE_COLUMNS} rows={SITES.slice(0, 2)} rowKey={(s) => s.host} empty="" />
+          <Table label="Sites, long names" columns={SITE_COLUMNS} rows={SITES.slice(2)} rowKey={(s) => s.host} empty="" />
+          <Table label="Sites, empty" columns={SITE_COLUMNS} rows={[]} rowKey={(s) => s.host} empty="No sites yet." />
+        </div>
       </Section>
       <Section
         title="Skeletons"
@@ -900,12 +928,199 @@ export function Gallery() {
           <Tile href="#backup" title="Backup" icon={<Archive className="h-5 w-5" />} description="Nightly restic run to the NAS" />
         </div>
         <Tile href="#backup" layout="row" title="Backup" icon={<Archive className="h-5 w-5" />} meta="Security and care" description={<>… check that the last <mark>backup</mark> ran: read the newest line of the log …</>} />
+        <p className="text-xs text-subtle">
+          Entry tiles for the sections of one record: the icon centred on a title and one line saying where the section
+          stands. The entry that destroys is red and comes last.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Tile href="#files" layout="entry" title="Files" icon={<FolderOpen className="h-5 w-5" />} description="See and change the content" />
+          <Tile href="#access" layout="entry" title="Requests" icon={<ScrollText className="h-5 w-5" />} description="The latest requests" />
+          <Tile href="#names" layout="entry" title="More addresses" icon={<Globe className="h-5 w-5" />} description="www.example.com" />
+          <Tile href="#repo" layout="entry" title="Repository" icon={<GitBranch className="h-5 w-5" />} description="Not connected" />
+          <Tile href="#delete" layout="entry" tone="danger" title="Delete site" icon={<Trash2 className="h-5 w-5" />} description="Remove the content and its DNS records" />
+        </div>
+        <p className="text-xs text-subtle">
+          A state in the icon square: its colour and its own glyph. Warning and danger colour the line too; success keeps it
+          quiet.
+        </p>
+        <div className="grid gap-3 lg:grid-cols-3">
+          <Tile href="#cert" layout="entry" state="success" title="Certificate" icon={<ShieldCheck className="h-5 w-5" />} description="Valid until 4 Mar 2027" />
+          <Tile href="#cert" layout="entry" state="warning" title="Certificate" icon={<ShieldAlert className="h-5 w-5" />} description="Expires in 9 days" />
+          <Tile href="#cert" layout="entry" state="danger" title="Certificate" icon={<ShieldX className="h-5 w-5" />} description="Expired on 2 Dec 2026" />
+        </div>
       </Section>
 
       <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">
         <Prose html={PROSE_SAMPLE} />
       </Section>
+
+      <Section
+        title="Kind tiles"
+        note="What kind of thing a row is: a tinted square with a glyph, or a short word where no neutral glyph exists. Not a control: no hover, no focus, nothing on a press. A tooltip and an accessible name say the kind. Beside the icon buttons it stands apart by its tint."
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          {KINDS.map((kind) => (
+            <KindTile key={kind.label} label={kind.label}>
+              {kind.glyph}
+            </KindTile>
+          ))}
+          <span className="mx-2 h-6 w-px bg-border" aria-hidden />
+          <IconButton label="Open example.com">
+            <ExternalLink className="h-[18px] w-[18px]" aria-hidden />
+          </IconButton>
+          <IconButton label="Pause example.com">
+            <Pause className="h-[18px] w-[18px]" aria-hidden />
+          </IconButton>
+        </div>
+      </Section>
+
+      <Section
+        title="Rows with a kind and a status"
+        note="A kind before the labels, a status at the end of the first line, and the actions right aligned. From a list 384px wide everything shares one line; narrower, the actions take a line of their own at the right. A name too long to sit beside the status pushes the status to the next line, still at the right, and is never cut. In a wide list the status moves with the number of actions; where it must line up, use a table with widths."
+      >
+        <div className="space-y-4 rounded-field bg-bg p-4">
+          <SiteRows />
+          <p className="text-sm text-muted">In a list narrower than 384px, as on a 390px phone:</p>
+          <div className="max-w-[358px]">
+            <SiteRows />
+          </div>
+          <p className="text-sm text-muted">The status on its own line under the address instead, in the detail slot:</p>
+          <div className="max-w-[358px]">
+            <SiteRows statusBelow />
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        title="Pager"
+        note="Under a paged list: which entries are shown, and one step either way. A step that leads nowhere is disabled. With one page or less there is no bar at all. The words come from the labels, here once in English and once in German."
+      >
+        <div className="space-y-4">
+          <Pager offset={0} pageSize={50} total={1284} onNewer={noop} onOlder={noop} />
+          <Pager offset={50} pageSize={50} total={120} onNewer={noop} onOlder={noop} />
+          <Pager offset={100} pageSize={50} total={120} onNewer={noop} onOlder={noop} />
+          <LabelsProvider labels={GERMAN_PAGER}>
+            <Pager offset={0} pageSize={50} total={1284} onNewer={noop} onOlder={noop} />
+          </LabelsProvider>
+          <div className="max-w-[358px]">
+            <LabelsProvider labels={GERMAN_PAGER}>
+              <Pager offset={50} pageSize={50} total={1284} onNewer={noop} onOlder={noop} />
+            </LabelsProvider>
+          </div>
+        </div>
+      </Section>
     </div>
+  );
+}
+
+const GERMAN_PAGER = {
+  pagination: 'Seiten',
+  pagerRange: (first: number, last: number, total: number) =>
+    `Einträge ${first.toLocaleString('de-DE')} bis ${last.toLocaleString('de-DE')} von ${total.toLocaleString('de-DE')}`,
+  newer: 'Neuere',
+  older: 'Ältere',
+};
+
+const KINDS = [
+  { label: 'Static site', glyph: <FileCode className="h-4 w-4" aria-hidden /> },
+  { label: 'Container', glyph: <Container className="h-4 w-4" aria-hidden /> },
+  { label: 'NAS', glyph: <HardDrive className="h-4 w-4" aria-hidden /> },
+  { label: 'System', glyph: <Server className="h-4 w-4" aria-hidden /> },
+  { label: 'PHP site', glyph: 'PHP' },
+];
+
+type SiteStatus = 'running' | 'fault' | 'paused' | 'unchecked';
+
+interface SiteRow {
+  readonly host: string;
+  readonly kind: (typeof KINDS)[number];
+  readonly status: SiteStatus;
+  readonly files: boolean;
+}
+
+const SITES: SiteRow[] = [
+  { host: 'example.com', kind: KINDS[0]!, status: 'running', files: true },
+  { host: 'app.example.com', kind: KINDS[1]!, status: 'fault', files: false },
+  { host: 'a-much-longer-hostname.example.com', kind: KINDS[4]!, status: 'paused', files: false },
+  { host: 'files.example.org', kind: KINDS[0]!, status: 'unchecked', files: true },
+];
+
+const STATUS: Record<SiteStatus, ReactNode> = {
+  running: (
+    <Badge tone="success" icon={<CircleCheck className="h-3 w-3" aria-hidden />}>
+      Running
+    </Badge>
+  ),
+  fault: (
+    <Badge tone="danger" icon={<CircleX className="h-3 w-3" aria-hidden />}>
+      Fault
+    </Badge>
+  ),
+  paused: (
+    <Badge tone="neutral" icon={<CirclePause className="h-3 w-3" aria-hidden />}>
+      Paused
+    </Badge>
+  ),
+  unchecked: (
+    <Badge tone="neutral" icon={<CircleHelp className="h-3 w-3" aria-hidden />}>
+      Unchecked
+    </Badge>
+  ),
+};
+
+/** The row actions: files and delete only where the kind has them, open and pause always, last. */
+function SiteActions({ site }: { readonly site: SiteRow }) {
+  const paused = site.status === 'paused';
+  return (
+    <div className="flex items-center justify-end gap-1">
+      {site.files && (
+        <>
+          <IconButton label={`Delete ${site.host}`}>
+            <Trash2 className="h-[18px] w-[18px]" aria-hidden />
+          </IconButton>
+          <IconButton label={`Files of ${site.host}`}>
+            <FolderOpen className="h-[18px] w-[18px]" aria-hidden />
+          </IconButton>
+        </>
+      )}
+      <IconButton label={`Open ${site.host}`}>
+        <ExternalLink className="h-[18px] w-[18px]" aria-hidden />
+      </IconButton>
+      <IconButton label={`${paused ? 'Resume' : 'Pause'} ${site.host}`}>
+        {paused ? <Play className="h-[18px] w-[18px]" aria-hidden /> : <Pause className="h-[18px] w-[18px]" aria-hidden />}
+      </IconButton>
+    </div>
+  );
+}
+
+const SITE_COLUMNS: TableColumn<SiteRow>[] = [
+  {
+    key: 'kind',
+    header: 'Kind',
+    width: '4.5rem',
+    cell: (s) => <KindTile label={s.kind.label}>{s.kind.glyph}</KindTile>,
+  },
+  { key: 'host', header: 'Address', rowHeader: true, cell: (s) => s.host },
+  { key: 'status', header: 'Status', width: '9rem', cell: (s) => STATUS[s.status] },
+  { key: 'actions', header: 'Actions', headerHidden: true, align: 'end', width: '12rem', cell: (s) => <SiteActions site={s} /> },
+];
+
+/** The sites as list rows, drawn at the gallery's width and at a phone's. */
+function SiteRows({ statusBelow = false }: { readonly statusBelow?: boolean }) {
+  return (
+    <RowList label={statusBelow ? 'Sites, status below' : 'Sites'}>
+      {SITES.map((site) => (
+        <Row
+          key={site.host}
+          leading={<KindTile label={site.kind.label}>{site.kind.glyph}</KindTile>}
+          primary={site.host}
+          trailing={statusBelow ? undefined : STATUS[site.status]}
+          detail={statusBelow ? STATUS[site.status] : undefined}
+          actionAlign="end"
+          action={<SiteActions site={site} />}
+        />
+      ))}
+    </RowList>
   );
 }
 
