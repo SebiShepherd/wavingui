@@ -14,6 +14,7 @@ export * from './FloatingBar';
 export * from './HexColorPicker';
 export * from './Kbd';
 export * from './Page';
+export * from './Pager';
 export * from './Person';
 export * from './Prose';
 export * from './SettingsCard';

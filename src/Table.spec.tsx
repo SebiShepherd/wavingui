@@ -86,4 +86,15 @@ describe('Table', () => {
     expect(screen.getByRole('region', { name: 'Sessions' }).getAttribute('aria-busy')).toBe('true');
     expect(screen.queryByRole('rowheader')).toBeNull();
   });
+
+  it('gives a column its width through a colgroup, and adds none when no column has one', () => {
+    const sized = columns.map((c) => (c.key === 'started' ? { ...c, width: '9rem' } : c));
+    const { container, rerender } = render(<Table label="Sessions" columns={sized} rows={rows} rowKey={(s) => s.id} empty="None" />);
+    const cols = container.querySelectorAll('colgroup col');
+    expect(cols).toHaveLength(3);
+    expect((cols[1] as HTMLElement).style.width).toBe('9rem');
+    expect((cols[0] as HTMLElement).style.width).toBe('');
+    rerender(<Table label="Sessions" columns={columns} rows={rows} rowKey={(s) => s.id} empty="None" />);
+    expect(container.querySelector('colgroup')).toBeNull();
+  });
 });

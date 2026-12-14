@@ -43,3 +43,8 @@ detail into a five-line column while the own session, without an action, read
 on one line (WavingPanel runs mxb6omim and mxbahkxl, wavingui#27). From 384px
 the action stays at the end of the row, as in Hikaru.
 
+## Changed in v0.7.0
+
+`Row` takes `leading` (a kind tile), `trailing` (a status that keeps to the
+first line) and `actionAlign` (`end` puts the narrow action line at the right),
+for WavingPanel v2 R1 (spec 0007, KG2). Without them a row renders as before.

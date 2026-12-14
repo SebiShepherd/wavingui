@@ -68,6 +68,9 @@ version. The rules it summarises live in full beside it, in
 | Buttons | `Button`, `IconButton`, `ButtonLink`, `SplitButton` |
 | Form fields | class recipes in `field` (`FIELD_INPUT`, `SEARCH_PILL`, `filterPill`) |
 | Status | `Badge` |
+| Records read across | `Table` (sortable, `width` per column), `Pager` under a paged list |
+| A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |
+| Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections) |
 | Selection and bulk actions | `Checkbox`, `AvatarSelector`, `ActionBar`, `FloatingBar` |
 | Feedback | `Toast` with `useToast`, `ConfirmDialog`, `Skeleton*` |
 | A modal task | `Dialog` (open and close with a motion), `usePresence` for an overlay of your own |

@@ -31,6 +31,25 @@ interface RowProps {
     readonly detail?: ReactNode;
     /** The row's own controls. Leave it out where the row offers none, as on the own session. */
     readonly action?: ReactNode;
+    /**
+     * Before the labels, which then indent past it on every line: a
+     * `KindTile` (WavingPanel v2, K1).
+     */
+    readonly leading?: ReactNode;
+    /**
+     * At the end of the first line at every width, a status `Badge`. Unlike
+     * `action` it does not take a line of its own in a narrow list; it moves to
+     * the next line, still at the right, only when the longest word of the
+     * labels leaves no room beside it, because a hostname is neither cut nor
+     * broken mid-word (WavingPanel v2, R1).
+     */
+    readonly trailing?: ReactNode;
+    /**
+     * Where the action sits when a narrow list gives it its own line. `start`
+     * (the default) as in Hikaru; `end` puts row actions at the right edge, where
+     * they stand in a wide list too (WavingPanel v2, R1).
+     */
+    readonly actionAlign?: 'start' | 'end';
     /** Replaces the labels and the action, for a row being edited in place. */
     readonly children?: ReactNode;
 }
@@ -42,5 +61,5 @@ interface RowProps {
  * Hikaru's: one line, everything centred. The list's width decides rather than
  * the window's, because a narrow column on a wide screen is the same case.
  */
-export declare function Row({ primary, secondary, badges, detail, action, children }: RowProps): import("react").JSX.Element;
+export declare function Row({ primary, secondary, badges, detail, action, leading, trailing, actionAlign, children }: RowProps): import("react").JSX.Element;
 export {};

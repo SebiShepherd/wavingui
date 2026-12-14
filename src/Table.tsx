@@ -37,6 +37,14 @@ export interface TableColumn<Row> {
    * whole and the table scrolls sideways instead (TB3, TB7). On for free text.
    */
   readonly wrap?: boolean;
+  /**
+   * A CSS width for the column (`'7rem'`, `'20%'`). Columns without one share
+   * what is left, so a column given a width keeps its x position whatever the
+   * rows hold and whether the body shows rows, skeletons, empty or an error
+   * (WavingPanel v2, S0, K1, P1). Content wider than the width still widens
+   * the column and the table scrolls, as TB3 asks; nothing is cut.
+   */
+  readonly width?: string;
 }
 
 interface TableProps<Row> {
@@ -153,6 +161,15 @@ export function Table<Row>({
           {label}
           {loading && showSkeleton ? <span className="sr-only">, {labels.loading}</span> : null}
         </caption>
+        {/* Only when a width is set: a colgroup changes nothing for a table
+            whose columns all size to their content. */}
+        {columns.some((column) => column.width) && (
+          <colgroup>
+            {columns.map((column) => (
+              <col key={column.key} style={column.width ? { width: column.width } : undefined} />
+            ))}
+          </colgroup>
+        )}
         <thead>
           <tr>
             {columns.map((column) => {
