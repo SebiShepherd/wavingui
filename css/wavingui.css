@@ -239,6 +239,19 @@
 
 :root {
   color-scheme: light;
+  /* The padding of a document page (`Page`), and with it where the page title
+     sits. The rail's brand mark starts at the same distance from the top, so
+     the 32px mark and the first line of the 26px title (32.5px tall) share a
+     centre on a phone and on a laptop (WavingPanel v2 section 5, spec 0001
+     "Changed in v0.7.1"). `AppFrame` with a global bar moves the mark into the
+     bar instead (`--rail-top`). The step is Tailwind's `sm`. */
+  --page-pad: 1rem;
+  --rail-top: var(--page-pad);
+}
+@media (width >= 40rem) {
+  :root {
+    --page-pad: 2rem;
+  }
 }
 
 html,
@@ -519,7 +532,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .prose :where(th, td) { padding: 0.4em 0.8em; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
-.prose :where(td code) { overflow-wrap: anywhere; }
+.prose :where(td code) { white-space: nowrap; overflow-wrap: normal; }
 .prose :where(th) { font-weight: 600; background: var(--color-surface-raised); }
 /* The frame carries the background; the block scrolls inside it and stops
    short of the button, so the button never covers a command. */

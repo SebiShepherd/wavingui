@@ -17,7 +17,10 @@ import { Tooltip } from './Tooltip';
  * so the last strip of the app sits below the fold with no way to reach it.
  */
 export function AppFrame({ rail, bar, children, }) {
-    return (_jsxs("div", { className: "flex h-dvh overflow-hidden bg-bg text-fg", children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "relative min-h-0 flex-1 overflow-hidden", children: children })] })] }));
+    return (
+    // With a global bar the rail's mark is centred on the bar (56px tall, so
+    // 12px above a 32px mark); without one it is level with the page title.
+    _jsxs("div", { className: `flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`, children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "relative min-h-0 flex-1 overflow-hidden", children: children })] })] }));
 }
 /** The global bar's frame: one height, one surface. Its contents are the product's. */
 export function TopBar({ children }) {
@@ -39,7 +42,10 @@ const RAIL_TARGET = 'grid h-10 w-10 place-items-center rounded-[10px]';
 export function Rail({ brand, items, footer, }) {
     const L = useLabels();
     const Link = useLink();
-    return (_jsxs("aside", { className: "flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface py-2", children: [brand ? _jsx("div", { className: "mb-3", children: brand }) : null, _jsx("nav", { "aria-label": L.navigation, className: "flex flex-1 flex-col items-center gap-1", children: items.map((item) => item.soon ? (_jsx(Tooltip, { label: L.comingSoon(item.label), side: "right", children: _jsx("span", { "aria-label": L.comingSoon(item.label), "aria-disabled": true, className: `${RAIL_TARGET} cursor-not-allowed text-faint`, children: item.icon }) }, item.id)) : (_jsx(Tooltip, { label: item.label, side: "right", children: _jsx(Link, { href: item.href, "aria-label": item.label, "aria-current": item.active ? 'page' : undefined, className: `${RAIL_TARGET} transition-press ${item.active
+    return (
+    // `--rail-top`: the page's own padding, so the brand mark is level with the
+    // page title; 12px under a global bar (`AppFrame`). See `--page-pad`.
+    _jsxs("aside", { className: "flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2", children: [brand ? _jsx("div", { className: "mb-3", children: brand }) : null, _jsx("nav", { "aria-label": L.navigation, className: "flex flex-1 flex-col items-center gap-1", children: items.map((item) => item.soon ? (_jsx(Tooltip, { label: L.comingSoon(item.label), side: "right", children: _jsx("span", { "aria-label": L.comingSoon(item.label), "aria-disabled": true, className: `${RAIL_TARGET} cursor-not-allowed text-faint`, children: item.icon }) }, item.id)) : (_jsx(Tooltip, { label: item.label, side: "right", children: _jsx(Link, { href: item.href, "aria-label": item.label, "aria-current": item.active ? 'page' : undefined, className: `${RAIL_TARGET} transition-press ${item.active
                             ? 'bg-accent-wash text-accent'
                             : 'text-muted hover:bg-surface-raised hover:text-fg'}`, children: item.icon }) }, item.id))) }), footer ? _jsx("div", { className: "mt-1 flex w-full flex-col items-center gap-1 px-1", children: footer }) : null] }));
 }

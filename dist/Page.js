@@ -14,7 +14,10 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
  * unreadable long before 1080.
  */
 export function Page({ children, width = 'default', }) {
-    return (_jsx("div", { className: "h-full overflow-auto p-4 sm:p-8 [scrollbar-gutter:stable]", children: _jsx("div", { className: `mx-auto ${width === 'narrow' ? 'max-w-[720px]' : 'max-w-[1080px]'}`, children: children }) }));
+    return (
+    // `--page-pad` (16px, 32px from `sm`) is shared with the rail, whose brand
+    // mark sits level with the title this padding places.
+    _jsx("div", { className: "h-full overflow-auto p-(--page-pad) [scrollbar-gutter:stable]", children: _jsx("div", { className: `mx-auto ${width === 'narrow' ? 'max-w-[720px]' : 'max-w-[1080px]'}`, children: children }) }));
 }
 /**
  * The heading of a document page: title, one sentence, and whatever acts on the

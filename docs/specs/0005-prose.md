@@ -93,3 +93,14 @@ at the right edge, because the scrollbar of a scrolling block only shows on
 hover or touch. The copy button turns into a tick for two seconds and takes
 the name "Copied", so sighted users see the copy as well as hear it.
 
+
+## Changed in v0.7.1
+
+Inline code in a table cell stays whole on one line (`white-space: nowrap`)
+instead of breaking at any character. Breaking anywhere, from v0.5.2, split
+words such as "status" and file paths in the middle, and a command or a path is
+read and typed character by character (WavingPanel run mxnvrtu7). WavingPanel
+carried this as a local override; it lives in the kit now, and the product can
+drop its copy. The table scrolls sideways in its own region instead, which
+WCAG 1.4.10 allows for tables. That scroll has no visible hint yet
+(WavingPanel#60, open); a hint on `.prose table` is the next kit change it needs.

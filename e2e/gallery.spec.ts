@@ -224,6 +224,63 @@ test.describe('the v2 kit parts (spec 0007)', () => {
   });
 });
 
+/** Vertical centre of an element's box, and of the first line of a text element. */
+const centre = (el: Element) => {
+  const box = el.getBoundingClientRect();
+  return box.top + box.height / 2;
+};
+const firstLineCentre = (el: Element) => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).lineHeight) / 2;
+
+test.describe('the rail mark is level with what sits beside it (spec 0001, v0.7.1)', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const [width, height] of [
+      [390, 640],
+      [1280, 720],
+    ] as const) {
+      test(`beside a page title at ${width}x${height}, ${theme}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await openGallery(page, theme);
+        const section = page.locator('section', { has: page.getByRole('heading', { name: 'Rail beside a page', exact: true }) });
+        await section.scrollIntoViewIfNeeded();
+        const mark = section.getByRole('img', { name: 'WavingEye' });
+        const title = section.getByRole('heading', { name: 'Sites', level: 1 });
+        const [markY, titleY] = [await mark.evaluate(centre), await title.evaluate(firstLineCentre)];
+        expect(Math.abs(markY - titleY), `mark centre ${markY.toFixed(2)}, title centre ${titleY.toFixed(2)}`).toBeLessThanOrEqual(1);
+
+        // Every rail control fits in the 640px frame, the foot below the last destination.
+        const rail = section.locator('aside');
+        const [railBox, lastItem, foot] = await Promise.all([
+          rail.boundingBox(),
+          rail.getByRole('link').last().boundingBox(),
+          rail.getByRole('button', { name: 'Sign out' }).boundingBox(),
+        ]);
+        if (!railBox || !lastItem || !foot) throw new Error('rail parts not found');
+        expect(foot.y + foot.height, 'the foot runs out of the rail').toBeLessThanOrEqual(railBox.y + railBox.height);
+        const toggle = await rail.getByRole('button').first().boundingBox();
+        expect(toggle?.y ?? 0, 'the foot overlaps the destinations').toBeGreaterThanOrEqual(lastItem.y + lastItem.height);
+      });
+    }
+  }
+
+  test('centred on a global bar', async ({ page }) => {
+    await openGallery(page);
+    const section = page.locator('section', { has: page.getByRole('heading', { name: 'Shell', exact: true }) });
+    await section.scrollIntoViewIfNeeded();
+    const markY = await section.getByRole('img', { name: 'WavingEye' }).evaluate(centre);
+    const barY = await section.locator('header').evaluate(centre);
+    expect(Math.abs(markY - barY), `mark centre ${markY.toFixed(2)}, bar centre ${barY.toFixed(2)}`).toBeLessThanOrEqual(1);
+  });
+});
+
+test('inline code in a prose table stays whole, on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openGallery(page);
+  const code = page.locator('.prose td code', { hasText: '/opt/infra/backup/vps-backup.sh' });
+  await code.scrollIntoViewIfNeeded();
+  const lines = await code.evaluate((el) => el.getClientRects().length);
+  expect(lines, 'the path broke over lines').toBe(1);
+});
+
 test.describe('text sits in the middle of its control', () => {
   test.use({ deviceScaleFactor: 4 });
 

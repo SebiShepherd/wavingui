@@ -27,7 +27,9 @@ export function AppFrame({
   readonly children: ReactNode;
 }) {
   return (
-    <div className="flex h-dvh overflow-hidden bg-bg text-fg">
+    // With a global bar the rail's mark is centred on the bar (56px tall, so
+    // 12px above a 32px mark); without one it is level with the page title.
+    <div className={`flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`}>
       {rail}
       <div className="flex min-w-0 flex-1 flex-col">
         {bar}
@@ -87,7 +89,9 @@ export function Rail({
   const L = useLabels();
   const Link = useLink();
   return (
-    <aside className="flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface py-2">
+    // `--rail-top`: the page's own padding, so the brand mark is level with the
+    // page title; 12px under a global bar (`AppFrame`). See `--page-pad`.
+    <aside className="flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2">
       {brand ? <div className="mb-3">{brand}</div> : null}
       <nav aria-label={L.navigation} className="flex flex-1 flex-col items-center gap-1">
         {items.map((item) =>
