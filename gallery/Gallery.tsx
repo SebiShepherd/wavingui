@@ -26,6 +26,7 @@ import {
   Gauge,
   Home,
   KeyRound,
+  LogOut,
   Laptop,
   Pencil,
   Plus,
@@ -65,6 +66,7 @@ import {
   LabelsProvider,
   Overline,
   Pager,
+  Page,
   PageHeader,
   Person,
   Prose,
@@ -165,7 +167,10 @@ export function Gallery() {
       </header>
 
       <Section title="Shell" note="Rail, global bar and theme toggle. The product says which rail item is active.">
-        <div className="flex h-56 overflow-hidden rounded-field border border-border">
+        {/* Stands in for AppFrame with a bar, which sets the same 12px. 240px tall:
+            at 224 the settings target at the foot was cut by 2px, and 6px once
+            the mark moved down to the bar's centre. */}
+        <div className="flex h-60 overflow-hidden rounded-field border border-border [--rail-top:0.75rem]">
           <Rail
             brand={<BrandMark mark={wavingeye.mark} label="WavingEye" />}
             items={[
@@ -1006,6 +1011,37 @@ export function Gallery() {
             <LabelsProvider labels={GERMAN_PAGER}>
               <Pager offset={50} pageSize={50} total={1284} onNewer={noop} onOlder={noop} />
             </LabelsProvider>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        title="Rail beside a page"
+        note="A frame without a global bar, 640px tall like a phone held upright. The brand mark sits level with the page title: the rail starts at the page's own padding, 16px on a phone and 32px from sm. Five destinations and two controls at the foot still fit."
+      >
+        <div className="flex h-[640px] overflow-hidden rounded-field border border-border bg-bg">
+          <Rail
+            brand={<BrandMark mark={wavingeye.mark} label="WavingEye" />}
+            items={[
+              { id: 'home', label: 'Home', href: '#home', icon: <Home className="h-5 w-5" aria-hidden /> },
+              { id: 'access', label: 'Access', href: '#access', icon: <KeyRound className="h-5 w-5" aria-hidden /> },
+              { id: 'log', label: 'Log', href: '#log', icon: <ScrollText className="h-5 w-5" aria-hidden /> },
+              { id: 'sites', label: 'Sites', href: '#sites', icon: <Globe className="h-5 w-5" aria-hidden />, active: true },
+              { id: 'wiki', label: 'Wiki', href: '#wiki', icon: <Archive className="h-5 w-5" aria-hidden /> },
+            ]}
+            footer={
+              <div className="flex flex-col items-center gap-2">
+                <ThemeToggle choice={theme} onChange={changeTheme} />
+                <IconButton label="Sign out" tooltipSide="right">
+                  <LogOut className="h-[18px] w-[18px]" aria-hidden />
+                </IconButton>
+              </div>
+            }
+          />
+          <div className="min-w-0 flex-1">
+            <Page>
+              <PageHeader title="Sites" description="Every address the server answers." />
+            </Page>
           </div>
         </div>
       </Section>

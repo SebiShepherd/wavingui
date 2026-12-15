@@ -272,3 +272,18 @@ build covered and what it moved.
   over the section above. A panel opened by nobody now always opens down.
 - **Not portable from Hikaru:** the action-budget test and the menu-width test
   exercised Hikaru's own bulk bar and assignee picker. They stay in Hikaru.
+
+## Changed in v0.7.1
+
+The rail's brand mark sits level with the page title (WavingPanel `docs/specs/v2.md`
+section 5, amended and approved on SebiShepherd/WavingPanel#66). The rail
+started 8px from the top, so the centre of its 32px mark was at 24px, while the
+first line of a `PageHeader` title has its centre at 32.25px on a phone and
+48.25px from `sm`. Both now read one variable: `--page-pad` in
+`css/wavingui.css` (16px, 32px from `sm`) pads `Page` and starts the rail
+(`--rail-top`), so the mark's centre is the padding plus 16px and the title's
+the padding plus 16.25px. Measured in the gallery at 390x640 and 1280x720, light
+and dark: mark 32 against title 32.25, and 48 against 48.25. Under a global bar
+`AppFrame` sets `--rail-top` to 12px, which centres the mark on the 56px bar
+(28 against 28; it was 24). The gallery checks both within 1px, and that five
+destinations and two controls at the foot fit a 640px rail.
