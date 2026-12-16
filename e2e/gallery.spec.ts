@@ -412,6 +412,8 @@ async function raiseToast(page: Page) {
   // The provider's toast is drawn after the gallery, so it is the last one with this text.
   const toast = page.getByRole('status').filter({ hasText: '3 tickets moved to trash' }).last();
   await expect(toast).toHaveAttribute('aria-live', 'polite');
+  // Measure where it rests, not mid pop-in: the entrance scales from 0.97.
+  await toast.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   const box = await toast.boundingBox();
   if (!box) throw new Error('no toast');
   return box;
