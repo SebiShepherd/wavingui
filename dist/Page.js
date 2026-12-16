@@ -15,8 +15,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
  */
 export function Page({ children, width = 'default', }) {
     return (
-    // `--page-pad` (16px, 32px from `sm`) is shared with the rail, whose brand
-    // mark sits level with the title this padding places.
+    // `--page-pad` (16px, 32px from `sm`) is shared with the rail on a phone,
+    // where its brand mark sits level with the title this padding places.
     _jsx("div", { className: "h-full overflow-auto p-(--page-pad) [scrollbar-gutter:stable]", children: _jsx("div", { className: `mx-auto ${width === 'narrow' ? 'max-w-[720px]' : 'max-w-[1080px]'}`, children: children }) }));
 }
 /**

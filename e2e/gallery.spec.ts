@@ -231,21 +231,31 @@ const centre = (el: Element) => {
 };
 const firstLineCentre = (el: Element) => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).lineHeight) / 2;
 
-test.describe('the rail mark is level with what sits beside it (spec 0001, v0.7.1)', () => {
+test.describe('where the rail mark sits (spec 0001, v0.7.1 and v0.7.2)', () => {
   for (const theme of ['light', 'dark'] as const) {
     for (const [width, height] of [
       [390, 640],
       [1280, 720],
     ] as const) {
-      test(`beside a page title at ${width}x${height}, ${theme}`, async ({ page }) => {
+      const phone = width < 640;
+      test(`${phone ? 'level with the page title' : 'as far from the top as from the sides'} at ${width}x${height}, ${theme}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await openGallery(page, theme);
         const section = page.locator('section', { has: page.getByRole('heading', { name: 'Rail beside a page', exact: true }) });
         await section.scrollIntoViewIfNeeded();
         const mark = section.getByRole('img', { name: 'WavingEye' });
         const title = section.getByRole('heading', { name: 'Sites', level: 1 });
-        const [markY, titleY] = [await mark.evaluate(centre), await title.evaluate(firstLineCentre)];
-        expect(Math.abs(markY - titleY), `mark centre ${markY.toFixed(2)}, title centre ${titleY.toFixed(2)}`).toBeLessThanOrEqual(1);
+        if (phone) {
+          const [markY, titleY] = [await mark.evaluate(centre), await title.evaluate(firstLineCentre)];
+          expect(Math.abs(markY - titleY), `mark centre ${markY.toFixed(2)}, title centre ${titleY.toFixed(2)}`).toBeLessThanOrEqual(1);
+        } else {
+          const [railBox, markBox] = [await section.locator('aside').boundingBox(), await mark.boundingBox()];
+          if (!railBox || !markBox) throw new Error('rail or mark not found');
+          const top = markBox.y - railBox.y;
+          const side = markBox.x - railBox.x;
+          expect(Math.abs(top - 12), `mark ${top.toFixed(2)}px from the top`).toBeLessThanOrEqual(0.5);
+          expect(Math.abs(top - side), `top ${top.toFixed(2)}, side ${side.toFixed(2)}`).toBeLessThanOrEqual(1);
+        }
 
         // Every rail control fits in the 640px frame, the foot below the last destination.
         const rail = section.locator('aside');
@@ -270,6 +280,64 @@ test.describe('the rail mark is level with what sits beside it (spec 0001, v0.7.
     const barY = await section.locator('header').evaluate(centre);
     expect(Math.abs(markY - barY), `mark centre ${markY.toFixed(2)}, bar centre ${barY.toFixed(2)}`).toBeLessThanOrEqual(1);
   });
+});
+
+test.describe('a running button (spec 0001, v0.7.2)', () => {
+  test('keeps its width, its focus and its name, and takes no second click', async ({ page }) => {
+    await openGallery(page);
+    for (const name of ['Add site', 'Save changes', 'Pause']) {
+      const [rest, running] = [page.getByRole('button', { name, exact: true }).nth(0), page.getByRole('button', { name, exact: true }).nth(1)];
+      await running.scrollIntoViewIfNeeded();
+      await expect(rest).not.toHaveAttribute('aria-busy');
+      await expect(running).toHaveAttribute('aria-busy', 'true');
+      await expect(running).toHaveAttribute('aria-disabled', 'true');
+      // Not `disabled`, which would take it out of the tab order (Playwright's isDisabled also counts aria-disabled).
+      expect(await running.evaluate((el) => (el as HTMLButtonElement).disabled), `${name} is disabled`).toBe(false);
+      await running.focus();
+      await expect(running).toBeFocused();
+      const [a, b] = [await rest.boundingBox(), await running.boundingBox()];
+      expect(Math.abs((a?.width ?? 0) - (b?.width ?? -1)), `${name}: ${a?.width} at rest, ${b?.width} running`).toBeLessThanOrEqual(0.5);
+    }
+    const section = (name: string) => page.locator('section', { has: page.getByRole('heading', { name, exact: true }) });
+    const icon = section('Icon buttons').getByRole('button', { name: 'Pause example.com', exact: true });
+    await expect(icon).toHaveAttribute('aria-busy', 'true');
+    await expect(icon.locator('svg.spin')).toHaveCount(1);
+
+    // The live one: pressed, it runs for two seconds with the focus on it, and a second press changes nothing.
+    const buttons = section('Buttons');
+    const live = buttons.getByRole('button', { name: 'Pause example.com', exact: true });
+    await live.scrollIntoViewIfNeeded();
+    const before = await live.boundingBox();
+    await live.click();
+    await expect(live).toHaveAttribute('aria-busy', 'true');
+    await expect(live).toBeFocused();
+    await expect(page.getByRole('status').filter({ hasText: 'Pausing example.com' })).toHaveCount(1);
+    const during = await live.boundingBox();
+    expect(during?.width, 'the button changed width when it started running').toBe(before?.width);
+    // force: Playwright waits for an aria-disabled button to be enabled, which is exactly the wait under test.
+    await live.click({ force: true });
+    await expect(buttons.getByRole('button', { name: 'Resume example.com' })).toBeVisible({ timeout: 4000 });
+    // One run, not two: a second toggle would have brought Pause back.
+    await page.waitForTimeout(2500);
+    await expect(buttons.getByRole('button', { name: 'Resume example.com' })).not.toHaveAttribute('aria-busy');
+    await expect(buttons.getByRole('button', { name: 'Pause example.com', exact: true })).toHaveCount(0);
+  });
+
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    test(`the spinner turns, slower under reduced motion (${motion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await openGallery(page);
+      const spinner = page
+        .locator('section', { has: page.getByRole('heading', { name: 'Icon buttons', exact: true }) })
+        .getByRole('button', { name: 'Pause example.com', exact: true })
+        .locator('svg.spin');
+      const style = await spinner.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { name: s.animationName, duration: s.animationDuration, count: s.animationIterationCount };
+      });
+      expect(style).toEqual({ name: 'wui-spin', duration: motion === 'reduce' ? '6s' : '1s', count: 'infinite' });
+    });
+  }
 });
 
 test('inline code in a prose table stays whole, on one line', async ({ page }) => {
@@ -332,6 +400,44 @@ test.describe('ux shots @visual', () => {
       await openGallery(page);
       mkdirSync('test-results/ux', { recursive: true });
       await page.screenshot({ path: `test-results/ux/gallery-${width}.png`, fullPage: true });
+    });
+  }
+});
+
+test.describe('a toast keeps clear of the row it reports on (WavingPanel#60)', () => {
+  for (const [width, height] of [
+    [1280, 720],
+    [1024, 720],
+  ] as const) {
+    test(`at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openGallery(page);
+      const trigger = page.getByRole('button', { name: 'Show one with Undo' });
+      await trigger.scrollIntoViewIfNeeded();
+      await trigger.click();
+      // The provider's toast is drawn after the gallery, so it is the last one with this text.
+      const toast = page.getByRole('status').filter({ hasText: '3 tickets moved to trash' }).last();
+      await expect(toast).toHaveAttribute('aria-live', 'polite');
+      // Put the last row of a sites table where the toast is, as a list scrolled to its end would.
+      const row = page.getByRole('table', { name: 'Sites, short names' }).getByRole('row').last();
+      const [toastY, rowY] = [await toast.evaluate(centre), await row.evaluate(centre)];
+      await page.evaluate((dy) => window.scrollBy(0, dy), rowY - toastY);
+      const box = await toast.boundingBox();
+      if (!box) throw new Error('no toast');
+      const parts = await row.locator('button, span.rounded-pill').evaluateAll((nodes) =>
+        nodes.map((n) => {
+          const r = n.getBoundingClientRect();
+          return { name: n.getAttribute('aria-label') ?? n.textContent?.trim() ?? '', left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        }),
+      );
+      expect(parts.length).toBeGreaterThan(0);
+      const covered = parts.filter(
+        (p) => p.left < box.x + box.width && p.right > box.x && p.top < box.y + box.height && p.bottom > box.y,
+      );
+      expect(
+        covered.map((p) => p.name),
+        `toast at x ${Math.round(box.x)} to ${Math.round(box.x + box.width)}, y ${Math.round(box.y)} to ${Math.round(box.y + box.height)}`,
+      ).toEqual([]);
     });
   }
 });

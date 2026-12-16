@@ -141,9 +141,20 @@ export function Gallery() {
   const [checked, setChecked] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [sitePaused, setSitePaused] = useState(false);
   const toast = useToast();
   const noop = () => undefined;
   useThemeSync(theme);
+
+  // Stands in for a server call of two seconds, the range a running state is for.
+  function switchSite() {
+    setSwitching(true);
+    setTimeout(() => {
+      setSwitching(false);
+      setSitePaused((was) => !was);
+    }, 2000);
+  }
 
   function changeTheme(next: ThemeChoice) {
     setTheme(next);
@@ -271,7 +282,10 @@ export function Gallery() {
         </div>
       </Section>
 
-      <Section title="Icon buttons" note="Round, one glyph, named by a tooltip and an accessible name.">
+      <Section
+        title="Icon buttons"
+        note="Round, one glyph, named by a tooltip and an accessible name. Running: the glyph turns into a spinner, the button keeps its focus and takes no second click."
+      >
         <div className="flex items-center gap-3">
           <IconButton label="Notifications">
             <Bell className="h-[18px] w-[18px]" aria-hidden />
@@ -281,6 +295,9 @@ export function Gallery() {
           </IconButton>
           <IconButton label="Add" disabled>
             <Plus className="h-[18px] w-[18px]" aria-hidden />
+          </IconButton>
+          <IconButton label="Pause example.com" busy>
+            <Pause className="h-[18px] w-[18px]" aria-hidden />
           </IconButton>
         </div>
       </Section>
@@ -545,7 +562,7 @@ export function Gallery() {
       </Section>
       <Section
         title="Toast"
-        note="What replaced the browser confirmation on everything that can be taken back. One at a time, six seconds, and the way back is in the toast rather than in a dialog beforehand. Where the action is final there is no way back to offer, so the toast carries the one thing worth doing next instead."
+        note="What replaced the browser confirmation on everything that can be taken back. One at a time, six seconds, and the way back is in the toast rather than in a dialog beforehand. Where the action is final there is no way back to offer, so the toast carries the one thing worth doing next instead. It appears at the bottom, from sm at the start, past the rail, clear of the status and the actions at the end of a row; on a phone it is centred."
       >
         <div className="flex flex-wrap items-start gap-4">
           <Toast message="3 tickets moved to trash" undo={noop} onDismiss={noop} />
@@ -650,7 +667,7 @@ export function Gallery() {
       </Section>
       <Section
         title="Buttons"
-        note="Four variants, two sizes, and each one disabled beside itself. A fifth variant would be a fifth meaning."
+        note="Four variants, two sizes, and each one disabled beside itself. A fifth variant would be a fifth meaning. Running, each beside itself at rest: a spinner in place of the glyph, or over the words where there is none, at the same width, focus kept, no second click."
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="primary">
@@ -690,6 +707,39 @@ export function Gallery() {
           <Button size="sm" variant="danger">
             Small danger
           </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button variant="primary">
+            <Plus className="h-4 w-4" aria-hidden />
+            Add site
+          </Button>
+          <Button variant="primary" busy>
+            <Plus className="h-4 w-4" aria-hidden />
+            Add site
+          </Button>
+          <Button variant="secondary">Save changes</Button>
+          <Button variant="secondary" busy>
+            Save changes
+          </Button>
+          <Button size="sm" variant="secondary">
+            <Pause className="h-4 w-4" aria-hidden />
+            Pause
+          </Button>
+          <Button size="sm" variant="secondary" busy>
+            <Pause className="h-4 w-4" aria-hidden />
+            Pause
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button size="sm" variant="secondary" busy={switching} onClick={switchSite}>
+            {sitePaused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+            {sitePaused ? 'Resume example.com' : 'Pause example.com'}
+          </Button>
+          <span className="text-xs text-subtle">Runs for two seconds when pressed.</span>
+          {/* What is running is the product's to say, in a polite live region that is there before it speaks. */}
+          <p role="status" className="sr-only">
+            {switching ? (sitePaused ? 'Resuming example.com' : 'Pausing example.com') : ''}
+          </p>
         </div>
       </Section>
       <Section
@@ -1017,7 +1067,7 @@ export function Gallery() {
 
       <Section
         title="Rail beside a page"
-        note="A frame without a global bar, 640px tall like a phone held upright. The brand mark sits level with the page title: the rail starts at the page's own padding, 16px on a phone and 32px from sm. Five destinations and two controls at the foot still fit."
+        note="A frame without a global bar, 640px tall like a phone held upright. On a phone the brand mark sits level with the page title: the rail starts at the page's own padding, 16px. From sm the mark sits 12px from the top, as far as from the rail's sides. Five destinations and two controls at the foot still fit."
       >
         <div className="flex h-[640px] overflow-hidden rounded-field border border-border bg-bg">
           <Rail

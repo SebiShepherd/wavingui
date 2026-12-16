@@ -89,8 +89,10 @@ export function Rail({
   const L = useLabels();
   const Link = useLink();
   return (
-    // `--rail-top`: the page's own padding, so the brand mark is level with the
-    // page title; 12px under a global bar (`AppFrame`). See `--page-pad`.
+    // `--rail-top`: on a phone the page's own padding, so the brand mark is
+    // level with the page title; from `sm`, and under a global bar
+    // (`AppFrame`), 12px, as far from the top as from the sides. See
+    // `--page-pad` in css/wavingui.css.
     <aside className="flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2">
       {brand ? <div className="mb-3">{brand}</div> : null}
       <nav aria-label={L.navigation} className="flex flex-1 flex-col items-center gap-1">

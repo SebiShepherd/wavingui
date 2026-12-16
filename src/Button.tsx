@@ -1,4 +1,13 @@
-import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import {
+  Children,
+  isValidElement,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from 'react';
+import { LoaderCircle } from 'lucide-react';
 import { useLink } from './link';
 import { opticalText } from './opticalText';
 import { Tooltip, type TooltipSide } from './Tooltip';
@@ -70,7 +79,7 @@ const SIZE: Record<ButtonSize, string> = {
 };
 
 const BASE =
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
 
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export function buttonClass(
@@ -81,11 +90,61 @@ export function buttonClass(
   return `${BASE} ${SIZE[size]} ${VARIANT[variant]} ${className ?? ''}`;
 }
 
+/**
+ * The running state, shared by `Button` and `IconButton` (spec 0001, "Changed
+ * in v0.7.2"). While an action runs the button says so instead of greying out:
+ * Polaris, "use `loading` over `disabled` because `loading` communicates that
+ * an action is in progress", and Primer gives 1 to 3 s an indeterminate
+ * loading state. It stays in the tab order with `aria-disabled`, not
+ * `disabled`, so focus is not lost (Primer, Button accessibility), sets
+ * `aria-busy`, and swallows the click, so a second press sends nothing and a
+ * submit button does not submit. What is running is said by the product in a
+ * polite live region (WCAG 4.1.3): it knows the words, the kit does not.
+ */
+const BUSY = {
+  'aria-busy': true,
+  'aria-disabled': true,
+  onClick: (event: MouseEvent<HTMLButtonElement>) => event.preventDefault(),
+} as const;
+
+/**
+ * The spinner, at the size of the glyph it stands in for, so nothing moves.
+ * `spin` turns it, and slows it to one turn in 6 s under reduced motion
+ * rather than stopping it (css/wavingui.css).
+ */
+function Spinner({ like, fallback }: { readonly like?: ReactNode; readonly fallback: string }) {
+  const size = isValidElement(like) ? (like as ReactElement<{ className?: string }>).props.className : undefined;
+  return <LoaderCircle className={`spin shrink-0 ${size ?? fallback}`} aria-hidden />;
+}
+
+/**
+ * A running button's content. A leading glyph gives its place to the spinner
+ * and the label stays (Primer: "The spinner replaces the leading icon"). A
+ * button that is only words has no place to give, and a spinner beside the
+ * words would widen it, so the spinner covers the words, which stay in the
+ * layout, unseen, to hold the width and the accessible name (Primer, Polaris
+ * and Atlassian replace the content the same way).
+ */
+function running(children: ReactNode): ReactNode {
+  const [first, ...others] = Children.toArray(children);
+  if (isValidElement(first) && others.length > 0) {
+    return [<Spinner key="spinner" like={first} fallback="h-4 w-4" />, opticalText(others)];
+  }
+  return (
+    <span className="relative inline-flex items-center justify-center">
+      <span className="inline-flex items-center gap-2 opacity-0">{opticalText(children)}</span>
+      <Spinner fallback="absolute h-4 w-4" />
+    </span>
+  );
+}
+
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
   readonly variant?: ButtonVariant;
   readonly size?: ButtonSize;
   readonly className?: string;
   readonly children?: ReactNode;
+  /** An action is running: a spinner, focus kept, no second click. */
+  readonly busy?: boolean;
   /** React 19 passes `ref` as an ordinary prop, so no `forwardRef` is needed. */
   readonly ref?: Ref<HTMLButtonElement>;
 }
@@ -95,12 +154,13 @@ export function Button({
   size = 'md',
   className,
   type = 'button',
+  busy = false,
   children,
   ...rest
 }: ButtonProps) {
   return (
-    <button type={type} className={buttonClass(variant, size, className)} {...rest}>
-      {opticalText(children)}
+    <button type={type} className={buttonClass(variant, size, className)} {...rest} {...(busy ? BUSY : {})}>
+      {busy ? running(children) : opticalText(children)}
     </button>
   );
 }
@@ -141,6 +201,8 @@ interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   readonly className?: string;
   /** Which side the tooltip prefers. It flips when that side has no room. */
   readonly tooltipSide?: TooltipSide;
+  /** An action is running: the glyph turns into a spinner, focus kept, no second click. */
+  readonly busy?: boolean;
   readonly children: ReactNode;
   /** React 19 passes `ref` as an ordinary prop, so no `forwardRef` is needed. */
   readonly ref?: Ref<HTMLButtonElement>;
@@ -162,6 +224,7 @@ export function IconButton({
   className,
   tooltipSide = 'bottom',
   type = 'button',
+  busy = false,
   children,
   ...rest
 }: IconButtonProps) {
@@ -170,12 +233,13 @@ export function IconButton({
       <button
         type={type}
         aria-label={label}
-        className={`grid h-9 w-9 shrink-0 place-items-center rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-45 ${
+        className={`grid h-9 w-9 shrink-0 place-items-center rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-45 ${
           active ? 'bg-accent-wash text-accent' : 'text-muted hover:bg-surface-raised hover:text-fg'
         } ${className ?? ''}`}
         {...rest}
+        {...(busy ? BUSY : {})}
       >
-        {opticalText(children)}
+        {busy ? <Spinner like={children} fallback="h-[18px] w-[18px]" /> : opticalText(children)}
       </button>
     </Tooltip>
   );
