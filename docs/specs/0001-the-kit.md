@@ -398,3 +398,33 @@ Sources, all read 2026-12-16:
 - Atlassian, Flag usage: https://atlassian.design/components/flag/usage
 - W3C, Understanding SC 2.4.11 Focus Not Obscured (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
 - WavingPanel `docs/research/loading-states.md` (Atlassian button "in place of the button label", WCAG 4.1.3), sources read 2026-12-15
+
+## Changed in v0.7.3
+
+**Toasts sit at the top centre from `sm`, at the bottom on a phone.** The
+sponsor rejected v0.7.2's bottom start ("unten links maximal unintuitiv") and
+chose after seeing mockups of six placements: the bottom right covers the
+status and the actions of the row the toast reports on (WavingPanel#60), the
+bottom left reads as unintuitive, and the top centre sits over the page head,
+whose title is at the start and whose actions are at the end, so nothing under
+it is clickable. Carbon's toasts and Shopify's web admin toast are at the top
+as well (sources under v0.7.2).
+
+From 40rem the toast is centred over the content area right of the 56px rail
+(`left: 3.5rem`, not the whole window) and 16px from the top. Below 40rem it
+stays at the bottom, 80px up so the floating bar is clear, and spans the page
+less its 16px padding on each side. Still one toast, `role="status"` with
+`aria-live="polite"`, six seconds, the undo drain line, dismissible. Under
+`AppFrame` with a global bar the toast lies over that bar; no consumer runs one
+with toasts yet, and a finding there would move it below the bar.
+
+Measured in the gallery, light and dark, with the "Limits" page head scrolled
+to where a `Page` puts it (32px from the top): at 1280x720 the toast runs from
+x 517.5 to 818.5, centre 668 against the content area's 668, y 16 to 77, and
+"New limit" sits at x 1038 to 1132; at 1024x720 from 389.5 to 690.5, centre 540
+against 540, and "New limit" at 882 to 976. At 390x640 it runs from x 16 to
+374 (358 = 390 less 2x16), y 499 to 560, and a viewport floating bar (50px
+tall, 12px off the bottom) starts at 578. The check in `e2e/gallery.spec.ts`
+holds the centre within 1px and the top within 24px, requires no overlap with
+the page head's action, and on a phone the width, the side inset and a bottom
+edge above the bar.

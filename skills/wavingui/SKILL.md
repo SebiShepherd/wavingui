@@ -72,7 +72,7 @@ version. The rules it summarises live in full beside it, in
 | A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |
 | Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections) |
 | Selection and bulk actions | `Checkbox`, `AvatarSelector`, `ActionBar`, `FloatingBar` |
-| Feedback | `Toast` with `useToast` (bottom, at the start from `sm`, clear of a row's status and actions), `ConfirmDialog`, `Skeleton*` |
+| Feedback | `Toast` with `useToast` (top centre of the content area from `sm`, over the page head and clear of its actions; bottom, full width on a phone), `ConfirmDialog`, `Skeleton*` |
 | A modal task | `Dialog` (open and close with a motion), `usePresence` for an overlay of your own |
 | People | `Avatar`, `Person` |
 | Brand mark | `BrandMark` with `mark` from `@wavingeye/brand/<product>/paths.json` |

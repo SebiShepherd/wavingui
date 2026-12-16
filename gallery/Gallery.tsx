@@ -562,7 +562,7 @@ export function Gallery() {
       </Section>
       <Section
         title="Toast"
-        note="What replaced the browser confirmation on everything that can be taken back. One at a time, six seconds, and the way back is in the toast rather than in a dialog beforehand. Where the action is final there is no way back to offer, so the toast carries the one thing worth doing next instead. It appears at the bottom, from sm at the start, past the rail, clear of the status and the actions at the end of a row; on a phone it is centred."
+        note="What replaced the browser confirmation on everything that can be taken back. One at a time, six seconds, and the way back is in the toast rather than in a dialog beforehand. Where the action is final there is no way back to offer, so the toast carries the one thing worth doing next instead. From sm it appears at the top, centred over the page right of the rail, where the page head has nothing to click; on a phone it sits at the bottom, the width of the page, above the floating bar."
       >
         <div className="flex flex-wrap items-start gap-4">
           <Toast message="3 tickets moved to trash" undo={noop} onDismiss={noop} />

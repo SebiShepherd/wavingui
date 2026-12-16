@@ -141,25 +141,26 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
         // status" and "Tag" buttons of the very bulk bar that raised it, while
         // the selection was still live.
         //
-        // Above it at every width. "Beside it on a wide screen" was the rule
-        // before, and beside it is where the bar keeps its way out of selection
-        // mode: the confirmation covered "Clear" while the selection it was
-        // confirming was still live.
+        // Above it on a phone; from `sm` it is at the other edge. "Beside it on
+        // a wide screen" was the rule before, and beside it is where the bar
+        // keeps its way out of selection mode: the confirmation covered "Clear"
+        // while the selection it was confirming was still live.
         // The two are deliberately the same kind of surface (one floating-bar
         // vocabulary, per docs/design/surfaces/theme.md), which is exactly why
         // they must not stack: two identical bars in one place read as one bar
         // that changed its mind.
         //
-        // From `sm` at the start, past the 56px rail and the page's padding,
-        // not at the end (spec 0001, "Changed in v0.7.2"). A row's status and
-        // its actions sit at the end (`Table` `align: 'end'`, `Row`
-        // `trailing`), so a toast in the bottom-right corner covered the
-        // badge and the buttons of the very row it reported on, the focused
-        // one included (WavingPanel#60; WCAG 2.4.11). The start of a row holds
-        // its name, which the toast's message repeats. Atlassian's flags sit
-        // bottom left as well. On a phone no edge is free, so it stays
-        // centred.
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 sm:justify-start sm:pr-6 sm:pl-[calc(3.5rem+var(--page-pad))]">
+        // From `sm` at the top, centred over the content area right of the
+        // 56px rail, 16px down (spec 0001, "Changed in v0.7.3"). The bottom
+        // right covered the status and the actions of the row it reported on
+        // (WavingPanel#60; WCAG 2.4.11); the bottom start, v0.7.2's answer,
+        // the sponsor rejected as unintuitive. The middle of the top edge is
+        // over the page head, whose title is at the start and whose actions
+        // are at the end: nothing there to click.
+        //
+        // On a phone at the bottom, the width of the page less its 16px
+        // padding on each side, 80px up so the floating bar stays clear.
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:bottom-auto sm:left-14 sm:top-4 sm:flex sm:justify-center sm:px-6">
           <Toast
             message={current.message}
             undo={
