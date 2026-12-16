@@ -43,8 +43,10 @@ export function Rail({ brand, items, footer, }) {
     const L = useLabels();
     const Link = useLink();
     return (
-    // `--rail-top`: the page's own padding, so the brand mark is level with the
-    // page title; 12px under a global bar (`AppFrame`). See `--page-pad`.
+    // `--rail-top`: on a phone the page's own padding, so the brand mark is
+    // level with the page title; from `sm`, and under a global bar
+    // (`AppFrame`), 12px, as far from the top as from the sides. See
+    // `--page-pad` in css/wavingui.css.
     _jsxs("aside", { className: "flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2", children: [brand ? _jsx("div", { className: "mb-3", children: brand }) : null, _jsx("nav", { "aria-label": L.navigation, className: "flex flex-1 flex-col items-center gap-1", children: items.map((item) => item.soon ? (_jsx(Tooltip, { label: L.comingSoon(item.label), side: "right", children: _jsx("span", { "aria-label": L.comingSoon(item.label), "aria-disabled": true, className: `${RAIL_TARGET} cursor-not-allowed text-faint`, children: item.icon }) }, item.id)) : (_jsx(Tooltip, { label: item.label, side: "right", children: _jsx(Link, { href: item.href, "aria-label": item.label, "aria-current": item.active ? 'page' : undefined, className: `${RAIL_TARGET} transition-press ${item.active
                             ? 'bg-accent-wash text-accent'
                             : 'text-muted hover:bg-surface-raised hover:text-fg'}`, children: item.icon }) }, item.id))) }), footer ? _jsx("div", { className: "mt-1 flex w-full flex-col items-center gap-1 px-1", children: footer }) : null] }));

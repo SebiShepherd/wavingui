@@ -25,8 +25,8 @@ export function Page({
   readonly width?: PageWidth;
 }) {
   return (
-    // `--page-pad` (16px, 32px from `sm`) is shared with the rail, whose brand
-    // mark sits level with the title this padding places.
+    // `--page-pad` (16px, 32px from `sm`) is shared with the rail on a phone,
+    // where its brand mark sits level with the title this padding places.
     <div className="h-full overflow-auto p-(--page-pad) [scrollbar-gutter:stable]">
       <div className={`mx-auto ${width === 'narrow' ? 'max-w-[720px]' : 'max-w-[1080px]'}`}>
         {children}

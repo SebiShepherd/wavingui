@@ -287,3 +287,114 @@ and dark: mark 32 against title 32.25, and 48 against 48.25. Under a global bar
 `AppFrame` sets `--rail-top` to 12px, which centres the mark on the 56px bar
 (28 against 28; it was 24). The gallery checks both within 1px, and that five
 destinations and two controls at the foot fit a 640px rail.
+
+## Changed in v0.7.2
+
+Three changes from WavingPanel, each with a gallery section and a check in
+`e2e/gallery.spec.ts`.
+
+**A running state for `Button` and `IconButton` (`busy`).** The sponsor asked
+on 2026-12-15 and 2026-12-16 that every app show it, and WavingPanel
+`docs/specs/v2.md` R1 (approved) describes it: while pausing runs, the button
+shows a spinner in place of its glyph, takes no second click and stays
+focusable. WavingPanel built it by hand in `web/src/screens/Sites.tsx` and
+`Site.tsx` (a `LoaderCircle` with `animate-spin` as the child, `aria-disabled`,
+a guard in `onClick`); `busy` replaces all three one to one, and the
+product keeps its own polite live region with the words ("example.com wird
+pausiert"), which the kit cannot know.
+
+- `busy` sets `aria-busy="true"` and `aria-disabled="true"`, not `disabled`,
+  and swallows the click (`preventDefault`, so a submit button does not
+  submit). Primer, Button accessibility: "For loading buttons, don't remove
+  them from the DOM or add `disabled` to avoid disrupting focus and keyboard
+  navigation", and add `aria-disabled="true"` instead. Polaris, Button: "For
+  async operations, use `loading` over `disabled` because `loading`
+  communicates that an action is in progress." Primer, Loading: for 1 to 3 s
+  "Use an indeterminate loading state", under 1 s "Don't show a loading
+  state", which stays the product's call (it sets `busy`).
+- Where the spinner goes. `IconButton`: in place of the glyph, at the glyph's
+  size, in a box that is 36px either way. `Button` with a leading glyph: in
+  the glyph's place, the label stays (Primer: "The spinner replaces the
+  leading icon"). `Button` with words only: the spinner covers the words,
+  which stay in the layout at zero opacity, so the width and the accessible
+  name hold. A spinner before the words would widen the button by 24px, and
+  Primer, Polaris ("replace the button content with a loading indicator") and
+  Atlassian ("in place of the button label") do the same. Measured in the
+  gallery, light and dark, at rest against running: 109 and 109px ("Add site"
+  with a glyph), 120 and 120px ("Save changes", words only), 91 and 91px
+  ("Pause", small); the live button keeps its width and its focus while it
+  runs, and a second press during the run changes nothing.
+- Reduced motion. The kit stops every animation under
+  `prefers-reduced-motion: reduce`, which would freeze the spinner into a
+  glyph that no longer says anything is running. The spinner (`.spin`) is the
+  one exception: it turns once in 6 s instead of once in 1 s. Primer, Loading:
+  loading animations "should not be disabled" for people who prefer reduced
+  motion, only kept subtle; Chrome's spinner guidance slows its spinner to 6 s
+  "rather than stopping it entirely, so the user still knows that the process
+  is active". The gallery check reads 1 s and 6 s, both infinite.
+
+**The rail's mark sits 12px from the top from `sm`.** v0.7.1 started the rail
+at the page's padding at every width. On a laptop that put the mark 32px down
+while it sits 12px from the rail's sides (56px rail, 32px mark), and the sponsor saw it
+as too low. `--rail-top` is now `--page-pad` (16px) on a phone, where the mark
+stays level with the page title, and 12px from 40rem, the same 12px `AppFrame`
+sets under a global bar. Measured in the gallery, light and dark: at 390x640
+the mark is 16px from the top, its centre at 32 against the title's 32.25; at
+1280x720 it is 12px from the top and 11.5px from the left edge (12.5px to the
+outer edge on the right, which carries the 1px border), centre at 28. The
+check holds 12px within 0.5px and top against side within 1px.
+
+**Toasts sit at the start from `sm`.** A toast pinned bottom right covered the
+last row's status badge and action buttons, including the button just pressed,
+which keeps the focus (WavingPanel#60, evaluator runs of packets 0016 and
+0017), and the pause button's tooltip then lay on the toast. What the
+references do:
+
+- Carbon (Notification, usage): "Toast notifications slide in and out from the
+  top right of the screen", and they "cover content on the screen so they
+  should always be easily dismissed".
+- Atlassian (Flag, usage): "Flags appear at the bottom left of the screen and
+  overlay any content."
+- Shopify (App Bridge Toast API, which replaces the deprecated Polaris toast):
+  the toast "appears at the top of the interface in the web admin and at the
+  bottom in the Shopify mobile app".
+- Primer (Accessibility, Toasts) does not recommend toasts: "Since toasts
+  'float' above the rest of the UI, there is a chance that they can obscure
+  underlying content", naming the bottom corner, where "form submission
+  buttons tend to also be placed".
+- WCAG 2.2, Understanding 2.4.11 Focus Not Obscured (Minimum): a focused
+  component must not be "entirely hidden due to author-created content";
+  notifications that cover one fail, and "toasts that slide into an empty
+  area of the page, without covering other content" avoid the problem.
+
+No reference keeps a toast off content in general; each picks an edge. The
+kit's lists decide which edge is free: a `Table` puts its status and its
+actions at the end (`align: 'end'`), a `Row` its `trailing` status and its
+actions, and the start holds the name, which the toast's message repeats.
+So from 40rem the toast sits at the bottom start, past the 56px rail and the
+page's padding (`calc(3.5rem + var(--page-pad))`, 88px), as Atlassian's flags
+do. Top right (Carbon) would cover a `PageHeader`'s actions instead. Its
+height stays 80px above the bottom, clear of the floating bar. On a phone no
+edge is free; the toast stays centred there, and a finding there would be met
+with `scroll-padding` (WCAG technique C43), not added before one exists. Still
+one toast, `role="status"` with `aria-live="polite"`, six seconds, dismissible.
+Measured in the gallery with the last row of a sites table scrolled level with
+the toast: before, at 1280x720 the toast ran from x 955 to 1256 and covered
+"Open" and "Pause" of that row; at 1024x720 from 699 to 1000 and covered the
+"Fault" badge, "Open" and "Pause". After, it runs from 88 to 389 at both
+widths, and the Status column starts at 796 and 640: nothing in the row is
+covered.
+
+Sources, all read 2026-12-16:
+
+- Primer, Button: https://primer.style/product/components/button/
+- Primer, Button accessibility: https://primer.style/product/components/button/accessibility
+- Primer, Loading: https://primer.style/ui-patterns/loading/
+- Primer, Toasts: https://primer.style/accessibility/toasts/
+- Shopify Polaris, Button: https://shopify.dev/docs/api/app-home/polaris-web-components/actions/button
+- Shopify, App Bridge Toast API: https://shopify.dev/docs/api/app-home/latest/apis/user-interface-and-interactions/toast-api
+- Chrome for Developers, Loading spinner: https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/spinner
+- Carbon, Notification usage: https://carbondesignsystem.com/components/notification/usage/
+- Atlassian, Flag usage: https://atlassian.design/components/flag/usage
+- W3C, Understanding SC 2.4.11 Focus Not Obscured (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+- WavingPanel `docs/research/loading-states.md` (Atlassian button "in place of the button label", WCAG 4.1.3), sources read 2026-12-15

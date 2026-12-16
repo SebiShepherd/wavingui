@@ -240,17 +240,20 @@
 :root {
   color-scheme: light;
   /* The padding of a document page (`Page`), and with it where the page title
-     sits. The rail's brand mark starts at the same distance from the top, so
-     the 32px mark and the first line of the 26px title (32.5px tall) share a
-     centre on a phone and on a laptop (WavingPanel v2 section 5, spec 0001
-     "Changed in v0.7.1"). `AppFrame` with a global bar moves the mark into the
-     bar instead (`--rail-top`). The step is Tailwind's `sm`. */
+     sits. On a phone the rail's brand mark starts at the same distance from
+     the top, so the 32px mark and the first line of the 26px title (32.5px
+     tall) share a centre (WavingPanel v2 section 5, spec 0001 "Changed in
+     v0.7.1"). From `sm` the mark sits 12px from the top, as far as from the
+     rail's sides ((56 - 32) / 2), instead of 32px (spec 0001 "Changed in
+     v0.7.2"). `AppFrame` with a global bar sets the same 12px at every width,
+     which centres the mark on the bar. The step is Tailwind's `sm`. */
   --page-pad: 1rem;
   --rail-top: var(--page-pad);
 }
 @media (width >= 40rem) {
   :root {
     --page-pad: 2rem;
+    --rail-top: 0.75rem;
   }
 }
 
@@ -441,6 +444,17 @@ body {
   animation: wui-drain linear forwards;
 }
 
+/* A running button's spinner (`Button` and `IconButton` with `busy`). */
+@keyframes wui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: wui-spin 1s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -448,6 +462,18 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* The one motion that stays, six times slower. A spinner that stops is a
+     glyph, and then nothing says the action is still running. Primer: loading
+     animations "should not be disabled" for people who prefer reduced motion,
+     only kept subtle (Loading pattern); Chrome's spinner guidance slows the
+     turn to 6 s "rather than stopping it entirely, so the user still knows
+     that the process is active" (both read 2026-12-16). The class beats the
+     universal selector above, both being !important. */
+  .spin {
+    animation-duration: 6s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

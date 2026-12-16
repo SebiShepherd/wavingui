@@ -149,7 +149,17 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
         // vocabulary, per docs/design/surfaces/theme.md), which is exactly why
         // they must not stack: two identical bars in one place read as one bar
         // that changed its mind.
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 sm:justify-end sm:pr-6">
+        //
+        // From `sm` at the start, past the 56px rail and the page's padding,
+        // not at the end (spec 0001, "Changed in v0.7.2"). A row's status and
+        // its actions sit at the end (`Table` `align: 'end'`, `Row`
+        // `trailing`), so a toast in the bottom-right corner covered the
+        // badge and the buttons of the very row it reported on, the focused
+        // one included (WavingPanel#60; WCAG 2.4.11). The start of a row holds
+        // its name, which the toast's message repeats. Atlassian's flags sit
+        // bottom left as well. On a phone no edge is free, so it stays
+        // centred.
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 sm:justify-start sm:pr-6 sm:pl-[calc(3.5rem+var(--page-pad))]">
           <Toast
             message={current.message}
             undo={

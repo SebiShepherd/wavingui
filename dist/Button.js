@@ -1,4 +1,6 @@
-import { jsx as _jsx } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Children, isValidElement, } from 'react';
+import { LoaderCircle } from 'lucide-react';
 import { useLink } from './link';
 import { opticalText } from './opticalText';
 import { Tooltip } from './Tooltip';
@@ -62,13 +64,53 @@ const SIZE = {
     sm: 'h-8 px-3.5 text-[13px]',
     md: 'h-[38px] px-4 text-[13.5px]',
 };
-const BASE = 'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
+const BASE = 'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export function buttonClass(variant = 'secondary', size = 'md', className) {
     return `${BASE} ${SIZE[size]} ${VARIANT[variant]} ${className ?? ''}`;
 }
-export function Button({ variant = 'secondary', size = 'md', className, type = 'button', children, ...rest }) {
-    return (_jsx("button", { type: type, className: buttonClass(variant, size, className), ...rest, children: opticalText(children) }));
+/**
+ * The running state, shared by `Button` and `IconButton` (spec 0001, "Changed
+ * in v0.7.2"). While an action runs the button says so instead of greying out:
+ * Polaris, "use `loading` over `disabled` because `loading` communicates that
+ * an action is in progress", and Primer gives 1 to 3 s an indeterminate
+ * loading state. It stays in the tab order with `aria-disabled`, not
+ * `disabled`, so focus is not lost (Primer, Button accessibility), sets
+ * `aria-busy`, and swallows the click, so a second press sends nothing and a
+ * submit button does not submit. What is running is said by the product in a
+ * polite live region (WCAG 4.1.3): it knows the words, the kit does not.
+ */
+const BUSY = {
+    'aria-busy': true,
+    'aria-disabled': true,
+    onClick: (event) => event.preventDefault(),
+};
+/**
+ * The spinner, at the size of the glyph it stands in for, so nothing moves.
+ * `spin` turns it, and slows it to one turn in 6 s under reduced motion
+ * rather than stopping it (css/wavingui.css).
+ */
+function Spinner({ like, fallback }) {
+    const size = isValidElement(like) ? like.props.className : undefined;
+    return _jsx(LoaderCircle, { className: `spin shrink-0 ${size ?? fallback}`, "aria-hidden": true });
+}
+/**
+ * A running button's content. A leading glyph gives its place to the spinner
+ * and the label stays (Primer: "The spinner replaces the leading icon"). A
+ * button that is only words has no place to give, and a spinner beside the
+ * words would widen it, so the spinner covers the words, which stay in the
+ * layout, unseen, to hold the width and the accessible name (Primer, Polaris
+ * and Atlassian replace the content the same way).
+ */
+function running(children) {
+    const [first, ...others] = Children.toArray(children);
+    if (isValidElement(first) && others.length > 0) {
+        return [_jsx(Spinner, { like: first, fallback: "h-4 w-4" }, "spinner"), opticalText(others)];
+    }
+    return (_jsxs("span", { className: "relative inline-flex items-center justify-center", children: [_jsx("span", { className: "inline-flex items-center gap-2 opacity-0", children: opticalText(children) }), _jsx(Spinner, { fallback: "absolute h-4 w-4" })] }));
+}
+export function Button({ variant = 'secondary', size = 'md', className, type = 'button', busy = false, children, ...rest }) {
+    return (_jsx("button", { type: type, className: buttonClass(variant, size, className), ...rest, ...(busy ? BUSY : {}), children: busy ? running(children) : opticalText(children) }));
 }
 /**
  * The same shape for a target that is a route rather than an action. It renders
@@ -88,6 +130,6 @@ export function ButtonLink({ href, variant = 'secondary', size = 'md', className
  * never fires on keyboard focus and cannot be seen in a screenshot - which is
  * how a whole rail of these came to be filed as unlabelled (#352).
  */
-export function IconButton({ label, active = false, className, tooltipSide = 'bottom', type = 'button', children, ...rest }) {
-    return (_jsx(Tooltip, { label: label, side: tooltipSide, children: _jsx("button", { type: type, "aria-label": label, className: `grid h-9 w-9 shrink-0 place-items-center rounded-pill transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-45 ${active ? 'bg-accent-wash text-accent' : 'text-muted hover:bg-surface-raised hover:text-fg'} ${className ?? ''}`, ...rest, children: opticalText(children) }) }));
+export function IconButton({ label, active = false, className, tooltipSide = 'bottom', type = 'button', busy = false, children, ...rest }) {
+    return (_jsx(Tooltip, { label: label, side: tooltipSide, children: _jsx("button", { type: type, "aria-label": label, className: `grid h-9 w-9 shrink-0 place-items-center rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-45 ${active ? 'bg-accent-wash text-accent' : 'text-muted hover:bg-surface-raised hover:text-fg'} ${className ?? ''}`, ...rest, ...(busy ? BUSY : {}), children: busy ? _jsx(Spinner, { like: children, fallback: "h-[18px] w-[18px]" }) : opticalText(children) }) }));
 }

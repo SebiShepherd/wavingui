@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { type TooltipSide } from './Tooltip';
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'warning' | 'ghost';
 export type ButtonSize = 'sm' | 'md';
@@ -9,10 +9,12 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'cla
     readonly size?: ButtonSize;
     readonly className?: string;
     readonly children?: ReactNode;
+    /** An action is running: a spinner, focus kept, no second click. */
+    readonly busy?: boolean;
     /** React 19 passes `ref` as an ordinary prop, so no `forwardRef` is needed. */
     readonly ref?: Ref<HTMLButtonElement>;
 }
-export declare function Button({ variant, size, className, type, children, ...rest }: ButtonProps): import("react").JSX.Element;
+export declare function Button({ variant, size, className, type, busy, children, ...rest }: ButtonProps): import("react").JSX.Element;
 interface ButtonLinkProps {
     readonly href: string;
     readonly variant?: ButtonVariant;
@@ -33,6 +35,8 @@ interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
     readonly className?: string;
     /** Which side the tooltip prefers. It flips when that side has no room. */
     readonly tooltipSide?: TooltipSide;
+    /** An action is running: the glyph turns into a spinner, focus kept, no second click. */
+    readonly busy?: boolean;
     readonly children: ReactNode;
     /** React 19 passes `ref` as an ordinary prop, so no `forwardRef` is needed. */
     readonly ref?: Ref<HTMLButtonElement>;
@@ -47,5 +51,5 @@ interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
  * never fires on keyboard focus and cannot be seen in a screenshot - which is
  * how a whole rail of these came to be filed as unlabelled (#352).
  */
-export declare function IconButton({ label, active, className, tooltipSide, type, children, ...rest }: IconButtonProps): import("react").JSX.Element;
+export declare function IconButton({ label, active, className, tooltipSide, type, busy, children, ...rest }: IconButtonProps): import("react").JSX.Element;
 export {};
