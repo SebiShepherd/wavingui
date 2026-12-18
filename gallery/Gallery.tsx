@@ -562,16 +562,17 @@ export function Gallery() {
       </Section>
       <Section
         title="Toast"
-        note="What replaced the browser confirmation on everything that can be taken back. One at a time, six seconds, and the way back is in the toast rather than in a dialog beforehand. Where the action is final there is no way back to offer, so the toast carries the one thing worth doing next instead. From sm it appears at the top, centred over the page right of the rail, where the page head has nothing to click; on a phone it sits at the bottom, the width of the page, above the floating bar."
+        note="What replaced the browser confirmation on everything that can be taken back. One at a time, on the inverse surface, at the bottom centre over the page right of the rail and above a floating bar; on a phone the width of the page. A toast with nothing to lose leaves after six seconds counted down on screen and held under the pointer. One with an undo or an action stays until closed, unless the caller says the same is on the page, and an error always stays."
       >
         <div className="flex flex-wrap items-start gap-4">
           <Toast message="3 tickets moved to trash" undo={noop} onDismiss={noop} />
-          <Toast message="Export started" onDismiss={noop} />
+          <Toast message="Export started" countdown onDismiss={noop} />
           <Toast
             message="Merged into HD-2026-0297"
             action={{ label: 'Open it', run: noop }}
             onDismiss={noop}
           />
+          <Toast message="The mailbox could not be reached" tone="error" onDismiss={noop} />
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -589,6 +590,13 @@ export function Gallery() {
             className={FILTER_PILL}
           >
             Show one without
+          </button>
+          <button
+            type="button"
+            onClick={() => toast.show({ message: 'The mailbox could not be reached', tone: 'error' })}
+            className={FILTER_PILL}
+          >
+            Show an error
           </button>
         </div>
       </Section>

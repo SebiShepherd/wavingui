@@ -3,8 +3,12 @@ import { Undo2, X } from 'lucide-react';
 import { useLabels } from './labels';
 import { usePresence } from './Dialog';
 
-/** How long an actionable toast stays. */
-const LIFETIME_MS = 6_000;
+/**
+ * How long a toast stays when nothing in it would be lost by its going: six
+ * seconds, counted down on screen and held while the pointer rests on it
+ * (spec 0001, "Changed in v0.7.4").
+ */
+export const LIFETIME_MS = 6_000;
 
 export interface ToastRequest {
   /** What happened, in the past tense: "3 tickets moved to trash". */
@@ -19,6 +23,26 @@ export interface ToastRequest {
    * with two buttons is a decision where a confirmation should have been.
    */
   readonly action?: { readonly label: string; readonly run: () => void } | undefined;
+  /**
+   * An error stays until it is closed, announced as an alert: "Never set error
+   * flags to auto dismiss" (Atlassian).
+   */
+  readonly tone?: 'error' | undefined;
+  /**
+   * Whether the undo or action can also be reached on the page itself. A toast
+   * whose only way back disappears after six seconds is a time limit in the
+   * sense of WCAG 2.2.1, so a toast with an undo or an action stays until it is
+   * closed unless the caller says the same thing is on the page (Material 3,
+   * Carbon and Fluent keep action toasts open).
+   */
+  readonly actionElsewhere?: boolean | undefined;
+}
+
+/** Whether this toast leaves on its own: not an error, not a sole way back. */
+export function leavesOnItsOwn(request: ToastRequest): boolean {
+  if (request.tone === 'error') return false;
+  if ((request.undo || request.action) && !request.actionElsewhere) return false;
+  return true;
 }
 
 interface ToastState extends ToastRequest {
@@ -40,31 +64,43 @@ export function Toast({
   message,
   undo,
   action,
+  tone,
+  countdown = false,
+  paused = false,
   onDismiss,
   leaving = false,
 }: {
   readonly message: string;
   readonly undo?: (() => void) | undefined;
   readonly action?: { readonly label: string; readonly run: () => void } | undefined;
+  readonly tone?: 'error' | undefined;
+  /** Draw the time left; only for a toast that leaves on its own. */
+  readonly countdown?: boolean;
+  /** Hold the countdown, while the pointer rests on the toast. */
+  readonly paused?: boolean;
   readonly onDismiss: () => void;
   /** Playing its exit; set by the provider between dismissal and unmount. */
   readonly leaving?: boolean;
 }) {
   const L = useLabels();
   const offered = undo ? null : action;
+  const error = tone === 'error';
+  // The inverse surface (Material's snackbar fill): on the page's own colour a
+  // toast read as part of the page and was missed (Hikaru #896). An error adds
+  // a danger edge rather than a red fill, which loses contrast in dark.
   return (
     <div
-      role="status"
-      aria-live="polite"
-      className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card border border-border bg-overlay px-3.5 py-2.5 shadow-bar`}
+      role={error ? 'alert' : 'status'}
+      aria-live={error ? 'assertive' : 'polite'}
+      className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`}
     >
       <div className="flex items-center gap-3">
-        <span className="text-sm text-fg">{message}</span>
+        <span className="text-sm">{message}</span>
         {undo && (
           <button
             type="button"
             onClick={undo}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold text-accent transition-press hover:bg-accent-wash"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
           >
             <Undo2 className="h-4 w-4" aria-hidden />
             {L.undo}
@@ -74,7 +110,7 @@ export function Toast({
           <button
             type="button"
             onClick={offered.run}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold text-accent transition-press hover:bg-accent-wash"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
           >
             {offered.label}
           </button>
@@ -83,19 +119,19 @@ export function Toast({
           type="button"
           aria-label={L.dismiss}
           onClick={onDismiss}
-          className={`rounded-pill p-1 text-subtle transition-press hover:text-fg ${undo || offered ? '' : 'ml-auto'}`}
+          className={`rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`}
         >
           <X className="h-3.5 w-3.5" aria-hidden />
         </button>
       </div>
-      {/* Only where there is something to lose by waiting: the bar is how long
-          the way back is still open, so on a toast with no undo it would be a
-          countdown to nothing. */}
-      {undo && (
+      {/* The time left, as a line that runs out and holds under the pointer.
+          A toast that stays until closed has none. */}
+      {countdown && (
         <span
           aria-hidden
-          className="drain mt-2 block h-[3px] rounded-full bg-accent"
-          style={{ animationDuration: `${LIFETIME_MS}ms` }}
+          data-testid="toast-countdown"
+          className="drain mt-2 block h-[3px] rounded-full bg-current opacity-60"
+          style={{ animationDuration: `${LIFETIME_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }}
         />
       )}
     </div>
@@ -122,45 +158,42 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
   const { mounted, leaving } = usePresence(toast !== null);
   const current = toast ?? last.current;
 
+  const [paused, setPaused] = useState(false);
+  // Time still owed to the current toast, and when its clock last started.
+  const remaining = useRef(LIFETIME_MS);
+  const startedAt = useRef(0);
+
   const show = useCallback((request: ToastRequest) => {
+    remaining.current = LIFETIME_MS;
+    setPaused(false);
     setToast({ ...request, id: Date.now() });
   }, []);
 
+  // Counting down, unless held under the pointer or meant to stay.
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), LIFETIME_MS);
-    return () => clearTimeout(timer);
-  }, [toast]);
+    if (!toast || paused || !leavesOnItsOwn(toast)) return;
+    startedAt.current = Date.now();
+    const timer = setTimeout(() => setToast(null), remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current -= Date.now() - startedAt.current;
+    };
+  }, [toast, paused]);
 
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
       {mounted && current && (
-        // Out of the floating bar's way, which it used to sit exactly on top
-        // of: both are bottom-centred, so a confirmation covered the "Set
-        // status" and "Tag" buttons of the very bulk bar that raised it, while
-        // the selection was still live.
-        //
-        // Above it on a phone; from `sm` it is at the other edge. "Beside it on
-        // a wide screen" was the rule before, and beside it is where the bar
-        // keeps its way out of selection mode: the confirmation covered "Clear"
-        // while the selection it was confirming was still live.
-        // The two are deliberately the same kind of surface (one floating-bar
-        // vocabulary, per docs/design/surfaces/theme.md), which is exactly why
-        // they must not stack: two identical bars in one place read as one bar
-        // that changed its mind.
-        //
-        // From `sm` at the top, centred over the content area right of the
-        // 56px rail, 16px down (spec 0001, "Changed in v0.7.3"). The bottom
-        // right covered the status and the actions of the row it reported on
-        // (WavingPanel#60; WCAG 2.4.11); the bottom start, v0.7.2's answer,
-        // the sponsor rejected as unintuitive. The middle of the top edge is
-        // over the page head, whose title is at the start and whose actions
-        // are at the end: nothing there to click.
-        //
-        // On a phone at the bottom, the width of the page less its 16px
-        // padding on each side, 80px up so the floating bar stays clear.
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:bottom-auto sm:left-14 sm:top-4 sm:flex sm:justify-center sm:px-6">
+        // At the bottom centre, everywhere (spec 0001, "Changed in v0.7.4"):
+        // the sponsor's decision of 2026-12-18 for every app, after v0.7.3's
+        // top centre, because the top of the screen is where the work happens,
+        // in this layout and in the ones to come. Over the content area right
+        // of the 56px rail from `sm`, at the full width less the page padding
+        // on a phone, and 80px up at every width so a floating bar, bottom
+        // centred too, stays clear: a toast once covered the very bulk bar
+        // that raised it.
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:left-14 sm:flex sm:justify-center sm:px-6">
+          <div className="pointer-events-auto" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <Toast
             message={current.message}
             undo={
@@ -182,9 +215,13 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
                   }
                 : undefined
             }
+            tone={current.tone}
+            countdown={leavesOnItsOwn(current)}
+            paused={paused}
             onDismiss={() => setToast(null)}
             leaving={leaving}
           />
+          </div>
         </div>
       )}
     </ToastContext.Provider>

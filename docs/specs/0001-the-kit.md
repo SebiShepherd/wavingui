@@ -428,3 +428,46 @@ tall, 12px off the bottom) starts at 578. The check in `e2e/gallery.spec.ts`
 holds the centre within 1px and the top within 24px, requires no overlap with
 the page head's action, and on a phone the width, the side inset and a bottom
 edge above the bar.
+
+## Changed in v0.7.4
+
+**Toasts sit at the bottom centre at every width, on the inverse surface, and
+only a toast with nothing to lose leaves on its own.** The sponsor decided the
+position for every app on 2026-12-18, after v0.7.3's top centre: the top of the
+screen is where the work happens, in this layout and in the ones to come. The
+placement research (WavingPanel session, 26 sources read 2026-12-18) found no
+majority on the desktop (top centre 4, top right 3, bottom centre 2, bottom left
+2, bottom right 1, no toast 3) and bottom above the navigation on a phone
+wherever a system says anything; nothing is measured, so the decision is his.
+
+- **Where.** From `sm` centred over the content area right of the 56px rail; on
+  a phone the width of the page less its 16px padding. At every width 80px up,
+  so a floating bar, which is bottom centred too, stays clear.
+- **Surface.** The inverse fill (`bg-fg`, `text-bg`), as Material's snackbar
+  (https://m1.material.io/components/snackbars-toasts.html, "Default background
+  fill: #323232"): on the page's own colour a toast read as part of the page and
+  was missed (Hikaru #896). An error adds a danger edge, not a red fill, which
+  loses contrast in dark.
+- **How long.** A toast with nothing to lose leaves after six seconds, counted
+  down on screen and held while the pointer rests on it, then fades through the
+  existing exit. A toast with an undo or an action stays until it is closed,
+  unless the caller passes `actionElsewhere` because the same is on the page: a
+  way back that disappears after six seconds is a time limit in the sense of
+  WCAG 2.2.1 (https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html),
+  and Material 3, Carbon and Fluent keep action toasts open. `tone: 'error'`
+  stays until closed and is announced as an alert: "Never set error flags to
+  auto dismiss" (https://atlassian.design/components/flag/examples).
+
+Checked in `e2e/gallery.spec.ts`: at 1280 and 1024 the toast is centred over the
+content area within 1px and ends at least 80px above the bottom; at 390 it spans
+358px from x 16 above a viewport floating bar; a toast with an undo is still
+there after seven seconds, one with nothing to lose shows its countdown and is
+gone within nine, an error is still there after seven.
+
+Sources, read 2026-12-18 unless noted: the placement research named above;
+Material 3 Snackbar https://m3.material.io/components/snackbar/guidelines;
+Carbon https://carbondesignsystem.com/components/notification/usage/; Fluent 2
+https://fluent2.microsoft.design/components/web/react/core/toast/usage;
+Atlassian Flag https://atlassian.design/components/flag/usage; WCAG 2.2.1 as
+above; Sonner's pause on hover
+(https://raw.githubusercontent.com/emilkowalski/sonner/main/src/index.tsx).
