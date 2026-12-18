@@ -22,6 +22,12 @@ version. The rules it summarises live in full beside it, in
   `LabelsProvider`.
 - One copy of the kit per bundle. `modal.ts` counts open dialogs in module
   state, so two copies break the floating bar's hiding.
+- `allow-git=root` in the `.npmrc` beside the `package.json` that declares
+  the kit: npm 12 refuses git dependencies without it.
+- A `renovate.json` extending `github>SebiShepherd/wavingui`, so a new kit tag
+  arrives as a pull request (the README has the file).
+- `check:kit-copies` in CI beside the UI-text check:
+  `node node_modules/@wavingeye/ui/tools/check-kit-copies.mjs`.
 
 ## Rules
 
@@ -37,7 +43,11 @@ version. The rules it summarises live in full beside it, in
 3. **Reuse before building.** Same job, same component. Check the kit's
    exports before writing a control; a new shared component goes into the kit
    with a gallery section in the same change, never into the product.
-   (`docs/rules/ux-review-checklist.md`, section K)
+   `check-kit-copies.mjs` fails a file named after a kit component, or a top
+   level name the kit exports (`Row`, `useToast`), unless the file imports
+   that from the kit (a wrapper) or `package.json` holds a dated exception
+   under `wavingui.localCopies` (`name`, `file`, `reason`, `until` at most 31
+   days ahead). (`docs/rules/ux-review-checklist.md`, section K)
 4. **Budgets bound attention per state of a surface:** list row at most 3
    elements plus 1 exception marker; action bar at most 5 verbs, then overflow
    (`ACTION_BUDGET`); one chrome bar; one save affordance per settings scope.

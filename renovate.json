@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>SebiShepherd/wavingui"],
+  "packageRules": [
+    { "matchPackageNames": ["*"], "enabled": false },
+    { "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"], "enabled": true }
+  ]
+}

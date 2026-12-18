@@ -289,6 +289,18 @@ are the sponsor's. The same run over KnowYourLimit records what Renovate does
 with a commit pin (the research says it is handled as a digest) and is
 reported, not judged.
 
+**Measured on 2026-12-18: pass.** Renovate 45.43.1 in `node:26-bookworm-slim`
+(npm 11.21.3), the product file committed locally in fresh clones of
+WavingPanel `7b8f5d1` and KnowYourLimit `1a5533c`, `extends` pointed at the kit
+pull request's branch. WavingPanel: `@wavingeye/ui` with datasource
+`github-tags`, `v0.7.3` to `v0.7.5`, the brand `v0.3.0` to `v0.4.0`, both in
+one branch `renovate/wavingeye-kit` of the group `WavingEye kit`. KnowYourLimit:
+the brand the same; the kit's commit pin is a digest update to the head of main,
+not to a tag, so a product on a commit stays on one until its own pull request
+moves it. The log excerpt is on the kit pull request. The tag lookups ran with
+the KagamiAgent installation token, not a read only one; a lookup run writes
+nothing.
+
 ## D3: the sponsor's step
 
 Only the account owner can install a GitHub App. After the product pull
@@ -445,15 +457,15 @@ All read 2026-12-18. Read in full unless marked.
 
 ## Done when
 
-- [ ] wavingui#6's four changes on main, released as v0.7.5, #6 closed
-- [ ] D1: `tools/check-kit-copies.mjs` and its spec merged, the spec firing on
+- [x] wavingui#6's four changes on main, released as v0.7.5, #6 closed (#37)
+- [x] D1: `tools/check-kit-copies.mjs` and its spec merged, the spec firing on
   the planted copy, the expired and the too long exception and silent on the
   wrapper; tag v0.8.0
-- [ ] D2: `default.json` merged; the measured run passed, its log on the kit
+- [x] D2: `default.json` merged; the measured run passed, its log on the kit
   pull request
 - [ ] D1, D2, D4 in WavingPanel merged, its CI green with the check running
 - [ ] D1, D2, D4 in KnowYourLimit merged, its kit pin on a tag
-- [ ] D4 in this repository merged
+- [x] D4 in this repository merged
 - [ ] human: the sponsor installs the Renovate app for the three repositories
   (D3)
 - [ ] the first Renovate run in each of the three repositories recorded here
