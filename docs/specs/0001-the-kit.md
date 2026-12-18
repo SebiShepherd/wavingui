@@ -471,3 +471,26 @@ https://fluent2.microsoft.design/components/web/react/core/toast/usage;
 Atlassian Flag https://atlassian.design/components/flag/usage; WCAG 2.2.1 as
 above; Sonner's pause on hover
 (https://raw.githubusercontent.com/emilkowalski/sonner/main/src/index.tsx).
+
+## Changed in v0.7.5
+
+**Overlays leave without a cut in WebKitGTK, and a split button option can be
+the one that undoes the control.** The four commits of wavingui#6, which
+KnowYourLimit 0.4.3 ran on as commit `cf148b2` and which the sponsor accepted
+there (the dialog flash is gone), brought onto main by spec 0008, step 1.
+
+- **Exit on `animationend`.** `usePresence` no longer unmounts on a 200 ms
+  timer beside a 200 ms exit. The dialog and the toast end themselves on their
+  own `animationend`, stay mounted one overlay duration longer for WebKitGTK's
+  compositor, which paints up to about 150 ms behind the page's clock, and a one
+  second timer catches an exit that never reports its end (wavingui#4).
+- **Exit curve.** `pop-out` and `scrim-out` use the ease-out curve of the
+  entrance; `--ease-in-soft` is gone.
+- **Danger option.** `SplitButtonOption` takes `tone: 'danger'` and `icon`: the
+  option is drawn below a rule, in the danger colour, with its icon in place of
+  the tick.
+
+The toast keeps v0.7.4's placement, surface and timing; only its exit now ends
+on `animationend`. Checked by the unit spec of `Dialog` (the dialog is still
+there when its exit ends and gone one overlay duration later) and the gallery
+e2e, unchanged.
