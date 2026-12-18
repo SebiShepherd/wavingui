@@ -1,4 +1,10 @@
 import { type ReactNode } from 'react';
+/**
+ * How long a toast stays when nothing in it would be lost by its going: six
+ * seconds, counted down on screen and held while the pointer rests on it
+ * (spec 0001, "Changed in v0.7.4").
+ */
+export declare const LIFETIME_MS = 6000;
 export interface ToastRequest {
     /** What happened, in the past tense: "3 tickets moved to trash". */
     readonly message: string;
@@ -15,7 +21,22 @@ export interface ToastRequest {
         readonly label: string;
         readonly run: () => void;
     } | undefined;
+    /**
+     * An error stays until it is closed, announced as an alert: "Never set error
+     * flags to auto dismiss" (Atlassian).
+     */
+    readonly tone?: 'error' | undefined;
+    /**
+     * Whether the undo or action can also be reached on the page itself. A toast
+     * whose only way back disappears after six seconds is a time limit in the
+     * sense of WCAG 2.2.1, so a toast with an undo or an action stays until it is
+     * closed unless the caller says the same thing is on the page (Material 3,
+     * Carbon and Fluent keep action toasts open).
+     */
+    readonly actionElsewhere?: boolean | undefined;
 }
+/** Whether this toast leaves on its own: not an error, not a sole way back. */
+export declare function leavesOnItsOwn(request: ToastRequest): boolean;
 interface ToastHandle {
     readonly show: (request: ToastRequest) => void;
 }
@@ -24,13 +45,18 @@ interface ToastHandle {
  * gallery can render both of its states side by side: a component whose only
  * appearance is behind a click is a component nobody reviews.
  */
-export declare function Toast({ message, undo, action, onDismiss, leaving, }: {
+export declare function Toast({ message, undo, action, tone, countdown, paused, onDismiss, leaving, }: {
     readonly message: string;
     readonly undo?: (() => void) | undefined;
     readonly action?: {
         readonly label: string;
         readonly run: () => void;
     } | undefined;
+    readonly tone?: 'error' | undefined;
+    /** Draw the time left; only for a toast that leaves on its own. */
+    readonly countdown?: boolean;
+    /** Hold the countdown, while the pointer rests on the toast. */
+    readonly paused?: boolean;
     readonly onDismiss: () => void;
     /** Playing its exit; set by the provider between dismissal and unmount. */
     readonly leaving?: boolean;

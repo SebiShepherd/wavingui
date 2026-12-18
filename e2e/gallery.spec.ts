@@ -419,28 +419,21 @@ async function raiseToast(page: Page) {
   return box;
 }
 
-test.describe('where a toast sits (spec 0001, v0.7.3)', () => {
+test.describe('where a toast sits and how long it stays (spec 0001, v0.7.4)', () => {
   for (const [width, height] of [
     [1280, 720],
     [1024, 720],
   ] as const) {
-    test(`at ${width}x${height}: top centre of the content area, clear of the page head's actions`, async ({ page }) => {
+    test(`at ${width}x${height}: bottom centre of the content area, above a floating bar`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await openGallery(page);
       const box = await raiseToast(page);
       const rail = 56;
       const label = `toast at x ${box.x} to ${box.x + box.width}, y ${box.y} to ${box.y + box.height}`;
       expect(Math.abs(box.x + box.width / 2 - (rail + width) / 2), label).toBeLessThanOrEqual(1);
-      expect(box.y, label).toBeLessThanOrEqual(24);
-      // A page head where a Page puts it: its top at the page padding, 32px from `sm`.
-      const head = page.getByRole('heading', { name: 'Limits' }).locator('xpath=../..');
-      const headTop = await head.evaluate((el) => el.getBoundingClientRect().top);
-      await page.evaluate((dy) => window.scrollBy(0, dy), headTop - 32);
-      const action = await page.getByRole('button', { name: 'New limit' }).boundingBox();
-      if (!action) throw new Error('no page head action');
-      const overlaps =
-        action.x < box.x + box.width && action.x + action.width > box.x && action.y < box.y + box.height && action.y + action.height > box.y;
-      expect(overlaps, `${label}; "New limit" at x ${action.x} to ${action.x + action.width}, y ${action.y} to ${action.y + action.height}`).toBe(false);
+      // 80px up: a viewport floating bar (50px, 12px off the bottom) starts at height - 62.
+      expect(box.y + box.height, label).toBeLessThanOrEqual(height - 80 + 1);
+      expect(box.y + box.height, label).toBeGreaterThan(height / 2);
     });
   }
 
@@ -457,5 +450,26 @@ test.describe('where a toast sits (spec 0001, v0.7.3)', () => {
     const barTop = 640 - 12 - bar.height;
     expect(box.y + box.height, `${label}; floating bar from y ${barTop}`).toBeLessThanOrEqual(barTop);
     expect(box.y + box.height, `${label}; the bottom half`).toBeGreaterThan(640 / 2);
+  });
+
+  test('an undo stays, nothing to lose counts down and leaves, an error stays', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await openGallery(page);
+    await raiseToast(page);
+    await page.waitForTimeout(7_000);
+    // The undo is the only way back, so it is not timed (WCAG 2.2.1).
+    await expect(page.getByRole('status').filter({ hasText: '3 tickets moved to trash' }).last()).toBeVisible();
+
+    // The gallery's own samples carry the same words; the provider's comes last.
+    await page.getByRole('button', { name: 'Show one without' }).click();
+    const plain = page.getByRole('status').filter({ hasText: 'Export started' });
+    await expect(plain).toHaveCount(2);
+    await expect(plain.last().getByTestId('toast-countdown')).toHaveCount(1);
+    await expect(plain).toHaveCount(1, { timeout: 9_000 });
+
+    await page.getByRole('button', { name: 'Show an error' }).click();
+    const alerts = page.getByRole('alert').filter({ hasText: 'The mailbox could not be reached' });
+    await page.waitForTimeout(7_000);
+    await expect(alerts).toHaveCount(2);
   });
 });
