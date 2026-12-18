@@ -65,7 +65,7 @@ version. The rules it summarises live in full beside it, in
 | Light and dark | `ThemeToggle`, `useThemeSync`, `theme-init.js` |
 | Page with title and actions | `Page`, `PageHeader` |
 | Queue and pick layout | `Workspace` |
-| Buttons | `Button`, `IconButton`, `ButtonLink`, `SplitButton`; `busy` while an action runs (spinner, focus kept, no second click), never `disabled` for that |
+| Buttons | `Button`, `IconButton`, `ButtonLink`, `SplitButton`; `busy` while an action runs (spinner, focus kept, no second click), never `disabled` for that; a `SplitButton` option with `tone: 'danger'` and an `icon` for the one that undoes the control |
 | Form fields | class recipes in `field` (`FIELD_INPUT`, `SEARCH_PILL`, `filterPill`) |
 | Status | `Badge` |
 | Records read across | `Table` (sortable, `width` per column), `Pager` under a paged list |

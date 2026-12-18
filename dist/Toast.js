@@ -23,14 +23,17 @@ const ToastContext = createContext(null);
  * gallery can render both of its states side by side: a component whose only
  * appearance is behind a click is a component nobody reviews.
  */
-export function Toast({ message, undo, action, tone, countdown = false, paused = false, onDismiss, leaving = false, }) {
+export function Toast({ message, undo, action, tone, countdown = false, paused = false, onDismiss, leaving = false, onExited, }) {
     const L = useLabels();
     const offered = undo ? null : action;
     const error = tone === 'error';
     // The inverse surface (Material's snackbar fill): on the page's own colour a
     // toast read as part of the page and was missed (Hikaru #896). An error adds
     // a danger edge rather than a red fill, which loses contrast in dark.
-    return (_jsxs("div", { role: error ? 'alert' : 'status', "aria-live": error ? 'assertive' : 'polite', className: `${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`, children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx("span", { className: "min-w-0 text-sm", children: message }), undo && (_jsxs("button", { type: "button", onClick: undo, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: [_jsx(Undo2, { className: "h-4 w-4", "aria-hidden": true }), L.undo] })), offered && (_jsx("button", { type: "button", onClick: offered.run, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: offered.label })), _jsx("button", { type: "button", "aria-label": L.dismiss, onClick: onDismiss, className: `rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`, children: _jsx(X, { className: "h-3.5 w-3.5", "aria-hidden": true }) })] }), countdown && (_jsx("span", { "aria-hidden": true, "data-testid": "toast-countdown", className: "drain mt-2 block h-[3px] rounded-full bg-current opacity-60", style: { animationDuration: `${LIFETIME_MS}ms`, animationPlayState: paused ? 'paused' : 'running' } }))] }));
+    return (_jsxs("div", { role: error ? 'alert' : 'status', "aria-live": error ? 'assertive' : 'polite', onAnimationEnd: (event) => {
+            if (leaving && event.target === event.currentTarget)
+                onExited?.();
+        }, className: `${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`, children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx("span", { className: "min-w-0 text-sm", children: message }), undo && (_jsxs("button", { type: "button", onClick: undo, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: [_jsx(Undo2, { className: "h-4 w-4", "aria-hidden": true }), L.undo] })), offered && (_jsx("button", { type: "button", onClick: offered.run, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: offered.label })), _jsx("button", { type: "button", "aria-label": L.dismiss, onClick: onDismiss, className: `rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`, children: _jsx(X, { className: "h-3.5 w-3.5", "aria-hidden": true }) })] }), countdown && (_jsx("span", { "aria-hidden": true, "data-testid": "toast-countdown", className: "drain mt-2 block h-[3px] rounded-full bg-current opacity-60", style: { animationDuration: `${LIFETIME_MS}ms`, animationPlayState: paused ? 'paused' : 'running' } }))] }));
 }
 /**
  * Feedback for actions that used to ask permission first.
@@ -50,7 +53,7 @@ export function ToastProvider({ children }) {
     const last = useRef(null);
     if (toast)
         last.current = toast;
-    const { mounted, leaving } = usePresence(toast !== null);
+    const { mounted, leaving, onExited } = usePresence(toast !== null);
     const current = toast ?? last.current;
     const [paused, setPaused] = useState(false);
     // Time still owed to the current toast, and when its clock last started.
@@ -94,7 +97,7 @@ export function ToastProvider({ children }) {
                                     setToast(null);
                                 },
                             }
-                            : undefined, tone: current.tone, countdown: leavesOnItsOwn(current), paused: paused, onDismiss: () => setToast(null), leaving: leaving }) }) }))] }));
+                            : undefined, tone: current.tone, countdown: leavesOnItsOwn(current), paused: paused, onDismiss: () => setToast(null), leaving: leaving, onExited: onExited }) }) }))] }));
 }
 /**
  * Say what just happened. Outside a provider this is a no-op rather than an
