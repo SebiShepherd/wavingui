@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The WavingEye kit and brand move together: one pull request per release round.",
+  "packageRules": [
+    {
+      "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"],
+      "groupName": "WavingEye kit"
+    }
+  ]
+}

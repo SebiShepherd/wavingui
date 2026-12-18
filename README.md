@@ -17,7 +17,14 @@ npm run baselines  # re-render the visual baselines; this is how a change is app
 ## Using it in a product
 
 ```
-npm i github:SebiShepherd/wavingui#v0.1.0
+npm i github:SebiShepherd/wavingui#v0.8.0
+```
+
+npm 12 refuses git dependencies by default. One line in the `.npmrc` beside
+that `package.json` allows the ones it declares itself:
+
+```
+allow-git=root
 ```
 
 Peer dependencies: React 19, Tailwind 4.3, lucide-react.
@@ -44,6 +51,42 @@ which matches the installed version, and the full rules in `docs/rules/`. The
 UI-text check runs in any product:
 `node node_modules/@wavingeye/ui/tools/check-ui-text.mjs`.
 
+The copy check runs in CI beside it, against the kit version installed:
+
+```
+node node_modules/@wavingeye/ui/tools/check-kit-copies.mjs [files...]
+```
+
+It fails on a file named after a kit component (`Toast.tsx`) or a top level
+`Row`, `FOCUS_RING` or `useToast` of the product's own, unless the file imports
+that from the kit, which makes it a wrapper. A copy that has to stay a while is
+an exception in `package.json`, dated at most 31 days ahead:
+
+```json
+"wavingui": {
+  "localCopies": [
+    { "name": "Row", "file": "src/settings.tsx", "reason": "why the kit's Row does not fit yet", "until": "2027-01-15" }
+  ]
+}
+```
+
+A new kit tag reaches the product as a Renovate pull request. `renovate.json`
+at the product's root extends this repository's `default.json`, which groups
+the kit with the brand, and leaves every other dependency to the product:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>SebiShepherd/wavingui"],
+  "packageRules": [
+    { "matchPackageNames": ["*"], "enabled": false },
+    { "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"], "enabled": true }
+  ]
+}
+```
+
+Renovate runs only where its GitHub App is installed for the repository.
+
 ## A product's own accent
 
 Every product uses the same theme except the accent. Generate the five accent
@@ -64,6 +107,8 @@ by a version bump.
 | `e2e/` | the gallery checks and the visual baselines |
 | `gates/` | the theme against the brand's floors, the palette reset, dist/ against a fresh build |
 | `tools/check-ui-text.mjs` | the UI-text rule, shipped for products to run |
+| `tools/check-kit-copies.mjs` | the copy check, shipped for products to run |
+| `default.json` | the Renovate preset products extend; read from main, not from a tag |
 | `docs/rules/` | the rules: theme, surfaces and budgets, menus, icon-only controls, action bars, gallery, UI text, templates, the UX review checklist |
 | `skills/wavingui/` | the rules for agents, shipped in the package |
 | `docs/specs/`, `docs/research/` | why the kit is shaped this way |
