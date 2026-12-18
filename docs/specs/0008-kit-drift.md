@@ -15,7 +15,8 @@
   kit component without CI saying so, nor stay on an old kit tag without a
   pull request that offers the new one; and no product's install breaks the day
   its CI reaches npm 12
-- Output: `tools/check-kit-copies.mjs`, shipped in the package and versioned
+- Output: first wavingui#6 on main as release v0.7.5; then
+  `tools/check-kit-copies.mjs`, shipped in the package and versioned
   with it; `default.json`, a Renovate preset at the root of this repository;
   `allow-git=root` in this repository's `.npmrc`; the README and
   `skills/wavingui/SKILL.md` brought in line; release v0.8.0. In each product
@@ -261,7 +262,8 @@ Each product's `renovate.json`, at its root:
 ```
 
 The second half keeps Renovate to the kit and the brand in these products,
-which pin their other dependencies by hand today (question 1). This repository
+which pin their other dependencies by hand today (decided by the sponsor,
+below). This repository
 gets the same file for its `@wavingeye/brand` dev dependency. A repository that
 holds a Renovate config on its default branch counts as onboarded ("commit a
 Renovate configuration file to your default branch to manually onboard"), so
@@ -345,15 +347,32 @@ form. `root` allows only dependencies declared in the project's own
 
 ## Order of the build
 
-1. Kit pull request: D1's tool and its spec, `default.json`, `.npmrc`, this
+1. **wavingui#6 onto main as its own release, v0.7.5.** State on
+   2026-12-18: its CI was green on its last push (`cf148b2`), and GitHub
+   reports it not mergeable. It branched from `704acea` (2026-10-19); main has
+   41 commits since, among them the toast rework of v0.7.2 to v0.7.4. A trial
+   merge onto main `d63d188`, not pushed, conflicts in four files:
+   `src/Toast.tsx` (1 hunk), `gallery/Gallery.tsx` (1), `dist/Toast.d.ts` (1)
+   and `dist/Toast.js` (2). Main holds none of its four changes (no
+   `animationend` in `src/`, no danger option in `SplitButton`). The build
+   takes a new branch from main, cherry picks the four commits, keeps main's
+   toast placement and timing of v0.7.4 and applies #6's exit on
+   `animationend` to it, regenerates `dist/` with `npm run build` rather than
+   resolving it by hand, and runs `npm run check` and the gallery e2e. The
+   pull request names #6 and #6 is closed with a link to it; #6's branch is
+   left as it is. KnowYourLimit's acceptance is the sponsor's earlier one on
+   0.4.3: the dialog leaves without a flash on WebKitGTK, checked again on the
+   tag in KnowYourLimit's own pull request (step 5).
+2. Kit pull request: D1's tool and its spec, `default.json`, `.npmrc`, this
    repository's `renovate.json`, README ("Using it in a product" gains the
    check, the preset and the `.npmrc` line) and `skills/wavingui/SKILL.md`;
    tag v0.8.0.
-2. D2's measured run. A fail stops here.
-3. WavingPanel pull request (D1, D2, D4 parts), under its own kagami packet,
+3. D2's measured run. A fail stops here.
+4. WavingPanel pull request (D1, D2, D4 parts), under its own kagami packet,
    derived from this spec as 0007 was from WavingPanel's.
-4. KnowYourLimit pull request, the same, once question 2 is answered.
-5. D3, the sponsor's step.
+5. KnowYourLimit pull request, the same, moving `app/` from `cf148b2` to
+   v0.8.0, which holds #6's fixes from step 1.
+6. D3, the sponsor's step.
 
 ## What each mechanism is measured by, and the number that removes it
 
@@ -382,19 +401,15 @@ D3 is a step, not a mechanism; it goes with D2.
 - Dependabot: Renovate's handling is read in its source and documented in its
   docs; Dependabot's is read in its source only.
 
-## Open questions for the sponsor
+## Decided by the sponsor (chat, 2026-12-18)
 
-1. **Renovate only for kit and brand, or for every dependency?** The plan
-   keeps it to kit and brand in WavingPanel, KnowYourLimit and wavingui,
-   because each of them pins its other dependencies today and every other
-   package would add pull requests. If Renovate should take all of them, each
-   product's `renovate.json` loses its two `packageRules`.
-2. **KnowYourLimit's kit pin.** KnowYourLimit runs on `cf148b2`, the head of
-   wavingui#6, open since 2026-10-31 and not on main: the WebKitGTK overlay
-   fixes it ships with. It can take v0.8.0, and with it the check and the bot,
-   only once those fixes are in a kit tag. Should wavingui#6 be brought onto
-   main in its own kit release first (then KnowYourLimit moves to a tag), or
-   does KnowYourLimit stay on its commit, outside D1 and D2, until then?
+1. **Renovate covers only the kit and the brand in the products, for now.**
+   Each product's `renovate.json` keeps its two `packageRules` (D2). Whether
+   Renovate should take every dependency is a separate, later decision, and it
+   gets its own research first.
+2. **wavingui#6 goes onto main as its own kit release first**, so that
+   KnowYourLimit can move from `cf148b2` to a tag. It is the first step of the
+   build (Order of the build, step 1).
 
 ## Reference
 
@@ -430,13 +445,14 @@ All read 2026-12-18. Read in full unless marked.
 
 ## Done when
 
+- [ ] wavingui#6's four changes on main, released as v0.7.5, #6 closed
 - [ ] D1: `tools/check-kit-copies.mjs` and its spec merged, the spec firing on
   the planted copy, the expired and the too long exception and silent on the
   wrapper; tag v0.8.0
 - [ ] D2: `default.json` merged; the measured run passed, its log on the kit
   pull request
 - [ ] D1, D2, D4 in WavingPanel merged, its CI green with the check running
-- [ ] D1, D2, D4 in KnowYourLimit merged, or deferred by question 2
+- [ ] D1, D2, D4 in KnowYourLimit merged, its kit pin on a tag
 - [ ] D4 in this repository merged
 - [ ] human: the sponsor installs the Renovate app for the three repositories
   (D3)
