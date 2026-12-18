@@ -95,12 +95,12 @@ export function Toast({
       className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`}
     >
       <div className="flex items-center gap-3">
-        <span className="text-sm">{message}</span>
+        <span className="min-w-0 text-sm">{message}</span>
         {undo && (
           <button
             type="button"
             onClick={undo}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
           >
             <Undo2 className="h-4 w-4" aria-hidden />
             {L.undo}
@@ -110,7 +110,7 @@ export function Toast({
           <button
             type="button"
             onClick={offered.run}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
           >
             {offered.label}
           </button>
