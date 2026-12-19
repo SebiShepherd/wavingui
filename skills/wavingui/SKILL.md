@@ -23,7 +23,10 @@ version. The rules it summarises live in full beside it, in
 - One copy of the kit per bundle. `modal.ts` counts open dialogs in module
   state, so two copies break the floating bar's hiding.
 - `allow-git=root` in the `.npmrc` beside the `package.json` that declares
-  the kit: npm 12 refuses git dependencies without it.
+  the kit: npm 12 refuses git dependencies without it. To change the kit's
+  tag by hand, run `npm install --package-lock-only`, then `npm install`; a
+  plain `npm install` after the change is refused under `root` (npm/cli#10373,
+  spec 0008, D4).
 - A `renovate.json` extending `github>SebiShepherd/wavingui`, so a new kit tag
   arrives as a pull request (the README has the file).
 - `check:kit-copies` in CI beside the UI-text check:

@@ -27,6 +27,18 @@ that `package.json` allows the ones it declares itself:
 allow-git=root
 ```
 
+With that line, a plain `npm install` after changing the kit's tag is refused
+("Fetching non-root packages of type "git" have been disabled", npm/cli#10373).
+Write the lockfile first, then install:
+
+```
+npm install --package-lock-only
+npm install
+```
+
+Renovate's pull requests already work this way. Spec 0008, D4, has the
+measurement.
+
 Peer dependencies: React 19, Tailwind 4.3, lucide-react.
 
 ```css
