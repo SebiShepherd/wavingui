@@ -29,7 +29,12 @@ export function AppFrame({
   return (
     // With a global bar the rail's mark is centred on the bar (56px tall, so
     // 12px above a 32px mark); without one it is level with the page title.
-    <div className={`flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`}>
+    // `data-app-rail`: the toast keeps clear of a frame's rail on a phone too
+    // (spec 0001, "Changed in v0.8.1").
+    <div
+      data-app-rail={rail ? '' : undefined}
+      className={`flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`}
+    >
       {rail}
       <div className="flex min-w-0 flex-1 flex-col">
         {bar}

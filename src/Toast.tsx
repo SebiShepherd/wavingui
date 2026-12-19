@@ -197,8 +197,10 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
         // of the 56px rail from `sm`, at the full width less the page padding
         // on a phone, and 80px up at every width so a floating bar, bottom
         // centred too, stays clear: a toast once covered the very bulk bar
-        // that raised it.
-        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:left-14 sm:flex sm:justify-center sm:px-6">
+        // that raised it. On a phone beside an `AppFrame` rail it starts past
+        // the rail as well (spec 0001, "Changed in v0.8.1"): at 390 the full
+        // width toast lay over the rail's colour scheme and sign out icons.
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:left-14 sm:flex sm:justify-center sm:px-6 [:root:has([data-app-rail])_&]:left-14">
           <div className="pointer-events-auto" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <Toast
             message={current.message}

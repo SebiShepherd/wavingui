@@ -20,7 +20,9 @@ export function AppFrame({ rail, bar, children, }) {
     return (
     // With a global bar the rail's mark is centred on the bar (56px tall, so
     // 12px above a 32px mark); without one it is level with the page title.
-    _jsxs("div", { className: `flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`, children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "relative min-h-0 flex-1 overflow-hidden", children: children })] })] }));
+    // `data-app-rail`: the toast keeps clear of a frame's rail on a phone too
+    // (spec 0001, "Changed in v0.8.1").
+    _jsxs("div", { "data-app-rail": rail ? '' : undefined, className: `flex h-dvh overflow-hidden bg-bg text-fg ${bar ? '[--rail-top:0.75rem]' : ''}`, children: [rail, _jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [bar, _jsx("main", { className: "relative min-h-0 flex-1 overflow-hidden", children: children })] })] }));
 }
 /** The global bar's frame: one height, one surface. Its contents are the product's. */
 export function TopBar({ children }) {

@@ -83,8 +83,10 @@ export function ToastProvider({ children }) {
             // of the 56px rail from `sm`, at the full width less the page padding
             // on a phone, and 80px up at every width so a floating bar, bottom
             // centred too, stays clear: a toast once covered the very bulk bar
-            // that raised it.
-            _jsx("div", { className: "pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:left-14 sm:flex sm:justify-center sm:px-6", children: _jsx("div", { className: "pointer-events-auto", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), children: _jsx(Toast, { message: current.message, undo: current.undo
+            // that raised it. On a phone beside an `AppFrame` rail it starts past
+            // the rail as well (spec 0001, "Changed in v0.8.1"): at 390 the full
+            // width toast lay over the rail's colour scheme and sign out icons.
+            _jsx("div", { className: "pointer-events-none fixed inset-x-0 bottom-20 z-50 px-4 sm:left-14 sm:flex sm:justify-center sm:px-6 [:root:has([data-app-rail])_&]:left-14", children: _jsx("div", { className: "pointer-events-auto", onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), children: _jsx(Toast, { message: current.message, undo: current.undo
                             ? () => {
                                 current.undo?.();
                                 setToast(null);

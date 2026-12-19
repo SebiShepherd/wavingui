@@ -15,7 +15,12 @@ import { inkGaps } from './ink';
 const NOT_PAINTED = new Set(['rgba(0, 0, 0, 0)', 'transparent', '']);
 
 /** Open the gallery, failing on any request that leaves the page's origin. */
-async function openGallery(page: Page, theme: 'light' | 'dark' = 'light') {
+async function openGallery(
+  page: Page,
+  theme: 'light' | 'dark' = 'light',
+  path = '/',
+  heading = 'wavingui gallery',
+) {
   const foreign: string[] = [];
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
@@ -26,8 +31,8 @@ async function openGallery(page: Page, theme: 'light' | 'dark' = 'light') {
     return route.continue();
   });
   await page.addInitScript((t) => localStorage.setItem('wavingui.gallery.theme', t), theme);
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'wavingui gallery' })).toBeVisible();
+  await page.goto(path);
+  await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   return foreign;
 }
@@ -451,6 +456,45 @@ test.describe('where a toast sits and how long it stays (spec 0001, v0.7.4)', ()
     expect(box.y + box.height, `${label}; floating bar from y ${barTop}`).toBeLessThanOrEqual(barTop);
     expect(box.y + box.height, `${label}; the bottom half`).toBeGreaterThan(640 / 2);
   });
+
+  // wavingui#40: in WavingPanel at 390 the full width toast lay over the rail's
+  // two bottom icons. Beside an AppFrame's rail it takes the content area's
+  // width on a phone too; at 1280 and 1024 nothing moves.
+  test('at 390x640 beside a rail: the content area less its padding, clear of the rail', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await openGallery(page, 'light', '/?frame', 'Sites');
+    const box = await raiseToast(page);
+    const rail = await page.locator('[data-app-rail] aside').boundingBox();
+    if (!rail) throw new Error('no rail');
+    const label = `toast at x ${box.x} to ${box.x + box.width}, y ${box.y} to ${box.y + box.height}; rail to x ${rail.x + rail.width}`;
+    expect(box.x, label).toBeCloseTo(rail.x + rail.width + 16, 0);
+    expect(box.x + box.width, label).toBeCloseTo(390 - 16, 0);
+    expect(box.y + box.height, label).toBeLessThanOrEqual(640 - 80 + 1);
+    for (const name of ['Switch to the dark theme', 'Sign out']) {
+      const icon = await page.locator('[data-app-rail] aside').getByRole('button', { name }).boundingBox();
+      if (!icon) throw new Error(`no ${name}`);
+      const apart =
+        icon.x + icon.width <= box.x ||
+        box.x + box.width <= icon.x ||
+        icon.y + icon.height <= box.y ||
+        box.y + box.height <= icon.y;
+      expect(apart, `${label}; ${name} at x ${icon.x} to ${icon.x + icon.width}, y ${icon.y} to ${icon.y + icon.height}`).toBe(true);
+    }
+    mkdirSync('test-results/ux', { recursive: true });
+    await page.screenshot({ path: 'test-results/ux/frame-toast-390.png' });
+  });
+
+  for (const width of [1280, 1024] as const) {
+    test(`at ${width}x720 beside a rail: unchanged, bottom centre of the content area`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 720 });
+      await openGallery(page, 'light', '/?frame', 'Sites');
+      const box = await raiseToast(page);
+      const label = `toast at x ${box.x} to ${box.x + box.width}, y ${box.y} to ${box.y + box.height}`;
+      expect(Math.abs(box.x + box.width / 2 - (56 + width) / 2), label).toBeLessThanOrEqual(1);
+      expect(box.y + box.height, label).toBeLessThanOrEqual(720 - 80 + 1);
+      expect(box.y + box.height, label).toBeGreaterThan(720 / 2);
+    });
+  }
 
   test('an undo stays, nothing to lose counts down and leaves, an error stays', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
