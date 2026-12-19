@@ -494,3 +494,37 @@ The toast keeps v0.7.4's placement, surface and timing; only its exit now ends
 on `animationend`. Checked by the unit spec of `Dialog` (the dialog is still
 there when its exit ends and gone one overlay duration later) and the gallery
 e2e, unchanged.
+
+## Changed in v0.8.1
+
+**On a phone a toast keeps clear of the frame's rail.** v0.7.4 placed the toast
+over the content area right of the 56px rail from `sm`, and at the full width
+less the page padding on a phone, with no rule for a layout that keeps its rail
+on a phone. WavingPanel does (package 0021, run mxt7emzt): at 390 the toast lay
+over the rail's two bottom icons, colour scheme and sign out (wavingui#40).
+
+The sponsor's placement of 2026-12-18 stays: bottom centre over the content
+area, the content area's full width less its padding on a phone, 80px up above
+a floating bar. What changes is what counts as the content area on a phone:
+inside an `AppFrame` with a rail it starts past the rail, as it already does
+from `sm`. `AppFrame` marks itself with `data-app-rail` when it has a rail, and
+the toast's layer takes `left: 56px` while that mark is on the page
+(`:root:has([data-app-rail])`). A page without a frame rail, such as the
+gallery itself, is unchanged.
+
+Measured in the gallery's frame sample (`?frame`: an `AppFrame` with four
+destinations, the theme toggle and sign out at the foot, no global bar):
+
+- 390x640, before: the toast ran from x 16 to 374, y 512 to 560, over the rail
+  (x 0 to 56) and over the theme toggle (x 9.5 to 45.5, y 552 to 588).
+- 390x640, after: x 72 to 374 (302 wide, 16px past the rail, 16px from the
+  right edge), y 512 to 560; the theme toggle and sign out (y 596 to 632) are
+  clear.
+- 1280x720 and 1024x720, unchanged: x 518.5 to 817.5 and 390.5 to 689.5, both
+  centred over the content area within 1px, bottom at y 640.
+- 390x640 without a frame rail (the gallery page): x 16 to 374, as in v0.7.4.
+
+Checked in `e2e/gallery.spec.ts`: at 390 beside a rail the toast starts 16px
+past the rail, ends 16px from the edge, sits 80px up and overlaps neither icon
+at the rail's foot; at 1280 and 1024 beside a rail it is centred over the
+content area within 1px; v0.7.4's checks on the gallery page still hold.

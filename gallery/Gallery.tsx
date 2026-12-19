@@ -42,6 +42,7 @@ import wavingeye from '@wavingeye/brand/wavingeye/paths.json';
 import {
   AccountMenu,
   ActionBar,
+  AppFrame,
   AUTH_CARD,
   AuthShell,
   Avatar,
@@ -144,6 +145,52 @@ function readTheme(): ThemeChoice {
   } catch {
     return 'system';
   }
+}
+
+/**
+ * A real `AppFrame` with a rail and no global bar, as WavingPanel runs it, so the
+ * toast can be seen and measured beside a rail at a phone's width (wavingui#40).
+ * Its own page (`?frame`): the toast is fixed to the viewport, and a rail drawn
+ * inside a gallery section is not the frame's.
+ */
+export function FrameSample() {
+  const [theme, setTheme] = useState<ThemeChoice>(readTheme);
+  const toast = useToast();
+  useThemeSync(theme);
+  return (
+    <AppFrame
+      rail={
+        <Rail
+          brand={<BrandMark mark={wavingeye.mark} label="WavingEye" />}
+          items={[
+            { id: 'home', label: 'Home', href: '#home', icon: <Home className="h-5 w-5" aria-hidden /> },
+            { id: 'access', label: 'Access', href: '#access', icon: <KeyRound className="h-5 w-5" aria-hidden /> },
+            { id: 'log', label: 'Log', href: '#log', icon: <ScrollText className="h-5 w-5" aria-hidden /> },
+            { id: 'sites', label: 'Sites', href: '#sites', icon: <Globe className="h-5 w-5" aria-hidden />, active: true },
+          ]}
+          footer={
+            <div className="flex flex-col items-center gap-2">
+              <ThemeToggle choice={theme} onChange={setTheme} />
+              <IconButton label="Sign out" tooltipSide="right">
+                <LogOut className="h-[18px] w-[18px]" aria-hidden />
+              </IconButton>
+            </div>
+          }
+        />
+      }
+    >
+      <Page>
+        <PageHeader title="Sites" description="Every address the server answers." />
+        <button
+          type="button"
+          onClick={() => toast.show({ message: '3 tickets moved to trash', undo: () => undefined })}
+          className={FILTER_PILL}
+        >
+          Show one with Undo
+        </button>
+      </Page>
+    </AppFrame>
+  );
 }
 
 export function Gallery() {
@@ -582,7 +629,7 @@ export function Gallery() {
       </Section>
       <Section
         title="Toast"
-        note="What replaced the browser confirmation on everything that can be taken back. One at a time, on the inverse surface, at the bottom centre over the page right of the rail and above a floating bar; on a phone the width of the page. A toast with nothing to lose leaves after six seconds counted down on screen and held under the pointer. One with an undo or an action stays until closed, unless the caller says the same is on the page, and an error always stays."
+        note="What replaced the browser confirmation on everything that can be taken back. One at a time, on the inverse surface, at the bottom centre over the page right of the rail and above a floating bar; on a phone the width of the page, past the rail where an AppFrame has one. A toast with nothing to lose leaves after six seconds counted down on screen and held under the pointer. One with an undo or an action stays until closed, unless the caller says the same is on the page, and an error always stays."
       >
         <div className="flex flex-wrap items-start gap-4">
           <Toast message="3 tickets moved to trash" undo={noop} onDismiss={noop} />
@@ -618,6 +665,9 @@ export function Gallery() {
           >
             Show an error
           </button>
+          <a href="?frame" className={FILTER_PILL}>
+            In a frame with a rail
+          </a>
         </div>
       </Section>
       <Section
