@@ -357,6 +357,49 @@ form. `root` allows only dependencies declared in the project's own
   --prefix app` reads the project config of `app/`. `e2e/` has no git
   dependency and gets none.
 
+### Changing a tag under `root` (wavingui#39, measured 2026-12-19)
+
+The table above measured a first install. Changing the tag of a kit already in
+the lockfile is a different path, and plain `npm install` refuses it. Measured
+on npm 11.21.3 in a copy of WavingPanel main `1ba7c2e` (kit `v0.8.0`, commit
+`045e047`), the tag changed to `v0.7.5` (commit `12406c0`):
+
+| `.npmrc` | Command after changing the tag | Result |
+| --- | --- | --- |
+| `allow-git=root` | `npm install`, no `node_modules` | refused: "Refusing to fetch "@wavingeye/ui@git+ssh://git@github.com/SebiShepherd/wavingui.git#12406c0..."" |
+| `allow-git=root` | `npm install` after `npm ci` | refused, the same |
+| `allow-git=root` | `npm install`, spec written as `git+ssh://...#v0.7.5` | refused, the same |
+| `allow-git=root` | `npm install -D github:SebiShepherd/wavingui#v0.7.5` | refused, the same |
+| none | `npm install` | installs, lockfile at `12406c0` |
+| `allow-git=root` | `npm install --package-lock-only --no-audit --ignore-scripts` | writes the lockfile at `12406c0` |
+| `allow-git=root` | then `npm install`, or `npm ci` | installs |
+
+The refused commit is the new one. Cause, read in npm 11.21.3's source: when
+npm unpacks a package, `reify.js` lets a git dependency through under `root`
+only if one of its incoming edges from the project root is valid. For a git
+edge with a named ref, `dep-valid.js` compares the ref against the one recorded
+in the lockfile's root entry (`packages[""]`), and that entry still holds the
+old tag until the lockfile is saved after unpacking. So the edge counts as
+invalid, the package as non-root, and the fetch is refused. Without a lockfile
+there is nothing to compare, which is why the first install works; `npm ci`
+works because the lockfile already matches. The form of the spec
+(`github:` or `git+ssh`) does not matter. Upstream: npm/cli#10373, open, fix
+proposed in npm/cli#10379.
+
+`--package-lock-only` resolves without unpacking, so the check never runs and
+the new lockfile carries the new tag. That is also what Renovate runs by
+default (`npm install --package-lock-only --no-audit --ignore-scripts`, its
+npm manager's `post-update/npm.ts`), so D2's pull requests are not affected.
+`root` stays; a person who changes a tag by hand runs:
+
+```
+npm install --package-lock-only
+npm install
+```
+
+Removed when: npm ships the fix for npm/cli#10373 in the version the products
+use; a plain `npm install` after a tag change is the test.
+
 ## Order of the build
 
 1. **wavingui#6 onto main as its own release, v0.7.5.** State on
@@ -454,6 +497,18 @@ All read 2026-12-18. Read in full unless marked.
 - Measurements of this packet: the CI job logs named in Baseline, the
   `package.json` and lockfiles of WavingPanel `7b8f5d1`, KnowYourLimit
   `1a5533c` and Hikaru `b5ddeff`, the npm runs of D4
+- Read 2026-12-19, for D4's tag change (wavingui#39):
+  - npm 11.21.3 source, `@npmcli/arborist` `lib/arborist/reify.js` (the
+    `_isRoot` passed to `pacote.extract`), `lib/dep-valid.js` (git case and
+    `lockedGitCommittish`), `pacote` `lib/fetcher.js` (`canUse`)
+  - npm/cli issue 10373, "allow-git=root rejects a root git dependency with
+    EALLOWGIT after its tag or branch changes in package.json", and its two
+    reproductions: https://github.com/npm/cli/issues/10373
+  - npm/cli pull request 10379 (title only, not read):
+    https://github.com/npm/cli/pull/10379
+  - Renovate source, `lib/modules/manager/npm/post-update/npm.ts`, main at
+    `c41b735`, lines 290 to 312 (the `--package-lock-only` default):
+    https://github.com/renovatebot/renovate/blob/main/lib/modules/manager/npm/post-update/npm.ts
 
 ## Done when
 
