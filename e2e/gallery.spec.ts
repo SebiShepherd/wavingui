@@ -517,3 +517,69 @@ test.describe('where a toast sits and how long it stays (spec 0001, v0.7.4)', ()
     await expect(alerts).toHaveCount(2);
   });
 });
+
+// The sponsor's decision of 2026-12-20 (spec 0001, "Changed in v0.8.2"): on his
+// Fairphone `automated.wavingeye.com pausiert.` ran under Undo. Beside the rail
+// at 390 the toast is 302px wide (289 at 115%, the rail and padding being rem); at the root font scaled to 115% as well, the
+// message stays left of Undo, a host breaks only before its domain, and words
+// break only at spaces or after `.`, `-` or `/`.
+test.describe('a long message beside Undo (spec 0001, v0.8.2)', () => {
+  const messages = [
+    ['Show a long address', 'automated.wavingeye.com pausiert.', 'wavingeye.com'],
+    ['Show a longer address', 'chatbotview-vorschau.wavingeye.com pausiert.', 'wavingeye.com'],
+    ['Show a long sentence', 'Die Einstellungen wurden für alle überwachten Webseiten des Servers übernommen.', null],
+  ] as const;
+  for (const scale of ['100%', '115%'] as const) {
+    for (const [trigger, message, domain] of messages) {
+      test(`at 390 beside a rail, root font ${scale}: ${message}`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 640 });
+        await openGallery(page, 'light', '/?frame', 'Sites');
+        await page.evaluate((s) => (document.documentElement.style.fontSize = s), scale);
+        await page.getByRole('button', { name: trigger }).click();
+        const toast = page.getByRole('status').filter({ hasText: message }).last();
+        await toast.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+        const m = await toast.evaluate((el) => {
+          const text = el.querySelector('span.min-w-0') as HTMLElement;
+          const undo = [...el.querySelectorAll('button')].find((b) => b.textContent?.includes('Undo')) as HTMLElement;
+          const chars: { ch: string; top: number; right: number }[] = [];
+          const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            for (let i = 0; i < (node.textContent ?? '').length; i++) {
+              const range = document.createRange();
+              range.setStart(node, i);
+              range.setEnd(node, i + 1);
+              const rect = range.getClientRects()[0];
+              // A space hanging at a line's end has no box; it belongs to the line it ends.
+              const last = chars[chars.length - 1];
+              chars.push({ ch: node.textContent![i]!, top: rect ? Math.round(rect.top) : (last?.top ?? 0), right: rect?.right ?? 0 });
+            }
+          }
+          return {
+            toastWidth: el.getBoundingClientRect().width,
+            textRight: text.getBoundingClientRect().right,
+            undoLeft: undo.getBoundingClientRect().left,
+            chars,
+          };
+        });
+        const inkRight = Math.max(...m.chars.filter((c) => c.ch.trim()).map((c) => c.right));
+        const lines: string[] = [];
+        m.chars.forEach((c, i) => {
+          if (i === 0 || Math.abs(c.top - m.chars[i - 1]!.top) > 2) lines.push('');
+          lines[lines.length - 1] += c.ch;
+        });
+        const label = `toast ${m.toastWidth}px, text to ${m.textRight}, ink to ${inkRight}, Undo from ${m.undoLeft}; lines ${JSON.stringify(lines)}`;
+        console.log(`${scale} ${label}`);
+        // 390 less the rail (3.5rem) and the page padding (2 x 1rem), which scale with the root font.
+        expect(m.toastWidth, label).toBeCloseTo(390 - 5.5 * 16 * (scale === '115%' ? 1.15 : 1), 0);
+        expect(m.textRight, label).toBeLessThanOrEqual(m.undoLeft);
+        expect(inkRight, label).toBeLessThanOrEqual(m.undoLeft);
+        // Every line but the last ends at a space or after `.`, `-` or `/`.
+        for (const line of lines.slice(0, -1)) expect(/[\s./-]$/.test(line), label).toBe(true);
+        // The domain stands on one line: no line ends inside `com`.
+        if (domain) expect(lines.some((line) => line.includes(domain)), label).toBe(true);
+        mkdirSync('test-results/toast-wrap', { recursive: true });
+        await page.screenshot({ path: `test-results/toast-wrap/${trigger.replaceAll(' ', '-')}-${scale.replace('%', '')}.png` });
+      });
+    }
+  }
+});

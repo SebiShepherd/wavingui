@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, Fragment, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Undo2, X } from 'lucide-react';
 import { useLabels } from './labels';
 import { usePresence } from './Dialog';
@@ -55,6 +55,54 @@ interface ToastHandle {
 
 const ToastContext = createContext<ToastHandle | null>(null);
 
+/** A host name, after its closing punctuation is set aside: labels, a dot, letters. */
+const HOST = /^(?:[a-z\d-]+\.)+[a-z]{2,}$/i;
+/** From this length a token that is not a host may break after `.`, `-` or `/`. */
+const LONG = 20;
+
+/**
+ * A message with break opportunities only where a reader would accept one
+ * (spec 0001, "Changed in v0.8.2"; the sponsor's decision of 2026-12-20). A
+ * host name breaks only after a dot before its domain, the last two labels,
+ * which stay together with the punctuation that follows them: the rule the
+ * sponsor approved for long addresses in WavingPanel (spec v2 section 5,
+ * "Lange Adressen"). Another long token may break after `.`, `-` or `/`
+ * inside it. A short token gets nothing: a break opportunity inside "3.5"
+ * would be taken before the space ahead of it. What has no such place is
+ * left to `overflow-wrap: break-word` on the message, the last resort.
+ */
+export function softBreaks(text: string): ReactNode {
+  return text.split(/(\s+)/).map((token, i) => {
+    const [, core = '', tail = ''] = /^(.*?)([.,;:!?)]*)$/.exec(token) ?? [];
+    if (HOST.test(core)) {
+      // ponytail: last two labels count as the domain, as in WavingPanel; co.uk would need a list
+      const labels = core.split('.');
+      return (
+        <Fragment key={i}>
+          {labels.slice(0, -2).map((label, j) => (
+            <Fragment key={j}>
+              {label}.<wbr />
+            </Fragment>
+          ))}
+          {/* Atomic, so it moves to the next line whole; wraps inside only if wider than the line. */}
+          <span className="inline-block max-w-full">{labels.slice(-2).join('.') + tail}</span>
+        </Fragment>
+      );
+    }
+    if (token.length < LONG) return token;
+    return (
+      <Fragment key={i}>
+        {token.split(/(?<=[./-])(?=.)/).map((part, j) => (
+          <Fragment key={j}>
+            {j > 0 && <wbr />}
+            {part}
+          </Fragment>
+        ))}
+      </Fragment>
+    );
+  });
+}
+
 /**
  * The toast itself, without the machinery that schedules it. Exported so the
  * gallery can render both of its states side by side: a component whose only
@@ -101,7 +149,8 @@ export function Toast({
       className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`}
     >
       <div className="flex items-center gap-3">
-        <span className="min-w-0 text-sm">{message}</span>
+        {/* Never under the button beside it (spec 0001, "Changed in v0.8.2"). */}
+        <span className="min-w-0 break-words text-sm">{softBreaks(message)}</span>
         {undo && (
           <button
             type="button"

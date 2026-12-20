@@ -85,7 +85,7 @@ version. The rules it summarises live in full beside it, in
 | A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |
 | Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections) |
 | Selection and bulk actions | `Checkbox`, `AvatarSelector`, `ActionBar`, `FloatingBar` |
-| Feedback | `Toast` with `useToast` (bottom centre of the content area, above a floating bar, full width on a phone and past an `AppFrame` rail there too; inverse surface; leaves after a visible 6 s countdown only when nothing is lost, `tone: 'error'` and undo or action toasts stay until closed unless `actionElsewhere`), `ConfirmDialog`, `Skeleton*` |
+| Feedback | `Toast` with `useToast` (bottom centre of the content area, above a floating bar, full width on a phone and past an `AppFrame` rail there too; inverse surface; a long message wraps beside its button, a host name only before its domain (`softBreaks`); leaves after a visible 6 s countdown only when nothing is lost, `tone: 'error'` and undo or action toasts stay until closed unless `actionElsewhere`), `ConfirmDialog`, `Skeleton*` |
 | A modal task | `Dialog` (open and close with a motion), `usePresence` for an overlay of your own |
 | People | `Avatar`, `Person` |
 | Brand mark | `BrandMark` with `mark` from `@wavingeye/brand/<product>/paths.json` |

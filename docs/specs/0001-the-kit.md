@@ -528,3 +528,55 @@ Checked in `e2e/gallery.spec.ts`: at 390 beside a rail the toast starts 16px
 past the rail, ends 16px from the edge, sits 80px up and overlaps neither icon
 at the rail's foot; at 1280 and 1024 beside a rail it is centred over the
 content area within 1px; v0.7.4's checks on the gallery page still hold.
+
+## Changed in v0.8.2
+
+**A toast message never runs under its button.** The sponsor found it on his
+phone on 2026-12-20 (Fairphone 6, standard font size, WavingPanel live): the
+message `automated.wavingeye.com pausiert.` ran under "Rückgängig", because a
+long word without a break opportunity overflows the message's `min-w-0` span.
+
+The sponsor's decision of 2026-12-20:
+
+- The layout stays side by side at every width: the message, then Undo or the
+  action, then close. No stacking, no centring.
+- The message never overlaps the button. A word that does not fit breaks only
+  at sensible places: after `.`, `-` or `/` inside a long token, and a host name
+  only before its last two labels, so the domain stays together
+  (`automated.` above `wavingeye.com pausiert.`). This is the rule the sponsor
+  approved for long addresses in WavingPanel (spec v2 section 5, "Lange
+  Adressen"). Only a token with no such place breaks anywhere, as the last
+  resort: `overflow-wrap: break-word`, not `anywhere`, so an ordinary word is
+  never split while a break opportunity exists.
+- Products do not put an address into a toast where the row or page already
+  shows it. WavingPanel's pause and resume toasts become "Webseite pausiert."
+  and "Webseite fortgesetzt."; its own live region keeps naming the host.
+
+How: `Toast` renders its message through `softBreaks`, which inserts `<wbr>`
+after each dot of a host name before its domain and sets the domain, with the
+punctuation that follows it, in an inline block that moves to the next line
+whole. Another token of 20 characters or more gets `<wbr>` after each `.`, `-`
+and `/` inside it; a shorter one gets none, because a break opportunity inside
+"3.5" would be taken before the space ahead of it. The message span carries
+`overflow-wrap: break-word`. Like WavingPanel, the last two labels count as
+the domain; a two part ending such as `co.uk` would need a list.
+
+Measured in the gallery's frame sample (`?frame`, 390x640 beside the rail,
+three new triggers), right edge of the message's glyphs against the left edge
+of Undo:
+
+- Before, `automated.wavingeye.com pausiert.`: glyphs to x 255 against Undo
+  from x 252 at 100%; to x 298 against x 232 at a root font of 115%.
+- After, at 100% (toast 302 wide): `automated.` / `wavingeye.com` /
+  `pausiert.` with glyphs to x 183; `chatbotview-vorschau.` / `wavingeye.com` /
+  `pausiert.` to x 228; the German sentence in five lines broken at spaces, to
+  x 233. Undo starts at x 252.
+- After, at 115% (toast 289 wide, the rail and padding being rem):
+  `automated.` / `wavingeye.com` / `pausiert.` to x 213; `chatbotview-` /
+  `vorschau.` / `wavingeye.com` / `pausiert.` to x 213; the sentence in seven
+  lines broken at spaces, to x 211. Undo starts at x 232.
+
+Checked in `e2e/gallery.spec.ts` for the three messages at 100% and 115%: the
+message box and its glyphs end left of Undo, every line ends at a space or
+after `.`, `-` or `/`, and `wavingeye.com` stands on one line. `softBreaks`
+has a unit test in `src/Toast.spec.tsx`.

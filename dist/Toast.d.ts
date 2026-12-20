@@ -41,6 +41,18 @@ interface ToastHandle {
     readonly show: (request: ToastRequest) => void;
 }
 /**
+ * A message with break opportunities only where a reader would accept one
+ * (spec 0001, "Changed in v0.8.2"; the sponsor's decision of 2026-12-20). A
+ * host name breaks only after a dot before its domain, the last two labels,
+ * which stay together with the punctuation that follows them: the rule the
+ * sponsor approved for long addresses in WavingPanel (spec v2 section 5,
+ * "Lange Adressen"). Another long token may break after `.`, `-` or `/`
+ * inside it. A short token gets nothing: a break opportunity inside "3.5"
+ * would be taken before the space ahead of it. What has no such place is
+ * left to `overflow-wrap: break-word` on the message, the last resort.
+ */
+export declare function softBreaks(text: string): ReactNode;
+/**
  * The toast itself, without the machinery that schedules it. Exported so the
  * gallery can render both of its states side by side: a component whose only
  * appearance is behind a click is a component nobody reviews.

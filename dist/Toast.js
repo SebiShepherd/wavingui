@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Undo2, X } from 'lucide-react';
 import { useLabels } from './labels';
 import { usePresence } from './Dialog';
@@ -18,6 +18,34 @@ export function leavesOnItsOwn(request) {
     return true;
 }
 const ToastContext = createContext(null);
+/** A host name, after its closing punctuation is set aside: labels, a dot, letters. */
+const HOST = /^(?:[a-z\d-]+\.)+[a-z]{2,}$/i;
+/** From this length a token that is not a host may break after `.`, `-` or `/`. */
+const LONG = 20;
+/**
+ * A message with break opportunities only where a reader would accept one
+ * (spec 0001, "Changed in v0.8.2"; the sponsor's decision of 2026-12-20). A
+ * host name breaks only after a dot before its domain, the last two labels,
+ * which stay together with the punctuation that follows them: the rule the
+ * sponsor approved for long addresses in WavingPanel (spec v2 section 5,
+ * "Lange Adressen"). Another long token may break after `.`, `-` or `/`
+ * inside it. A short token gets nothing: a break opportunity inside "3.5"
+ * would be taken before the space ahead of it. What has no such place is
+ * left to `overflow-wrap: break-word` on the message, the last resort.
+ */
+export function softBreaks(text) {
+    return text.split(/(\s+)/).map((token, i) => {
+        const [, core = '', tail = ''] = /^(.*?)([.,;:!?)]*)$/.exec(token) ?? [];
+        if (HOST.test(core)) {
+            // ponytail: last two labels count as the domain, as in WavingPanel; co.uk would need a list
+            const labels = core.split('.');
+            return (_jsxs(Fragment, { children: [labels.slice(0, -2).map((label, j) => (_jsxs(Fragment, { children: [label, ".", _jsx("wbr", {})] }, j))), _jsx("span", { className: "inline-block max-w-full", children: labels.slice(-2).join('.') + tail })] }, i));
+        }
+        if (token.length < LONG)
+            return token;
+        return (_jsx(Fragment, { children: token.split(/(?<=[./-])(?=.)/).map((part, j) => (_jsxs(Fragment, { children: [j > 0 && _jsx("wbr", {}), part] }, j))) }, i));
+    });
+}
 /**
  * The toast itself, without the machinery that schedules it. Exported so the
  * gallery can render both of its states side by side: a component whose only
@@ -33,7 +61,7 @@ export function Toast({ message, undo, action, tone, countdown = false, paused =
     return (_jsxs("div", { role: error ? 'alert' : 'status', "aria-live": error ? 'assertive' : 'polite', onAnimationEnd: (event) => {
             if (leaving && event.target === event.currentTarget)
                 onExited?.();
-        }, className: `${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`, children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx("span", { className: "min-w-0 text-sm", children: message }), undo && (_jsxs("button", { type: "button", onClick: undo, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: [_jsx(Undo2, { className: "h-4 w-4", "aria-hidden": true }), L.undo] })), offered && (_jsx("button", { type: "button", onClick: offered.run, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: offered.label })), _jsx("button", { type: "button", "aria-label": L.dismiss, onClick: onDismiss, className: `rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`, children: _jsx(X, { className: "h-3.5 w-3.5", "aria-hidden": true }) })] }), countdown && (_jsx("span", { "aria-hidden": true, "data-testid": "toast-countdown", className: "drain mt-2 block h-[3px] rounded-full bg-current opacity-60", style: { animationDuration: `${LIFETIME_MS}ms`, animationPlayState: paused ? 'paused' : 'running' } }))] }));
+        }, className: `${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`, children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx("span", { className: "min-w-0 break-words text-sm", children: softBreaks(message) }), undo && (_jsxs("button", { type: "button", onClick: undo, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: [_jsx(Undo2, { className: "h-4 w-4", "aria-hidden": true }), L.undo] })), offered && (_jsx("button", { type: "button", onClick: offered.run, className: "ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline", children: offered.label })), _jsx("button", { type: "button", "aria-label": L.dismiss, onClick: onDismiss, className: `rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`, children: _jsx(X, { className: "h-3.5 w-3.5", "aria-hidden": true }) })] }), countdown && (_jsx("span", { "aria-hidden": true, "data-testid": "toast-countdown", className: "drain mt-2 block h-[3px] rounded-full bg-current opacity-60", style: { animationDuration: `${LIFETIME_MS}ms`, animationPlayState: paused ? 'paused' : 'running' } }))] }));
 }
 /**
  * Feedback for actions that used to ask permission first.
