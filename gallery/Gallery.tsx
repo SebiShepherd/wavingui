@@ -147,6 +147,13 @@ function readTheme(): ThemeChoice {
   }
 }
 
+/** Long messages for the toast beside a rail, each with Undo: label, then message. */
+export const LONG_TOASTS = [
+  ['Show a long address', 'automated.wavingeye.com pausiert.'],
+  ['Show a longer address', 'chatbotview-vorschau.wavingeye.com pausiert.'],
+  ['Show a long sentence', 'Die Einstellungen wurden für alle überwachten Webseiten des Servers übernommen.'],
+] as const;
+
 /**
  * A real `AppFrame` with a rail and no global bar, as WavingPanel runs it, so the
  * toast can be seen and measured beside a rail at a phone's width (wavingui#40).
@@ -188,6 +195,19 @@ export function FrameSample() {
         >
           Show one with Undo
         </button>
+        {/* Messages that once ran under Undo on a phone (spec 0001, "Changed in v0.8.2"). */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {LONG_TOASTS.map(([label, message]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => toast.show({ message, undo: () => undefined })}
+              className={FILTER_PILL}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </Page>
     </AppFrame>
   );
