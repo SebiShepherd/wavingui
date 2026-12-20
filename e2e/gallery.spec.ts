@@ -583,3 +583,57 @@ test.describe('a long message beside Undo (spec 0001, v0.8.2)', () => {
     }
   }
 });
+
+// The sponsor's decision of 2026-12-20 (spec 0001, "Changed in v0.9.1"): the
+// toast is back on the page's own surface for readability. Its text and its
+// Undo or action meet WCAG AA for text (4.5:1) on that surface, at rest and
+// under the pointer, and the close icon and the error edge meet 3:1 for
+// non-text (WCAG 1.4.11), in both themes.
+test.describe('a toast on the page surface reads (spec 0001, v0.9.1)', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`text and accent contrast on the toast, ${theme}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await openGallery(page, theme);
+      const undoSample = page.getByRole('status').filter({ hasText: '3 tickets moved to trash' }).first();
+      await undoSample.scrollIntoViewIfNeeded();
+      const undo = undoSample.getByRole('button', { name: 'Undo' });
+      const pairs: { name: string; fg: string; bg: string; min: number }[] = [];
+      const read = (sel: ReturnType<typeof page.locator>, prop: 'color' | 'backgroundColor' | 'borderLeftColor') =>
+        sel.evaluate((el, p) => getComputedStyle(el)[p], prop);
+      const surface = await read(undoSample, 'backgroundColor');
+      pairs.push({ name: 'message', fg: await read(undoSample.locator('span.min-w-0'), 'color'), bg: surface, min: 4.5 });
+      pairs.push({ name: 'Undo', fg: await read(undo, 'color'), bg: surface, min: 4.5 });
+      const action = page.getByRole('status').filter({ hasText: 'Merged into HD-2026-0297' }).first().getByRole('button', { name: 'Open it' });
+      pairs.push({ name: 'action', fg: await read(action, 'color'), bg: surface, min: 4.5 });
+      pairs.push({ name: 'close icon', fg: await read(undoSample.getByRole('button', { name: 'Dismiss' }), 'color'), bg: surface, min: 3 });
+      const error = page.getByRole('alert').filter({ hasText: 'The mailbox could not be reached' }).first();
+      pairs.push({ name: 'error message', fg: await read(error.locator('span.min-w-0'), 'color'), bg: await read(error, 'backgroundColor'), min: 4.5 });
+      pairs.push({ name: 'error edge on the page', fg: await read(error, 'borderLeftColor'), bg: await page.evaluate(() => getComputedStyle(document.body).backgroundColor), min: 3 });
+      pairs.push({ name: 'error edge on the toast', fg: await read(error, 'borderLeftColor'), bg: await read(error, 'backgroundColor'), min: 3 });
+      await undo.hover();
+      await page.waitForTimeout(400);
+      pairs.push({ name: 'Undo under the pointer', fg: await read(undo, 'color'), bg: await read(undo, 'backgroundColor'), min: 4.5 });
+      for (const { name, fg, bg, min } of pairs) {
+        const ratio = contrast(fg, bg);
+        console.log(`${theme} ${name}: ${fg} on ${bg} = ${ratio.toFixed(2)}:1`);
+        expect(ratio, `${theme} ${name}: ${fg} on ${bg}`).toBeGreaterThanOrEqual(min);
+      }
+      expect(surface, 'the toast sits on the overlay surface, not the inverse').not.toBe(pairs[0]!.fg);
+      mkdirSync('test-results/kit091', { recursive: true });
+      await undoSample.screenshot({ path: `test-results/kit091/toast-sample-${theme}.png` });
+    });
+  }
+});
+
+/** WCAG 2.x contrast of two computed `rgb()` colours, both opaque. */
+function contrast(a: string, b: string): number {
+  const lum = (c: string) => {
+    const [r, g, bl] = (c.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => {
+      const s = Number(v) / 255;
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * bl!;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}

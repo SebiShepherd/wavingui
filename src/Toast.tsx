@@ -136,9 +136,10 @@ export function Toast({
   const L = useLabels();
   const offered = undo ? null : action;
   const error = tone === 'error';
-  // The inverse surface (Material's snackbar fill): on the page's own colour a
-  // toast read as part of the page and was missed (Hikaru #896). An error adds
-  // a danger edge rather than a red fill, which loses contrast in dark.
+  // The page's own surface, as in v0.7.3: dark on dark, light on light, the
+  // sponsor's decision of 2026-12-20 for readability (spec 0001, "Changed in
+  // v0.9.1"). An error adds a danger edge rather than a red fill, which loses
+  // contrast in dark.
   return (
     <div
       role={error ? 'alert' : 'status'}
@@ -146,16 +147,16 @@ export function Toast({
       onAnimationEnd={(event) => {
         if (leaving && event.target === event.currentTarget) onExited?.();
       }}
-      className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card bg-fg px-3.5 py-2.5 text-bg shadow-bar ${error ? 'border-l-4 border-danger' : ''}`}
+      className={`${leaving ? 'pop-out' : 'pop-in'} pointer-events-auto min-w-[280px] overflow-hidden rounded-card border border-border bg-overlay px-3.5 py-2.5 text-fg shadow-bar ${error ? 'border-l-4 border-l-danger' : ''}`}
     >
       <div className="flex items-center gap-3">
         {/* Never under the button beside it (spec 0001, "Changed in v0.8.2"). */}
-        <span className="min-w-0 break-words text-sm">{softBreaks(message)}</span>
+        <span className="min-w-0 break-words text-sm text-fg">{softBreaks(message)}</span>
         {undo && (
           <button
             type="button"
             onClick={undo}
-            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold text-accent transition-press hover:bg-accent-wash"
           >
             <Undo2 className="h-4 w-4" aria-hidden />
             {L.undo}
@@ -165,7 +166,7 @@ export function Toast({
           <button
             type="button"
             onClick={offered.run}
-            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold underline-offset-2 transition-press hover:underline"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill px-2 py-1 text-sm font-semibold text-accent transition-press hover:bg-accent-wash"
           >
             {offered.label}
           </button>
@@ -174,7 +175,7 @@ export function Toast({
           type="button"
           aria-label={L.dismiss}
           onClick={onDismiss}
-          className={`rounded-pill p-1 opacity-70 transition-press hover:opacity-100 ${undo || offered ? '' : 'ml-auto'}`}
+          className={`rounded-pill p-1 text-subtle transition-press hover:text-fg ${undo || offered ? '' : 'ml-auto'}`}
         >
           <X className="h-3.5 w-3.5" aria-hidden />
         </button>

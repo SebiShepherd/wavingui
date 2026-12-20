@@ -721,3 +721,53 @@ Sources, read 2026-12-20 unless noted:
 - MDN, `<progress>`: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress
 - WavingPanel `docs/specs/v2.md` N1, D1, R1, section 5 and section 7 (approved), and `docs/research/git-names-delete-files.md` sections 7 and 8 and `docs/research/references.md` (FileGator, Coolify, OWASP; sources read 2026-12-05 and 2026-12-07)
 - Hikaru `apps/web/src/app/settings/platform/ProfileSection.tsx` and `apps/web/src/app/support/ConversationPane.tsx`, main at 6b3d52d
+
+## Changed in v0.9.1
+
+**The toast is back on the page's own surface: light on light, dark on dark.**
+The sponsor decided on 2026-12-20, after seeing mockups of three variants (the
+inverse surface of v0.7.4, a midway with stronger contrast, and the surface of
+v0.7.3), for v0.7.3's surface, "Fläche wie die Seite". His reason is
+readability: the inverse surface is not right to him, and the midway's
+stronger contrast made the text harder to read.
+
+Where the inverse surface came from: v0.7.4 recorded that on the page's own
+colour a toast "read as part of the page and was missed (Hikaru #896)". That
+reason was the Hikaru session's reading of his acceptance remark on Hikaru
+#780 (2026-10-30), "Gleicher Grauton wie der Hintergrund", which was about
+Hikaru's own toast, not the kit's. The kit's toast already had a border, the
+overlay surface and the bar shadow.
+
+- **Surface.** As in v0.7.3: `border border-border bg-overlay` with
+  `shadow-bar`, the message in `text-fg`, Undo or the action in `text-accent`
+  with `hover:bg-accent-wash`, the close button in `text-subtle` turning
+  `text-fg` under the pointer. The countdown line stays `bg-current` at 60%,
+  so it is the text colour.
+- **Error.** Keeps its danger edge, now `border-l-4 border-l-danger` on the
+  bordered surface.
+- **Unchanged.** Bottom centre including beside the phone rail (v0.7.4,
+  v0.8.1), the countdown held under the pointer, the fade in and out, which
+  toasts stay, `softBreaks` (v0.8.2), and no overlap with the button.
+
+Measured in the gallery's samples at 1280x720, WCAG 2.x contrast of computed
+colours (AA: 4.5:1 for text, 3:1 for non-text under 1.4.11):
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| Message on the toast | 17.43:1 | 13.63:1 |
+| Undo and action on the toast | 5.56:1 | 5.83:1 |
+| Undo under the pointer, on `accent-wash` | 4.87:1 | 5.80:1 |
+| Close icon on the toast | 5.12:1 | 4.51:1 |
+| Error message on the toast | 17.43:1 | 13.63:1 |
+| Error edge on the page | 5.21:1 | 7.79:1 |
+| Error edge on the toast | 5.44:1 | 6.47:1 |
+
+Checked in `e2e/gallery.spec.ts` ("a toast on the page surface reads"), in
+both themes, with the thresholds above. Baselines re-rendered.
+
+Sources: the sponsor's decision of 2026-12-20; Hikaru #780 comment of
+2026-10-30 and Hikaru #896; WCAG 2.2 1.4.3 Contrast (Minimum)
+https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html and 1.4.11
+Non-text Contrast
+https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html, read
+2026-12-20.
