@@ -650,7 +650,7 @@ export function Gallery() {
       </Section>
       <Section
         title="Toast"
-        note="What replaced the browser confirmation on everything that can be taken back. One at a time, on the inverse surface, at the bottom centre over the page right of the rail and above a floating bar; on a phone the width of the page, past the rail where an AppFrame has one. A toast with nothing to lose leaves after six seconds counted down on screen and held under the pointer. One with an undo or an action stays until closed, unless the caller says the same is on the page, and an error always stays."
+        note="What replaced the browser confirmation on everything that can be taken back. One at a time, on the page's own surface (light on light, dark on dark), at the bottom centre over the page right of the rail and above a floating bar; on a phone the width of the page, past the rail where an AppFrame has one. A toast with nothing to lose leaves after six seconds counted down on screen and held under the pointer. One with an undo or an action stays until closed, unless the caller says the same is on the page, and an error always stays."
       >
         <div className="flex flex-wrap items-start gap-4">
           <Toast message="3 tickets moved to trash" undo={noop} onDismiss={noop} />
