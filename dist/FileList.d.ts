@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react';
+/**
+ * The entries of one folder: kind, name, size, last change and the entry's
+ * own actions.
+ *
+ * A list, not a `Table`: a table scrolls sideways on a phone, and a row here
+ * has to fit 390px with its actions. From a container of 42rem the entries
+ * line up in columns (one grid, each row a subgrid, so a long name or a
+ * missing size moves nothing); below it a row is the phone row of WavingPanel
+ * v2 R1: kind and name on the first line, size and date under the name, the
+ * actions under those, all indented on the name. Size and date carry their
+ * names for a screen reader, so they never run together.
+ *
+ * The product sorts, formats size and date in its own language, and brings
+ * the actions (`IconButton`s named after the entry, at most four). Loading,
+ * error and empty replace the list, as in `Table`.
+ */
+export interface FileEntry {
+    readonly key: string;
+    readonly name: string;
+    readonly kind: 'folder' | 'file';
+    /** A folder opens with it; a file may open or download with it. Without it the name is text. */
+    readonly href?: string;
+    /** Formatted by the product, e.g. `12.4 KB`. Folders usually have none. */
+    readonly size?: string;
+    readonly modified?: ReactNode;
+    readonly actions?: ReactNode;
+}
+interface FileListProps {
+    /** The list's accessible name, e.g. the folder's path. */
+    readonly label: string;
+    readonly entries: readonly FileEntry[];
+    /** True while the entries are on their way. Shows list-shaped rows after a delay. */
+    readonly loading?: boolean;
+    /** Replaces the list when loading failed. The product supplies words and a retry. */
+    readonly error?: ReactNode;
+    /** Replaces the list when the folder is empty. The product says what to do next. */
+    readonly empty: ReactNode;
+}
+export declare function FileList({ label, entries, loading, error, empty }: FileListProps): import("react").JSX.Element;
+export {};
