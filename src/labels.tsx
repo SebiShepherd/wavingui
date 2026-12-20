@@ -39,6 +39,13 @@ export interface Labels {
   readonly pagerRange: (first: number, last: number, total: number) => string;
   readonly newer: string;
   readonly older: string;
+  /** `FileList`: the kind of an entry, and the names read before its size and date. */
+  readonly folder: string;
+  readonly file: string;
+  readonly size: string;
+  readonly modified: string;
+  /** `UploadList`: a file that arrived. */
+  readonly uploaded: string;
 }
 
 export const ENGLISH: Labels = {
@@ -69,6 +76,11 @@ export const ENGLISH: Labels = {
     `Entries ${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${total.toLocaleString('en')}`,
   newer: 'Newer',
   older: 'Older',
+  folder: 'Folder',
+  file: 'File',
+  size: 'Size',
+  modified: 'Modified',
+  uploaded: 'Uploaded',
 };
 
 const LabelsContext = createContext<Labels>(ENGLISH);

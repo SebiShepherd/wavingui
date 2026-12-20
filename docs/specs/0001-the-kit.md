@@ -580,3 +580,144 @@ Checked in `e2e/gallery.spec.ts` for the three messages at 100% and 115%: the
 message box and its glyphs end left of Undo, every line ends at a space or
 after `.`, `-` or `/`, and `wavingeye.com` stands on one line. `softBreaks`
 has a unit test in `src/Toast.spec.tsx`.
+
+## Changed in v0.9.0
+
+**The parts of a file manager: `Breadcrumb`, `FileList`, `UploadButton`,
+`FileDrop`, `UploadList`.** WavingPanel `docs/specs/v2.md` (approved) N1 asks
+for a folder list with a breadcrumb, per file download, rename, delete and
+edit, folders and files to create, and several files to upload; its Bauplan
+row "AP10 Dateimanager" names "Dateiliste, Brotkrumen und Hochladen in
+`wavingui`" as the condition, and section 5 lists them as missing from the kit
+(wavingui#29). They come before AP10, so the package uses them instead of
+building them. Nothing in them knows WavingPanel: no paths, no API, no
+limits, no words beyond the kit's `Labels`.
+
+What Hikaru already does and the kit lifts (Hikaru `apps/web/src`, main at
+6b3d52d, read 2026-12-20): `ProfileSection.tsx` and `ConversationPane.tsx`
+choose files through a button that opens a hidden `<input type="file">`, clear
+the input after each choice ("Cleared, so choosing the same file twice still
+fires a change") and show a failure as a red line with `role="alert"`; the
+checks are the server's ("the browser is a convenience, never the control").
+`UploadButton` is that, on the kit's `Button` with `busy`. Hikaru has no
+breadcrumb, no file list, no drop target and no upload progress, so those
+follow the references below and the kit's own rules.
+
+- **`Breadcrumb`** (`label`, `items` of `{ label, href }`, the last one the
+  current level). WAI-ARIA APG, Breadcrumb: "A breadcrumb trail consists of a
+  list of links to the parent pages of the current page in hierarchical
+  order", "contained within a navigation landmark region", "labelled via
+  aria-label or aria-labelledby", and "If the element representing the
+  current page is not a link, aria-current is optional"; the kit sets it
+  anyway. The current level is text, not a link (NN/g: "The last breadcrumb
+  (denoting the current page) should not be a link", "You should never have a
+  link that does nothing"), set apart by weight. Separator: a chevron hidden
+  from assistive technology (NN/g recommends "the “>” character"). On a
+  phone: GOV.UK can "only show the first and last items on mobile devices",
+  and NN/g advises "Consider Shortening the Breadcrumb Trail to Include Only
+  the Last Level(s)" there and "On desktop ... always show the full trail".
+  So in a container below 32rem a trail of more than three levels shows the
+  first, an ellipsis, the parent and the current level; the folded levels
+  are out of the accessibility tree as well, as in GOV.UK. `Erfindung:` the
+  parent stays beside the first, because in a file tree the step up is the
+  one taken most; GOV.UK ends its trail at the parent and does not show the
+  current page, a file manager has no other place naming the open folder. A
+  wide trail that does not fit wraps; NN/g's guideline 9 is "Don’t Use
+  Breadcrumbs that Wrap to Multiple Lines", but on a laptop it also says to
+  show the full trail, and the deepest real folder on the server (17 levels
+  in `gymp.wavingeye.com`) does not fit 1280px on one line. Names break only
+  at sensible places through `softBreaks` (v0.8.2).
+- **`FileList`** (`label`, `entries` of `{ key, name, kind, href?, size?,
+  modified?, actions? }`, `loading`, `error`, `empty`). A list, not a
+  `Table`: a table scrolls sideways on a phone, and WavingPanel's rows must
+  fit 390px with their actions (v2 R1 "ohne seitliches Scrollen"). From a
+  container of 42rem the entries line up in columns, kind, name, size, date
+  and actions, one grid with a subgrid per row so a long name or a missing
+  size moves no column. Below it a row is v2 R1's phone row (variant A,
+  sponsor 2026-12-14 and 2026-12-15): kind and name on the first line, size
+  and date under the name, the actions under those, left aligned and indented
+  on the name. The kind is a `KindTile` (folder or file glyph, named by
+  `Labels.folder` and `Labels.file`), the tint telling it apart from the
+  actions beside it (spec 0007). Size and date carry `Labels.size` and
+  `Labels.modified` for a screen reader and stand apart by space, not by a
+  middle dot (v2 section 5: NVDA does not read the middle dot by default and
+  the values run together). The name is a link where `href` is given (a folder opens,
+  a file may open or download) and breaks through `softBreaks`: Carbon's file
+  uploader truncates with "an ellipsis (…)" and a tooltip; the kit does not,
+  because the sponsor's rule for long names is never cut, never broken mid
+  word (v2 section 5, "Lange Adressen"; v0.8.2). The product sorts, formats
+  the size and the date in its language and brings the actions as
+  `IconButton`s named after the entry; the gallery shows the order edit,
+  download, rename, delete, those that never apply to a folder hidden, not
+  greyed (v2 R1, SAP: "Hide it instead"). Loading, error and empty replace the
+  list as in `Table` (spec 0002, TB6): skeleton rows after 300ms, the error
+  with `role="alert"`, the empty folder in the product's words, where an
+  upload button fits.
+- **`UploadButton`** (`onFiles`, `multiple`, `accept`, `busy`, `variant`,
+  `size`). The keyboard and speech path to uploading. Carbon: "The file
+  uploader button or drop zone can be activated by pressing Space or Enter",
+  and after the dialog closes focus returns to the element that opened it,
+  which a native picker opened from a button does. `accept` is a hint to the
+  picker, not a check (OWASP, File Upload Cheat Sheet, as quoted in WavingPanel
+  `docs/research/git-names-delete-files.md` section 8: "Validate the file type,
+  don't trust the Content-Type header").
+- **`FileDrop`** (`onFiles`, `hint`). Makes an area, usually the file list,
+  take dropped files; drags that carry no files are ignored. Carbon: drag and
+  drop uploaders "directly upload files by dragging and dropping them into a
+  drop zone area", and while files are over it the zone's border "changes in
+  color and thickness". The kit draws a dashed accent frame with the
+  product's `hint` over the area while files are over it. `Erfindung:` no
+  drop zone visible at rest. GOV.UK made its drop zone "visible at all times"
+  in its file upload component; a file manager's drop target is the whole
+  folder, as in FileGator, which HestiaCP ships (WavingPanel research Q15:
+  "Chunked Upload mit Drag and Drop"), and the always visible way is the
+  `UploadButton` beside it. Drop is for a pointer only; GOV.UK notes that
+  "Users of Dragon, a speech recognition tool, cannot activate their browser’s
+  native file inputs" in its old component, so the button stays a real
+  `<button>`.
+- **`UploadList`** (`label`, `items` of `{ key, name, state, progress?,
+  error?, action? }`). One line per file. Carbon: a file being uploaded "has three distinct
+  states": loading, success and uploaded; and
+  "When a specific file cannot be uploaded successfully it will show an
+  error state"; the kit has uploading, done and error. Uploading shows the
+  kit's spinner (`.spin`, v0.7.2, slowed not stopped under reduced motion)
+  and, when the product knows the share, a native `<progress>` named after
+  the file (MDN: implicit role `progressbar`, "In most cases you should
+  provide an accessible label when using `<progress>`"); without a share the
+  bar is left out of sight and stays in the accessibility tree without a
+  value, which MDN calls indeterminate, "an activity is ongoing with no
+  indication of how long it is expected to take". Done is a tick with
+  `Labels.uploaded` for a screen reader. Error is the product's reason in
+  red with `role="alert"`, as in Hikaru; GOV.UK's wording shows the register
+  ("The selected file must be smaller than 2MB"). One `action` per line for
+  retry or remove (Carbon: "To remove an uploaded file, click the “x” (or
+  delete) icon"). The product announces the batch's result in its own live
+  region, as it does for every running action (v0.7.2).
+
+New `Labels`: `folder`, `file`, `size`, `modified`, `uploaded`. A product in
+German sets them once in its `LabelsProvider`.
+
+Gallery: section "Files" with the longest real names on the server on
+2026-12-20 (141 and 82 characters) and its deepest folder, at the section's
+width and at 358px, an empty folder with an upload button, loading, error,
+60 entries, uploads in every state, the upload button at rest and running.
+Checked in `e2e/files.spec.ts` at 390, 1024 and 1280, light and dark: no
+sideways scroll; every name ends inside its row; at 390 the date and the
+actions sit under the name, at 1024 and 1280 the delete button ends and the
+date starts at one x in every row; the 141 character name breaks only after a
+dot or a hyphen; the deep trail folds to two links at 390 and shows all 16 at
+1024 and 1280. Also: the upload button opens the picker from the keyboard,
+hands over the files, runs with focus kept; a drop of files shows the frame
+and arrives; an upload line exposes its progress value and its errors as
+alerts. Unit tests in `src/Files.spec.tsx`.
+
+Sources, read 2026-12-20 unless noted:
+
+- W3C WAI-ARIA APG, Breadcrumb Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
+- GOV.UK Design System, Breadcrumbs: https://design-system.service.gov.uk/components/breadcrumbs/
+- Nielsen Norman Group, Breadcrumbs: 11 Design Guidelines for Desktop and Mobile: https://www.nngroup.com/articles/breadcrumbs/
+- Carbon Design System, File uploader usage: https://carbondesignsystem.com/components/file-uploader/usage/
+- GOV.UK Design System, File upload: https://design-system.service.gov.uk/components/file-upload/
+- MDN, `<progress>`: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress
+- WavingPanel `docs/specs/v2.md` N1, D1, R1, section 5 and section 7 (approved), and `docs/research/git-names-delete-files.md` sections 7 and 8 and `docs/research/references.md` (FileGator, Coolify, OWASP; sources read 2026-12-05 and 2026-12-07)
+- Hikaru `apps/web/src/app/settings/platform/ProfileSection.tsx` and `apps/web/src/app/support/ConversationPane.tsx`, main at 6b3d52d

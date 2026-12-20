@@ -95,6 +95,7 @@ import {
   type TableColumn,
   type ThemeChoice,
 } from '../src';
+import { FilesSample } from './FilesSample';
 
 /**
  * The component gallery: every shared component in every state it can be in,
@@ -1041,6 +1042,12 @@ export function Gallery() {
           <Table label="Sites, long names" columns={SITE_COLUMNS} rows={SITES.slice(2)} rowKey={(s) => s.host} empty="" />
           <Table label="Sites, empty" columns={SITE_COLUMNS} rows={[]} rowKey={(s) => s.host} empty="No sites yet." />
         </div>
+      </Section>
+      <Section
+        title="Files"
+        note="The parts of a file manager: a breadcrumb for the path, the entries of a folder with kind, name, size, date and actions, an upload button with its running state, a drop target, and one line per upload. Names break only after a dot, a hyphen or a slash, never mid word. Empty, loading and error replace the list with the product's own words."
+      >
+        <FilesSample />
       </Section>
       <Section
         title="Skeletons"

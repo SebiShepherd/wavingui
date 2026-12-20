@@ -86,6 +86,9 @@ version. The rules it summarises live in full beside it, in
 | Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections) |
 | Selection and bulk actions | `Checkbox`, `AvatarSelector`, `ActionBar`, `FloatingBar` |
 | Feedback | `Toast` with `useToast` (bottom centre of the content area, above a floating bar, full width on a phone and past an `AppFrame` rail there too; inverse surface; a long message wraps beside its button, a host name only before its domain (`softBreaks`); leaves after a visible 6 s countdown only when nothing is lost, `tone: 'error'` and undo or action toasts stay until closed unless `actionElsewhere`), `ConfirmDialog`, `Skeleton*` |
+| A path in a hierarchy | `Breadcrumb` (`items`, the last is the current level; folds to first, ellipsis, parent, current below 32rem) |
+| The entries of a folder | `FileList` (kind, name, size, date, `actions`; columns from 42rem, the R1 phone row below; `loading`, `error`, `empty` as in `Table`); names break through `softBreaks`, never cut |
+| Uploading files | `UploadButton` (the keyboard path, `busy` while it runs), `FileDrop` around the list for a pointer, `UploadList` (uploading with spinner and a native `<progress>` when the share is known, done, error with the product's reason and one `action`) |
 | A modal task | `Dialog` (open and close with a motion), `usePresence` for an overlay of your own |
 | People | `Avatar`, `Person` |
 | Brand mark | `BrandMark` with `mark` from `@wavingeye/brand/<product>/paths.json` |

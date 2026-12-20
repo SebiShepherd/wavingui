@@ -27,6 +27,11 @@ export const ENGLISH = {
     pagerRange: (first, last, total) => `Entries ${first.toLocaleString('en')} to ${last.toLocaleString('en')} of ${total.toLocaleString('en')}`,
     newer: 'Newer',
     older: 'Older',
+    folder: 'Folder',
+    file: 'File',
+    size: 'Size',
+    modified: 'Modified',
+    uploaded: 'Uploaded',
 };
 const LabelsContext = createContext(ENGLISH);
 export function LabelsProvider({ labels, children, }) {
