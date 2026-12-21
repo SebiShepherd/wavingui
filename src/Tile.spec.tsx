@@ -35,6 +35,16 @@ describe('Tile', () => {
     expect(screen.getByText('Expires in 9 days').className).toContain('text-warning');
   });
 
+  it('without href is a card in the same look with no link and nothing to focus (v0.9.3)', () => {
+    const { container } = render(<Tile title="Platte und Speicher" state="success" icon={<svg />} lines={['Platte zu 48 % belegt.']} meta="Stand vor 2 Stunden" />);
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.getByText('Platte und Speicher').className).toContain('font-semibold');
+    const card = container.firstElementChild!;
+    expect(card.className).not.toContain('hover:shadow-popover');
+    expect(card.className).not.toContain('focus-within:ring');
+    expect(container.querySelector('[tabindex], a, button')).toBeNull();
+  });
+
   it('shows two cause lines whole, then counts the rest in the product words, still one link', () => {
     const four = ['PHP image: build failed', 'typebot-db-1: image not pulled', 'kutt-redis: skipped', 'w2a-db: skipped'];
     const { rerender } = render(<Tile href="/updates" title="Updates" state="danger" icon={<svg />} lines={four} meta="Last run: 22:35" />);
