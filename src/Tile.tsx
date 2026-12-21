@@ -5,7 +5,8 @@ import { useLink } from './link';
 import { Tooltip } from './Tooltip';
 
 /**
- * An entry point to one page: icon, title, one line of description, a quiet
+ * An entry point to one page (or, without `href`, a status card in the same
+ * look; v0.9.3): icon, title, one line of description, a quiet
  * meta line, and the whole surface as the click target (spec 0006).
  *
  * The link is a real `<a>` on the title, and its `::after` is stretched over
@@ -22,7 +23,12 @@ import { Tooltip } from './Tooltip';
 export type TileState = 'success' | 'warning' | 'danger';
 
 export interface TileProps {
-  readonly href: string;
+  /**
+   * Where the tile leads. Without it the tile is a plain card in the same
+   * look: the title is text, no hover lift, no focus ring, nothing to press,
+   * for a status area that has no page of its own yet (v0.9.3).
+   */
+  readonly href?: string;
   readonly title: string;
   /** A 20px glyph, decorative: `<Mail className="h-5 w-5" aria-hidden />`. */
   readonly icon?: ReactNode;
@@ -73,9 +79,10 @@ export function Tile({ href, title, icon, description, lines, meta, layout = 'ti
   const colour = state ? DESCRIPTION[state] : 'text-muted';
   const stacked = layout === 'tile';
   const entry = layout === 'entry';
+  const titleColour = tone === 'danger' ? 'text-danger' : 'text-fg';
   return (
     <div
-      className={`relative flex h-full gap-3 p-4 transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent ${CARD} ${
+      className={`relative flex h-full gap-3 p-4 ${href ? 'transition-press hover:shadow-popover focus-within:ring-2 focus-within:ring-accent' : ''} ${CARD} ${
         entry ? 'items-center sm:gap-4 sm:p-5' : 'items-start'
       } ${stacked ? 'sm:flex-col sm:gap-2.5 sm:p-5' : ''}`}
     >
@@ -85,14 +92,16 @@ export function Tile({ href, title, icon, description, lines, meta, layout = 'ti
         </span>
       )}
       <div className="flex w-full min-w-0 flex-1 flex-col">
-        <Link
-          href={href}
-          className={`block truncate text-[15px] font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${
-            tone === 'danger' ? 'text-danger' : 'text-fg'
-          }`}
-        >
-          {title}
-        </Link>
+        {href ? (
+          <Link
+            href={href}
+            className={`block truncate text-[15px] font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${titleColour}`}
+          >
+            {title}
+          </Link>
+        ) : (
+          <span className={`block truncate text-[15px] font-semibold ${titleColour}`}>{title}</span>
+        )}
         {lines && lines.length > 0 ? (
           <p className={`mt-0.5 text-sm ${colour}`}>
             {lines.slice(0, MAX_LINES).map((line, i) => (
