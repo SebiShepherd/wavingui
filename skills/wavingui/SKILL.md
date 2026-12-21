@@ -89,6 +89,6 @@ version. The rules it summarises live in full beside it, in
 | A path in a hierarchy | `Breadcrumb` (`items`, the last is the current level; folds to first, ellipsis, parent, current below 32rem) |
 | The entries of a folder | `FileList` (kind, name, size, date, `actions`; columns from 42rem, the R1 phone row below; `loading`, `error`, `empty` as in `Table`); names break through `softBreaks`, never cut |
 | Uploading files | `UploadButton` (the keyboard path, `busy` while it runs), `FileDrop` around the list for a pointer, `UploadList` (uploading with spinner and a native `<progress>` when the share is known, done, error with the product's reason and one `action`) |
-| A modal task | `Dialog` (open and close with a motion), `usePresence` for an overlay of your own |
+| A modal task | `Dialog` (open and close with a motion; title and footer stay in view, a body taller than the screen scrolls between them and fades at its edge), `usePresence` for an overlay of your own |
 | People | `Avatar`, `Person` |
 | Brand mark | `BrandMark` with `mark` from `@wavingeye/brand/<product>/paths.json` |

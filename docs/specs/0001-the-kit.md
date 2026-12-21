@@ -817,3 +817,34 @@ https://www.nngroup.com/articles/dashboards-preattentive/ and Progressive
 Disclosure https://www.nngroup.com/articles/progressive-disclosure/; Carbon,
 Tile usage, clickable tile https://carbondesignsystem.com/components/tile/usage/,
 all read 2026-12-20.
+
+## Changed in v0.9.4
+
+**A dialog taller than the screen scrolls its body; title and footer stay in
+view.** Until v0.9.3 the whole panel scrolled once it reached
+`100dvh - 2rem`, title and footer included, so on a phone a long result put
+the only way out below the fold (WavingPanel #72, the delete result at 390
+px, comment of 2026-12-21).
+
+- **Layout.** The panel is a column. The title row and the footer do not
+  shrink; the body between them takes what is left and scrolls
+  (`overflow-y-auto`, `min-h-0`). A leading icon stays beside the title.
+- **More below.** While the body has more below its edge, its end fades out
+  over 2rem (`mask-image`), and the fade goes once the end is reached. Carbon
+  asks overflowing modal content to show that it continues.
+- **Focus ring.** The body keeps a 4px inset, so a focused field's 3px ring is
+  not cut at the scroll edge.
+- **Unchanged.** Width, motion and focus handling. `ConfirmDialog` uses
+  `Dialog` and gets the same behaviour.
+
+Checked in `e2e/gallery.spec.ts` ("a dialog taller than a phone scrolls its
+body and keeps title and footer in view") at 390x640: the panel fits the
+viewport, title and Close are in view, the last step is not until the body is
+scrolled, the fade is on before and off after. The gallery has a "Show every
+step" sample. Baselines re-rendered.
+
+Sources: WavingPanel #72 finding of 2026-12-21; Carbon Design System, Modal
+usage, "Overflow content"
+https://carbondesignsystem.com/components/modal/usage/ and WAI-ARIA APG,
+Dialog (Modal) pattern
+https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/, read 2026-12-21.

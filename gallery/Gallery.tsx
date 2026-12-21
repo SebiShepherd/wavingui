@@ -221,6 +221,7 @@ export function Gallery() {
   const [checked, setChecked] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [longOpen, setLongOpen] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [sitePaused, setSitePaused] = useState(false);
   const toast = useToast();
@@ -429,6 +430,16 @@ export function Gallery() {
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
             Until the timer runs out, the block can be tightened and not loosened.
           </p>
+        </Dialog>
+        <Button variant="secondary" className="ml-2.5" onClick={() => setLongOpen(true)}>
+          Show every step
+        </Button>
+        <Dialog open={longOpen} title="Every step of the import" onClose={() => setLongOpen(false)} footer={<Button variant="secondary" onClick={() => setLongOpen(false)}>Close</Button>}>
+          <ol className="mt-2.5 space-y-1.5 text-sm text-muted">
+            {Array.from({ length: 24 }, (_, i) => (
+              <li key={i}>Step {i + 1}: read, checked and written back.</li>
+            ))}
+          </ol>
         </Dialog>
       </Section>
 
