@@ -83,7 +83,7 @@ version. The rules it summarises live in full beside it, in
 | Status | `Badge` |
 | Records read across | `Table` (sortable, `width` per column), `Pager` under a paged list |
 | A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |
-| Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections; `lines` for a status tile: two whole lines, then "and N more" via `labels.moreLines`, meta at the bottom of a stretched row) |
+| Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections; `lines` for a status tile: two whole lines, then "and N more" via `labels.moreLines`, meta at the bottom of a stretched row; no `href` for a status area without a page: same card, no link) |
 | Selection and bulk actions | `Checkbox`, `AvatarSelector`, `ActionBar`, `FloatingBar` |
 | Feedback | `Toast` with `useToast` (bottom centre of the content area, above a floating bar, full width on a phone and past an `AppFrame` rail there too; on the page's own surface, `bg-overlay` with a border, accent Undo; a long message wraps beside its button, a host name only before its domain (`softBreaks`); leaves after a visible 6 s countdown only when nothing is lost, `tone: 'error'` and undo or action toasts stay until closed unless `actionElsewhere`), `ConfirmDialog`, `Skeleton*` |
 | A path in a hierarchy | `Breadcrumb` (`items`, the last is the current level; folds to first, ellipsis, parent, current below 32rem) |

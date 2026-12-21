@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 /**
- * An entry point to one page: icon, title, one line of description, a quiet
+ * An entry point to one page (or, without `href`, a status card in the same
+ * look; v0.9.3): icon, title, one line of description, a quiet
  * meta line, and the whole surface as the click target (spec 0006).
  *
  * The link is a real `<a>` on the title, and its `::after` is stretched over
@@ -16,7 +17,12 @@ import type { ReactNode } from 'react';
  */
 export type TileState = 'success' | 'warning' | 'danger';
 export interface TileProps {
-    readonly href: string;
+    /**
+     * Where the tile leads. Without it the tile is a plain card in the same
+     * look: the title is text, no hover lift, no focus ring, nothing to press,
+     * for a status area that has no page of its own yet (v0.9.3).
+     */
+    readonly href?: string;
     readonly title: string;
     /** A 20px glyph, decorative: `<Mail className="h-5 w-5" aria-hidden />`. */
     readonly icon?: ReactNode;

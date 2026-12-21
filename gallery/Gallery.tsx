@@ -1135,6 +1135,10 @@ export function Gallery() {
             meta="Last run: yesterday, 22:35"
           />
         </div>
+        <p className="text-xs text-subtle">A status tile without a page of its own: no href, the same look, no link, no hover lift.</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="status-tiles-plain">
+          <Tile title="Disk and memory" state="success" icon={<ShieldCheck className="h-5 w-5" />} lines={['Disk 48 % used, 102 GB free.']} meta="As of 2 hours ago (20 Dec 2026, 07:00)" />
+        </div>
       </Section>
 
       <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">

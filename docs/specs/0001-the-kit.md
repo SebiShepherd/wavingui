@@ -818,6 +818,29 @@ Disclosure https://www.nngroup.com/articles/progressive-disclosure/; Carbon,
 Tile usage, clickable tile https://carbondesignsystem.com/components/tile/usage/,
 all read 2026-12-20.
 
+## Changed in v0.9.3
+
+**A tile without a page.** WavingPanel's start page has six status areas;
+two have a page to lead to, four do not yet. The sponsor decided (WavingPanel
+spec v2 U0, 2026-12-21) that those four stay tiles in the same look without a
+link, because a link to nothing is worse than none. The kit demanded `href`.
+
+- **`href` is optional.** Without it the title is plain text in the same size
+  and weight, the stretched `::after` link is gone, and so are the hover lift
+  and the focus ring: nothing on the tile can be pressed, so nothing suggests
+  it can. Icon square, state colour, `lines` and meta are unchanged.
+- **Unchanged with `href`.** One link named by the title, the whole tile its
+  target.
+
+Why no lift: a raised shadow on hover is the affordance of a clickable card
+(Carbon separates a read only tile from a clickable one,
+https://carbondesignsystem.com/components/tile/usage/, read 2026-12-20); a
+card that lifts but goes nowhere promises an action it does not have.
+
+Checked in `src/Tile.spec.tsx` (no link, no hover or focus classes, nothing
+focusable) and `e2e/gallery.spec.ts` ("status tile without href": no link,
+nothing focusable, same background, radius and padding as a linked tile).
+
 ## Changed in v0.9.4
 
 **A dialog taller than the screen scrolls its body; title and footer stay in

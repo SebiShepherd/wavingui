@@ -711,3 +711,16 @@ test.describe('status tiles with cause lines (spec 0001, v0.9.2)', () => {
     }
   }
 });
+
+// v0.9.3: a status tile without href keeps the look and offers nothing to press.
+test('status tile without href: no link, nothing focusable, same card', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openGallery(page, 'light');
+  const plain = page.getByTestId('status-tiles-plain').locator(':scope > div');
+  await expect(plain).toHaveCount(1);
+  await expect(plain.getByRole('link')).toHaveCount(0);
+  await expect(plain.locator('a, button, input, [tabindex]')).toHaveCount(0);
+  const linked = page.getByTestId('status-tiles').locator(':scope > div').first();
+  const look = (el: Element) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).borderRadius, getComputedStyle(el).padding].join('|');
+  expect(await plain.evaluate(look)).toBe(await linked.evaluate(look));
+});
