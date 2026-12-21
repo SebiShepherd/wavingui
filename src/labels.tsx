@@ -46,6 +46,8 @@ export interface Labels {
   readonly modified: string;
   /** `UploadList`: a file that arrived. */
   readonly uploaded: string;
+  /** `Tile` with `lines`: the line after the first two, for the rest. */
+  readonly moreLines: (count: number) => string;
 }
 
 export const ENGLISH: Labels = {
@@ -81,6 +83,7 @@ export const ENGLISH: Labels = {
   size: 'Size',
   modified: 'Modified',
   uploaded: 'Uploaded',
+  moreLines: (count) => `and ${count} more`,
 };
 
 const LabelsContext = createContext<Labels>(ENGLISH);

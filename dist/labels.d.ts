@@ -45,6 +45,8 @@ export interface Labels {
     readonly modified: string;
     /** `UploadList`: a file that arrived. */
     readonly uploaded: string;
+    /** `Tile` with `lines`: the line after the first two, for the rest. */
+    readonly moreLines: (count: number) => string;
 }
 export declare const ENGLISH: Labels;
 export declare function LabelsProvider({ labels, children, }: {
