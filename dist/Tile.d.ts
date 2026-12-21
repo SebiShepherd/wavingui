@@ -22,7 +22,14 @@ export interface TileProps {
     readonly icon?: ReactNode;
     /** Up to two lines, then an ellipsis. Also takes a search snippet. */
     readonly description?: ReactNode;
-    /** Quiet, after the description: a group, a date. */
+    /**
+     * Cause lines for a status tile, in place of `description`: each line
+     * wraps whole, none is cut. At most two show; past two, a third line says
+     * how many more ("and 2 more", `labels.moreLines`), in the state colour
+     * like the lines (spec 0001, v0.9.2; WavingPanel start page).
+     */
+    readonly lines?: readonly ReactNode[];
+    /** Quiet, after the description: a group, a date. In a stretched grid row it sits at the bottom. */
     readonly meta?: ReactNode;
     /**
      * `row` keeps the compact row at every width, for search hits. `entry` is
@@ -41,7 +48,7 @@ export interface TileProps {
      */
     readonly state?: TileState;
 }
-export declare function Tile({ href, title, icon, description, meta, layout, tone, state }: TileProps): import("react").JSX.Element;
+export declare function Tile({ href, title, icon, description, lines, meta, layout, tone, state }: TileProps): import("react").JSX.Element;
 export interface KindTileProps {
     /** The kind in words: the tooltip, and the name assistive technology reads. */
     readonly label: string;

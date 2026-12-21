@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CARD } from './Card';
+import { useLabels } from './labels';
 import { useLink } from './link';
 import { Tooltip } from './Tooltip';
 
@@ -27,7 +28,14 @@ export interface TileProps {
   readonly icon?: ReactNode;
   /** Up to two lines, then an ellipsis. Also takes a search snippet. */
   readonly description?: ReactNode;
-  /** Quiet, after the description: a group, a date. */
+  /**
+   * Cause lines for a status tile, in place of `description`: each line
+   * wraps whole, none is cut. At most two show; past two, a third line says
+   * how many more ("and 2 more", `labels.moreLines`), in the state colour
+   * like the lines (spec 0001, v0.9.2; WavingPanel start page).
+   */
+  readonly lines?: readonly ReactNode[];
+  /** Quiet, after the description: a group, a date. In a stretched grid row it sits at the bottom. */
   readonly meta?: ReactNode;
   /**
    * `row` keeps the compact row at every width, for search hits. `entry` is
@@ -56,8 +64,13 @@ const SQUARE = {
 
 const DESCRIPTION = { success: 'text-muted', warning: 'text-warning', danger: 'text-danger' } as const;
 
-export function Tile({ href, title, icon, description, meta, layout = 'tile', tone = 'accent', state }: TileProps) {
+/** Shown lines before the count line. */
+const MAX_LINES = 2;
+
+export function Tile({ href, title, icon, description, lines, meta, layout = 'tile', tone = 'accent', state }: TileProps) {
   const Link = useLink();
+  const labels = useLabels();
+  const colour = state ? DESCRIPTION[state] : 'text-muted';
   const stacked = layout === 'tile';
   const entry = layout === 'entry';
   return (
@@ -71,7 +84,7 @@ export function Tile({ href, title, icon, description, meta, layout = 'tile', to
           {icon}
         </span>
       )}
-      <div className="w-full min-w-0 flex-1">
+      <div className="flex w-full min-w-0 flex-1 flex-col">
         <Link
           href={href}
           className={`block truncate text-[15px] font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${
@@ -80,14 +93,23 @@ export function Tile({ href, title, icon, description, meta, layout = 'tile', to
         >
           {title}
         </Link>
-        {description && (
+        {lines && lines.length > 0 ? (
+          <p className={`mt-0.5 text-sm ${colour}`}>
+            {lines.slice(0, MAX_LINES).map((line, i) => (
+              <span key={i} className="block">
+                {line}
+              </span>
+            ))}
+            {lines.length > MAX_LINES && <span className="block">{labels.moreLines(lines.length - MAX_LINES)}</span>}
+          </p>
+        ) : description && (
           <p
-            className={`mt-0.5 text-sm ${state ? DESCRIPTION[state] : 'text-muted'} [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg line-clamp-2`}
+            className={`mt-0.5 text-sm ${colour} [&_mark]:rounded-[3px] [&_mark]:bg-accent-wash [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-fg line-clamp-2`}
           >
             {description}
           </p>
         )}
-        {meta && <p className="mt-1 text-xs text-subtle">{meta}</p>}
+        {meta && <p className="mt-auto pt-1 text-xs text-subtle">{meta}</p>}
       </div>
     </div>
   );

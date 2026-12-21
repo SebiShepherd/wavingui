@@ -637,3 +637,49 @@ function contrast(a: string, b: string): number {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (hi! + 0.05) / (lo! + 0.05);
 }
+
+// Spec 0001, v0.9.2: status tiles with cause lines. Each line wraps whole on a
+// phone, at most two show and a third counts the rest in the state colour, the
+// meta line sits at the bottom so a grid row lines it up, and the tile stays one
+// link with nothing else to focus.
+test.describe('status tiles with cause lines (spec 0001, v0.9.2)', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const width of [390, 1280]) {
+      test(`two lines, then a count; meta at the bottom; one link, ${width}, ${theme}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await openGallery(page, theme);
+        const grid = page.getByTestId('status-tiles');
+        await grid.scrollIntoViewIfNeeded();
+        const tiles = grid.locator(':scope > div');
+        await expect(tiles).toHaveCount(3);
+        const four = tiles.nth(2);
+        await expect(four.getByText('and 2 more')).toBeVisible();
+        await expect(four.getByText('kutt-redis: started without compose')).toHaveCount(0);
+        await expect(four.getByRole('link')).toHaveCount(1);
+        await expect(four.locator('button, input, [tabindex]')).toHaveCount(0);
+        const lines = four.locator('p.text-sm > span');
+        await expect(lines).toHaveCount(3);
+        const colours = await lines.evaluateAll((els) => els.map((e) => getComputedStyle(e).color));
+        expect(new Set(colours).size, 'the count line takes the lines colour').toBe(1);
+        const cardBg = await four.evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(contrast(colours[0]!, cardBg), `${theme} danger line on the card`).toBeGreaterThanOrEqual(4.5);
+        // No clamp: a line keeps every word, however many rows it wraps to.
+        for (const line of await lines.all()) {
+          const cut = await line.evaluate((el) => el.scrollHeight > el.clientHeight + 1 || getComputedStyle(el.parentElement!).webkitLineClamp !== 'none');
+          expect(cut, 'a cause line is never cut').toBe(false);
+        }
+        if (width === 390) {
+          const rows = await lines.nth(1).evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+          expect(rows, 'the long line wraps on a phone').toBeGreaterThan(1);
+        } else {
+          const boxes = await tiles.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
+          const metas = await tiles.evaluateAll((els) => els.map((e) => e.querySelector('p.text-xs')!.getBoundingClientRect().bottom));
+          expect(new Set(boxes.map((b) => Math.round(b.height))).size, 'equal height in a row').toBe(1);
+          expect(Math.max(...metas) - Math.min(...metas), 'meta lines share a bottom').toBeLessThanOrEqual(1);
+        }
+        mkdirSync('test-results/kit092', { recursive: true });
+        await grid.screenshot({ path: `test-results/kit092/status-tiles-${width}-${theme}.png` });
+      });
+    }
+  }
+});

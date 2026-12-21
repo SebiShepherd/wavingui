@@ -1108,6 +1108,22 @@ export function Gallery() {
           <Tile href="#cert" layout="entry" state="warning" title="Certificate" icon={<ShieldAlert className="h-5 w-5" />} description="Expires in 9 days" />
           <Tile href="#cert" layout="entry" state="danger" title="Certificate" icon={<ShieldX className="h-5 w-5" />} description="Expired on 2 Dec 2026" />
         </div>
+        <p className="text-xs text-subtle">
+          Status tiles for a start page: cause lines in place of a description, each whole, at most two and then a count of
+          the rest in the state colour. The meta line sits at the bottom, so a row of tiles lines it up.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="status-tiles">
+          <Tile href="#backup" title="Backup" state="success" icon={<ShieldCheck className="h-5 w-5" />} lines={['Snapshot 3f9a1c2e saved, no errors.']} meta="As of 2 hours ago (20 Dec 2026, 07:00)" />
+          <Tile href="#updates" title="Automatic updates" state="warning" icon={<ShieldAlert className="h-5 w-5" />} lines={['hikaru-w2a-db: compose file does not match', 'kutt-redis: started without compose']} meta="Last run: yesterday, 22:35" />
+          <Tile
+            href="#updates"
+            title="Automatic updates"
+            state="danger"
+            icon={<ShieldX className="h-5 w-5" />}
+            lines={['PHP image: build failed', 'typebot-typebot-db-1: image not pulled', 'hikaru-w2a-db: compose file does not match', 'kutt-redis: started without compose']}
+            meta="Last run: yesterday, 22:35"
+          />
+        </div>
       </Section>
 
       <Section title="Prose" note="Documentation text rendered from Markdown: headings, lists, a table, inline code and a code block with its copy button.">

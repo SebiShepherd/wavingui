@@ -32,6 +32,7 @@ export const ENGLISH = {
     size: 'Size',
     modified: 'Modified',
     uploaded: 'Uploaded',
+    moreLines: (count) => `and ${count} more`,
 };
 const LabelsContext = createContext(ENGLISH);
 export function LabelsProvider({ labels, children, }) {

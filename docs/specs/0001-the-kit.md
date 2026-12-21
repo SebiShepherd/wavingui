@@ -771,3 +771,49 @@ https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html and 1.4.11
 Non-text Contrast
 https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html, read
 2026-12-20.
+
+## Changed in v0.9.2
+
+**A status tile names its causes in whole lines.** WavingPanel's start page
+shows six areas as tiles, each with its state and, when something is wrong,
+what is wrong in plain words. The sponsor decided this on 2026-12-20 and
+2026-12-21 after mockups of the update tile: the problems stand on the tile as
+lines, at most two, then a line "und N weitere", and the whole tile leads to a
+detail page. A description cut at two lines with an ellipsis lost the cause on
+a phone, where one host name already fills a line.
+
+- **`lines`.** `Tile` takes `lines: ReactNode[]` in place of `description`.
+  Each line is its own block and wraps whole, nothing is clamped. At most two
+  show; past two, a third line counts the rest, worded by `labels.moreLines`
+  (English "and 2 more", a product sets its own, for example
+  `(n) => \`und ${n} weitere\``). The count line takes the state colour like
+  the lines: warning and danger colour them, success keeps them muted.
+- **Meta at the bottom.** The text column is a flex column and the meta line
+  carries `mt-auto`, so in a grid row whose tiles stretch to one height the
+  meta lines share a bottom. In the compact phone row the column is as tall as
+  its text and nothing changes.
+- **Unchanged.** The tile is one link named by its title with the stretched
+  `::after`, nothing inside is interactive, the state sits in the icon
+  square's colour and in the caller's glyph, and `description` still clamps
+  at two lines for help centre tiles and search hits.
+
+Why two and a count, not every line: NN/g on dashboards, "communicating
+critical information" with "a minimum of interaction", and on progressive
+disclosure, the most important first and the rest "upon request" on a
+secondary screen, which is the detail page the tile links to. The limit of
+two is the sponsor's call from the mockup, not a measured number.
+
+Checked in `src/Tile.spec.tsx` (two lines, the count in the product's words,
+one link, meta `mt-auto`) and in `e2e/gallery.spec.ts` ("status tiles with
+cause lines") at 390 and 1280, light and dark: two lines and the count show,
+the count has the lines' colour, the danger line on the card clears 4.5:1, no
+line is clamped, the long line wraps on a phone, and at 1280 the three tiles
+are one height with their meta lines on one bottom. The gallery shows 1, 2
+and 4 lines. Baselines re-rendered.
+
+Sources: the sponsor's decisions of 2026-12-20 and 2026-12-21 on the
+WavingPanel update tile (mockups v2); NN/g, Dashboards
+https://www.nngroup.com/articles/dashboards-preattentive/ and Progressive
+Disclosure https://www.nngroup.com/articles/progressive-disclosure/; Carbon,
+Tile usage, clickable tile https://carbondesignsystem.com/components/tile/usage/,
+all read 2026-12-20.

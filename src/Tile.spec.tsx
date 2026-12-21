@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { LabelsProvider } from './labels';
 import { LinkProvider } from './link';
 import { KindTile, Tile } from './Tile';
 
@@ -32,6 +33,26 @@ describe('Tile', () => {
     expect(screen.getByRole('link', { name: 'Certificate' }).className).toContain('text-fg');
     expect(container.querySelector('[aria-hidden]')?.className).toContain('bg-warning-wash');
     expect(screen.getByText('Expires in 9 days').className).toContain('text-warning');
+  });
+
+  it('shows two cause lines whole, then counts the rest in the product words, still one link', () => {
+    const four = ['PHP image: build failed', 'typebot-db-1: image not pulled', 'kutt-redis: skipped', 'w2a-db: skipped'];
+    const { rerender } = render(<Tile href="/updates" title="Updates" state="danger" icon={<svg />} lines={four} meta="Last run: 22:35" />);
+    expect(screen.getByText('PHP image: build failed').className).not.toContain('line-clamp');
+    expect(screen.queryByText('kutt-redis: skipped')).toBeNull();
+    const more = screen.getByText('and 2 more');
+    expect(more.parentElement?.className).toContain('text-danger');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByText('Last run: 22:35').className).toContain('mt-auto');
+    rerender(
+      <LabelsProvider labels={{ moreLines: (n) => `und ${n} weitere` }}>
+        <Tile href="/updates" title="Updates" state="danger" lines={four.slice(0, 3)} />
+      </LabelsProvider>,
+    );
+    expect(screen.getByText('und 1 weitere')).toBeTruthy();
+    rerender(<Tile href="/updates" title="Updates" lines={four.slice(0, 2)} />);
+    expect(screen.queryByText(/more/)).toBeNull();
+    expect(screen.getByText('typebot-db-1: image not pulled')).toBeTruthy();
   });
 });
 
