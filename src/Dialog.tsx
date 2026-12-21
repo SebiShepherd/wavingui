@@ -106,6 +106,21 @@ function Panel({
   onExited,
 }: Omit<DialogProps, 'open'> & { readonly leaving: boolean; readonly onExited: () => void }) {
   const panel = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  // Whether more of the body waits below its edge: then its end fades (Carbon, modal overflow content).
+  const [more, setMore] = useState(false);
+  const measure = useCallback(() => {
+    const el = body.current;
+    if (el) setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+  }, []);
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    if (body.current) observer.observe(body.current);
+    if (content.current) observer.observe(content.current);
+    return () => observer.disconnect();
+  }, [measure]);
   useModalPresence();
   useDialogFocus(panel, initialFocus);
 
@@ -133,16 +148,24 @@ function Panel({
         role={role}
         aria-modal="true"
         aria-label={title}
-        className={`${leaving ? 'pop-out' : 'pop-in'} max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-[18px] border border-border bg-overlay p-6 shadow-popover ${width === 'lg' ? 'max-w-lg' : 'max-w-md'}`}
+        className={`${leaving ? 'pop-out' : 'pop-in'} flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-[18px] border border-border bg-overlay p-6 shadow-popover ${width === 'lg' ? 'max-w-lg' : 'max-w-md'}`}
       >
-        <div className="flex items-start gap-3">
-          {leading}
-          <div className="min-w-0 flex-1">
-            <h2 className="text-[17px] font-semibold text-fg">{title}</h2>
-            {children}
+        {/* Title and footer stay; a body taller than the screen scrolls between them, so the way out is always in view. */}
+        <div className="flex min-h-0 gap-3">
+          {leading && <div className="shrink-0">{leading}</div>}
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <h2 className="shrink-0 text-[17px] font-semibold text-fg">{title}</h2>
+            {/* The 4px inset keeps a focused field's 3px ring from being cut at the scroll edge. */}
+            <div
+              ref={body}
+              onScroll={measure}
+              className={`-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? '[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2rem),transparent)]' : ''}`}
+            >
+              <div ref={content}>{children}</div>
+            </div>
           </div>
         </div>
-        {footer && <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">{footer}</div>}
+        {footer && <div className="mt-5 flex shrink-0 flex-wrap items-center justify-end gap-2.5">{footer}</div>}
       </div>
     </div>
   );

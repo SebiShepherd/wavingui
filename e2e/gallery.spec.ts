@@ -176,6 +176,34 @@ test.describe('the gallery', () => {
   });
 });
 
+test('a dialog taller than a phone scrolls its body and keeps title and footer in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await openGallery(page);
+  const opener = page.getByRole('button', { name: 'Show every step' });
+  await opener.scrollIntoViewIfNeeded();
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Every step of the import' });
+  await dialog.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  const box = await dialog.boundingBox();
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(640);
+  await expect(page.getByRole('heading', { name: 'Every step of the import' })).toBeInViewport();
+  const close = dialog.getByRole('button', { name: 'Close' });
+  await expect(close).toBeInViewport({ ratio: 1 });
+  // The list scrolls inside the body, under the title and above the footer.
+  const last = dialog.getByText('Step 24:');
+  await expect(last).not.toBeInViewport();
+  // More below the edge: the body's end fades, as Carbon asks of overflowing modal content.
+  const body = last.locator('xpath=ancestor::div[contains(@class,"overflow-y-auto")]');
+  await expect.poll(() => body.evaluate((el) => getComputedStyle(el).maskImage)).toContain('linear-gradient');
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await expect.poll(() => body.evaluate((el) => getComputedStyle(el).maskImage)).toBe('none');
+  await expect(close).toBeInViewport({ ratio: 1 });
+  await close.click();
+  await expect(dialog).toHaveCount(0);
+});
+
 test.describe('the v2 kit parts (spec 0007)', () => {
   test('a column with a width keeps its x position whatever the rows hold', async ({ page }) => {
     await openGallery(page);
