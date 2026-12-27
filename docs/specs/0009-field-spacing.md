@@ -149,9 +149,10 @@ by a hundredth and has no room to be small as well.
   Hikaru's smallest step and within Apple's minimum; one step less is what a
   scale is for.
 
-Not in this spec: `.prose` keeps its own headings and its 65ch, which hold about
-95 characters and not the 80 its comment claims. Its text goes from 15 to 16px
-and its code to 14.
+`.prose`, the long documents: text goes from 15 to 16px, code to 14, headings keep
+their own ratio. Its 65ch held about 95 characters and not the 80 its comment
+claimed. Running text now ends at `--container-read` as well; tables and code
+blocks keep the 65ch, because they need the width.
 
 # Part 3: what may stand behind a symbol
 
