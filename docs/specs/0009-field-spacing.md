@@ -15,17 +15,14 @@
 ## The sponsor's decisions, 2026-12-27
 
 1. Distances, sizes and scrim: "Ich denke, die Abstände passen jetzt so."
-2. The hint of a field: form B, one short sentence visible and the rest behind
-   the info symbol, on the condition that hiding longer explanations agrees with
-   common recommendations. It does within limits: nothing whose absence makes
-   something go wrong (part 3). In the evening he chose form C instead: one
-   sentence and no symbol. WavingPanel then has no use for `InfoTip`; it stays in
-   the kit for a product that comes to the last of the five steps.
+2. The hint of a new website: one short sentence and no info symbol. Before that he
+   had chosen a sentence with a symbol, and asked whether there are better ways to
+   tidy up. There are, so the symbol was taken out again (part 3).
 3. The notice replaces the products' own boxes (part 4).
 
-How much text a screen needs at all is being researched separately at his request.
-The result replaces the section "An explanation that is too long" in
-`docs/rules/messages.md`; nothing else here depends on it.
+He also asked how much text a screen needs at all, and wanted his impression, that
+it is less, tested first. The study of the same evening is in the rule page and in
+the research, section 2.
 
 Pictures, before with v0.9.5 and after with this branch, built from the kit's own
 components with invented content: `docs/design/mockups/0009-*.png`.
@@ -35,8 +32,8 @@ He also asked how other projects take this over, and which box is used when.
 there, the components bring their distances with them, and `check-kit-copies.mjs`
 fails a box drawn by hand.
 
-Part 1 is the distance of fields and the scrim, part 2 the sizes, part 3 what may
-stand behind a symbol, part 4 the box for a message.
+Part 1 is the distance of fields and the scrim, part 2 the sizes, part 3 which
+explaining text stands on a screen, part 4 the box for a message.
 
 # Part 1: fields and scrim
 
@@ -163,46 +160,23 @@ their own ratio. Its 65ch held about 95 characters and not the 80 its comment
 claimed. Running text now ends at `--container-read` as well; tables and code
 blocks keep the 65ch, because they need the width.
 
-# Part 3: what may stand behind a symbol
+# Part 3: explaining text
 
-NN/g: "assume that most users will never see the info tip". So a text goes behind
-the symbol only when nothing goes wrong for somebody who never opens it, and it is
-the last of five steps: leave out, shorten to one sentence, say it when it matters,
-link to the page that explains it, and only then the symbol
-(`docs/rules/messages.md`). The sponsor asked for better ways than the symbol on
-2026-12-27; the order and what supports each step are in the research, section 2.
+**Little standing text, not none, and no info symbol.** Which sentence stays, which
+moves and which goes is decided by a test of five questions in
+`docs/rules/messages.md`: how often the part is used, whether the sentence is of a
+kind that stays, whether it is already said, what happens without it, and what that
+costs. The page also says where a sentence goes instead, how trained and occasional
+users differ, what is measured, what is inferred and what is a judgement.
 
-| Kind of text | Place | Example in WavingPanel |
-|---|---|---|
-| A limit or a form the input must have | visible, under the field | file types and 100 MB; "Mit einer Endung wie .html" |
-| A consequence that cannot be taken back, or that replaces something | visible, before the button | "ersetzt alle bisherigen Dateien" |
-| A state that changes what works | visible, in a notice | read-only through a repository |
-| An error | visible, at the field or in a notice | all |
-| What the page is for | visible, one or two sentences | the lead |
-| What happens next, where to find a value, why something is asked, how it works inside | short and visible, or behind the symbol | the DNS entry, where the content comes from |
+`InfoTip`, a toggletip, was built on this branch and removed again before the
+release. No product uses it, and NN/g advises to "assume that most users will never
+see the info tip". A later need can bring it back from this branch.
 
-The hint of "Neue statische Webseite" has four sentences and none of them is a
-limit. GOV.UK asks for "a single short sentence". "Die Webseite zeigt zuerst eine
-Platzhalterseite." stays and "Jeder Hostname ist möglich" goes, because it says that
-there is no rule. The DNS entry and the ways to the content are behind the symbol
-in form B, which the sponsor chose. The order leads to a form C without a symbol:
-the result of creating a site names the DNS entry already, with its values, and can
-name the ways to the content. The sponsor took form C. The symbol opens by click and tap, stays until it is closed, and is a
-button with a name.
-
-**`InfoTip`** is the symbol: a toggletip. It opens by click, tap, Enter or Space,
-not by a pointer passing over it, and stays until its button is pressed again,
-Escape, or a press elsewhere (Carbon's toggletip). In a dialog Escape closes the
-explanation first. The button is named after the words it explains, 36px large
-without making its line taller (WCAG 2.5.8 asks for 24), and a live region beside
-it says the text once. The panel is at most 288px wide, as Carbon's, and keeps 8px
-to every edge of the screen.
-
-For that `AnchoredPopover` measures the screen by the root element and no longer by
-`window.innerWidth`, which grows on a phone with a page wider than the screen: at
-320px the panel hung over the edge. Every menu of the kit gains by it.
-
-`FIELD_HEAD` holds a label with its symbol above a field and keeps the 8px.
+What building it found stays: `AnchoredPopover` measures the screen by the root
+element and no longer by `window.innerWidth`, which grows on a phone with a page
+wider than the screen. At 320px the panel hung over the edge. Every menu of the kit
+gains by it.
 
 # Part 4: the notice
 
@@ -256,8 +230,7 @@ the light from the page, in both themes. On v0.9.5's code the spacing test fails
 at both widths and the scrim test fails in the dark theme. A notice stands 16px
 from what is above and below it, and its icon on the middle of the first line.
 
-`e2e/info-tip.spec.ts`: pointer, keyboard and finger, 320 and 390px wide, the
-target, the live region, and Escape in a dialog.
+`e2e/gallery.spec.ts`: a menu stays inside a phone of 320px on a page wider than it.
 
 `tools/check-kit-copies.mjs`, which products run in CI, fails an element that has a
 wash as its ground, a field's or card's corners and a padding: a message box drawn

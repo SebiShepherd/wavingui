@@ -24,8 +24,6 @@ export interface Labels {
   readonly navigation: string;
   readonly comingSoon: (label: string) => string;
   readonly switchTheme: (to: 'light' | 'dark') => string;
-  /** `InfoTip`: the button's name, from the words it explains. */
-  readonly about: (subject: string) => string;
   /** The account menu's name, and its trigger's when there is no address. */
   readonly account: string;
   readonly accountOf: (email: string) => string;
@@ -68,7 +66,6 @@ export const ENGLISH: Labels = {
   navigation: 'Navigation',
   comingSoon: (label) => `${label}, coming soon`,
   switchTheme: (to) => `Switch to the ${to} theme`,
-  about: (subject) => `About ${subject}`,
   account: 'Account',
   accountOf: (email) => `Account: ${email}`,
   signedIn: 'Signed in',

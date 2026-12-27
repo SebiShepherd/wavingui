@@ -14,7 +14,6 @@ export * from './Dialog';
 export * from './FileList';
 export * from './FloatingBar';
 export * from './HexColorPicker';
-export * from './InfoTip';
 export * from './Kbd';
 export * from './Notice';
 export * from './Page';

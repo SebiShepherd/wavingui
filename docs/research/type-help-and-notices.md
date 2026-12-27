@@ -86,23 +86,29 @@ from memory. Values that are not in a source say so.
   that it can be dismissed, hovered and persists [23]. Primer advises against
   both: "persist the content so it's always available" [24].
 
-### What comes before the symbol
+### How much explaining text at all
 
-The sponsor asked on 2026-12-27 whether there are better ways to tidy up. Added the
-same day:
+The sponsor asked on 2026-12-27 whether less text is better and wanted it tested.
+A study of the same day answered: little standing text, not none.
 
-- **Leave out.** "Every extra unit of information in an interface competes with the
-  relevant units of information and diminishes their relative visibility" [30].
-- **Say it when it matters.** What is said before it is needed is "challenging to
-  remember", and tips on the task at hand are "less likely to be ignored because
-  they provide timely information" [31].
-- **Overlay or link.** An overlay on the page saves the change of context and suits
-  short answers, a link suits "more context and in-depth information" [32]. No
-  source found ranks one before the other.
-- **Two levels need the right split.** "You have to disclose everything that users
-  frequently need up front", and the way to the second level has to be obvious and
-  its name has to say what waits there [33]. The GOV.UK details component does it
-  with a link in words, for "information that only some users will need" [19].
+- **Standing text is hardly read.** "At most 28% of the words during an average visit"
+  [30], measured by log for the web in general. Microsoft: static text is read "only
+  when they think they need to", and a text that has to be read belongs "on an
+  interactive control" [31].
+- **Help that helps beginners hinders experts.** 60 studies, 176 effects: d = 0.505 for
+  beginners with much help, d = -0.428 for people with prior knowledge [32].
+- **Standing warnings wear off**, after "only the second exposure" [33, abstract].
+- **Against leaving out:** a format rule stated in advance "leads to significantly fewer
+  errors" [34, abstract]; help pays in the complex and unfamiliar and in context [35];
+  a disabled element has to say why [36].
+- **Accessibility argues both ways:** "Too much information or instruction can be just as
+  harmful as too little" [37].
+- **Practice:** list pages of comparable administrative products carry 0 to 36 words of
+  explanation, settings pages with irreversible or unfamiliar options 26 to 104,
+  counted by hand on vendors' pictures and templates, to about 10%. What is usual,
+  not what is good.
+- No study was found that varies the amount of standing text on administrative
+  software with trained users. For them the answer is an inference.
 
 ## 3. The message box
 
@@ -121,8 +127,8 @@ same day:
 - Use few: Primer allows one banner on a page [26], GOV.UK says it is "less
   effective if it's overused" [28].
 - **Toasts.** Carbon and Atlassian put an icon in every toast, Polaris in the error
-  by default, Material's snackbar in none and knows no error [34]. None of them
-  marks an error by an edge alone. For WCAG 1.4.1 the words are enough [35].
+  by default, Material's snackbar in none and knows no error [38]. None of them
+  marks an error by an edge alone. For WCAG 1.4.1 the words are enough [39].
 - Success only "if the success is not easily apparent in the UI" [26].
 
 ## Not verified
@@ -170,9 +176,13 @@ All read 2026-12-27.
 27. https://designsystem.digital.gov/components/alert/ and the css of 3
 28. https://design-system.service.gov.uk/components/inset-text/, `warning-text/`, `notification-banner/`
 29. https://atlassian.design/components/section-message/usage
-30. https://www.nngroup.com/articles/aesthetic-minimalist-design/
-31. https://www.nngroup.com/articles/help-and-documentation/
-32. https://www.nngroup.com/articles/pop-up-adaptive-help/
-33. https://www.nngroup.com/articles/progressive-disclosure/
-34. Carbon `_toast-notification.scss`, `flag.js` of @atlaskit/flag, https://raw.githubusercontent.com/Shopify/polaris/main/polaris-react/src/components/Frame/components/Toast/Toast.tsx, https://github.com/material-components/material-components-web/blob/master/packages/mdc-snackbar/README.md
-35. https://www.w3.org/WAI/WCAG22/Techniques/general/G14
+30. https://www.nngroup.com/articles/how-little-do-users-read/
+31. https://learn.microsoft.com/en-us/windows/win32/uxguide/text-ui
+32. https://d-nb.info/1398457086/34 (Tetzlaff et al. 2025)
+33. https://doi.org/10.1145/2702123.2702322 (2015)
+34. https://doi.org/10.1016/j.intcom.2010.08.001 (2011)
+35. https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf
+36. https://designsystem.digital.gov/components/form/
+37. https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
+38. Carbon `_toast-notification.scss`, `flag.js` of @atlaskit/flag, https://raw.githubusercontent.com/Shopify/polaris/main/polaris-react/src/components/Frame/components/Toast/Toast.tsx, https://github.com/material-components/material-components-web/blob/master/packages/mdc-snackbar/README.md
+39. https://www.w3.org/WAI/WCAG22/Techniques/general/G14

@@ -16,7 +16,6 @@ export const ENGLISH = {
     navigation: 'Navigation',
     comingSoon: (label) => `${label}, coming soon`,
     switchTheme: (to) => `Switch to the ${to} theme`,
-    about: (subject) => `About ${subject}`,
     account: 'Account',
     accountOf: (email) => `Account: ${email}`,
     signedIn: 'Signed in',

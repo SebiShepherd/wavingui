@@ -176,6 +176,28 @@ test.describe('the gallery', () => {
   });
 });
 
+test('a menu stays inside a phone, also on a page wider than the phone', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 700 } });
+  const page = await context.newPage();
+  await openGallery(page);
+  // A page wider than the screen makes `innerWidth` larger than the phone; the root element keeps the screen's size.
+  await page.evaluate(() => {
+    const wide = document.createElement('div');
+    wide.style.width = '420px';
+    wide.style.height = '1px';
+    document.body.append(wide);
+  });
+  const caret = page.getByRole('button', { name: 'Other statuses' }).first();
+  await caret.evaluate((el) => (el.parentElement!.style.marginLeft = '120px'));
+  await caret.scrollIntoViewIfNeeded();
+  await caret.tap();
+  const panel = page.locator('body > [role=group]').first();
+  await expect(panel).toBeVisible();
+  expect(await page.evaluate(() => window.innerWidth)).toBeGreaterThan(320);
+  await expect.poll(async () => { const b = (await panel.boundingBox())!; return b.x >= 8 && b.x + b.width <= 320 - 8; }).toBe(true);
+  await context.close();
+});
+
 test('a dialog taller than a phone scrolls its body and keeps title and footer in view', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 });
   await openGallery(page);
