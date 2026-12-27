@@ -37,7 +37,7 @@ from memory. Values that are not in a source say so.
 | Material 3 [8] | 14/20, large 16/24 | 12/16 | 12 to 14 | 11/16 | same |
 | Apple HIG [9] | iOS 17pt, macOS 13pt | no value | no value | minimum iOS 11pt, macOS 10pt | iOS larger than macOS |
 
-- **Steps, not in-between sizes.** Nobody uses 12.5, 13.5 or 14.5. The five web
+- **Steps, not in-between sizes.** Nobody uses 12.5, 13.5 or 14.5. The four web
   systems with a 14px body share 12, 14, 16 and then titles. Overturn criterion
   1 is not met.
 - **They disagree on the hint.** Carbon, Atlassian, Primer and Material set it in
