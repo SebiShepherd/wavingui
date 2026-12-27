@@ -71,7 +71,8 @@ node node_modules/@wavingeye/ui/tools/check-kit-copies.mjs [files...]
 
 It fails on a file named after a kit component (`Toast.tsx`) or a top level
 `Row`, `FOCUS_RING` or `useToast` of the product's own, unless the file imports
-that from the kit, which makes it a wrapper. A copy that has to stay a while is
+that from the kit, which makes it a wrapper. It also fails a message box drawn by
+hand (a wash as ground, corners, padding), which is `Notice`. A copy that has to stay a while is
 an exception in `package.json`, dated at most 31 days ahead:
 
 ```json
@@ -121,7 +122,7 @@ by a version bump.
 | `tools/check-ui-text.mjs` | the UI-text rule, shipped for products to run |
 | `tools/check-kit-copies.mjs` | the copy check, shipped for products to run |
 | `default.json` | the Renovate preset products extend; read from main, not from a tag |
-| `docs/rules/` | the rules: theme, surfaces and budgets, menus, icon-only controls, action bars, gallery, UI text, templates, the UX review checklist |
+| `docs/rules/` | the rules: theme, surfaces and budgets, menus, icon-only controls, action bars, gallery, UI text, templates, which message goes where, the UX review checklist |
 | `skills/wavingui/` | the rules for agents, shipped in the package |
 | `docs/specs/`, `docs/research/` | why the kit is shaped this way |
 

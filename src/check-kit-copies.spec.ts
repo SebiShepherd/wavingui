@@ -91,4 +91,28 @@ describe('check-kit-copies', () => {
     expect(status).toBe(1);
     expect(output).toContain('needs reason');
   });
+
+  const box = (classes: string, tag = 'p') => ({ 'src/settings.tsx': `export const Saved = () => <${tag} className="${classes}">Saved.</${tag}>;\n` });
+
+  it('fires on a message box drawn by hand, also behind a condition', () => {
+    const { status, output } = check(box('mt-4 rounded-field bg-danger-wash px-3.5 py-2.5 text-sm text-danger'));
+    expect(status).toBe(1);
+    expect(output).toContain('src/settings.tsx:1  draws a message box of its own');
+    const toned = "export const Saved = ({ ok }: { ok: boolean }) => <div className={`rounded-card px-4 ${ok ? 'bg-success-wash' : 'bg-danger-wash'}`}>Saved.</div>;\n";
+    expect(check({ 'src/settings.tsx': toned }).status).toBe(1);
+  });
+
+  it.each([
+    ['a badge', box('rounded-pill bg-success-wash px-2.5 text-xs', 'span')],
+    ['an icon tile', box('grid h-9 w-9 rounded-field bg-accent-wash text-accent', 'div')],
+    ['a wash under the pointer', box('rounded-field px-3 py-2 hover:bg-danger-wash', 'div')],
+    ['a chosen row', box('rounded-[10px] bg-accent-wash px-2.5 py-2', 'button')],
+  ])('stays silent on %s', (_, files) => {
+    expect(check(files).status).toBe(0);
+  });
+
+  it('takes a dated exception for a box under the name Notice', () => {
+    const files = box('rounded-field bg-warning-wash px-3.5 py-2.5', 'div');
+    expect(check(files, [{ name: 'Notice', file: 'src/settings.tsx', reason: 'moves with the next packet', until: day(20) }]).status).toBe(0);
+  });
 });

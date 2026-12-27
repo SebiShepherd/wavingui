@@ -56,6 +56,7 @@ import {
   ConfirmDialog,
   Dialog,
   FIELD,
+  FIELD_HEAD,
   FIELD_HINT,
   FIELD_INPUT,
   FIELD_INVALID,
@@ -66,6 +67,7 @@ import {
   FloatingBarDivider,
   HexColorPicker,
   IconButton,
+  InfoTip,
   Kbd,
   KindTile,
   LabelsProvider,
@@ -452,6 +454,9 @@ export function Gallery() {
         <Dialog open={typeOpen} title="Delete this site?" onClose={() => setTypeOpen(false)} footer={<Button variant="secondary" onClick={() => setTypeOpen(false)}>Close</Button>}>
           <p className="text-sm text-muted">Its files go with it. This cannot be undone.</p>
           {/* An inline label in the products' own wrapper: the case that had no distance (spec 0009). */}
+          <p className="mt-2 text-sm text-muted">
+            What is deleted <InfoTip about="What is deleted">The folder with every file, the DNS record and the certificate.</InfoTip>
+          </p>
           <form className="mt-4 space-y-1.5" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="galleryTyped" className="text-sm text-muted">
               Type photos.example-family.example here to confirm
@@ -900,6 +905,18 @@ export function Gallery() {
               <option value="weekly">Every week</option>
             </select>
             <p id="galleryWrappedHint" className={FIELD_HINT}>A hint wraps as well and stays with the field above it.</p>
+          </div>
+          <div>
+            <div className={FIELD_HEAD}>
+              <label htmlFor="galleryExplained" className={FIELD_LABEL}>
+                New site
+              </label>
+              <InfoTip about="New site">
+                If the domain is with the registrar we know, its DNS record is set for you. If not, you are told which one to set. The content comes from the file list or a repository.
+              </InfoTip>
+            </div>
+            <input id="galleryExplained" aria-describedby="galleryExplainedHint" className={FIELD_INPUT} placeholder="name.example.com" readOnly />
+            <p id="galleryExplainedHint" className={FIELD_HINT}>The site shows a placeholder first.</p>
           </div>
           <div className="max-w-60">
             <label htmlFor="galleryNotes" className={FIELD_LABEL}>Several lines</label>

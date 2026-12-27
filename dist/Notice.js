@@ -12,9 +12,16 @@ const TONE = {
  * in Primer, USWDS and Atlassian. For a result that needs no place on the page
  * there is the toast, for a field the text under it.
  *
+ * Which message goes where: `docs/rules/messages.md`.
+ *
  * The tone is in the icon and the ground, the words stay in the text colour. It
  * keeps 16px to whatever stands above and below it; block margins collapse, so
  * a neighbour's own distance does not add up.
+ *
+ * The icon stands on the first line, also in a box of several lines: that is
+ * where reading starts, and Primer and Carbon do the same (spec 0009). With one
+ * line that is the middle of the box. The toast centres its icon because it
+ * has one line and buttons.
  */
 export function Notice({ tone = 'info', role, action, children, ref }) {
     const { ground, ink, Icon } = TONE[tone];

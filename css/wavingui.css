@@ -321,7 +321,7 @@ body {
 
 /*
  * How far the texts of a field stand from it (spec 0009): 8px under a `label`
- * or `span` directly before it, 6px above a `p` directly after it.
+ * or `span` directly before it (or a `FIELD_HEAD` that holds them), 6px above a `p` directly after it.
  *
  * The field carries both, as USWDS's input does, because every form uses the
  * field and each form wrote the distance for itself. `space-y-*` on the wrapper
@@ -335,7 +335,7 @@ body {
 @utility field-gaps {
   display: block;
 
-  :is(label, span):not(.sr-only, .flex > *, .inline-flex > *, .grid > *) + & {
+  :is(label, span, .field-head):not(.sr-only, .flex > *, .inline-flex > *, .grid > *) + & {
     margin-top: 0.5rem;
   }
 

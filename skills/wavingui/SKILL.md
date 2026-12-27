@@ -67,7 +67,12 @@ version. The rules it summarises live in full beside it, in
    dash.** Split the sentence or use a comma or colon; ranges use "to". Check:
    `node node_modules/@wavingeye/ui/tools/check-ui-text.mjs`.
    (`docs/rules/ui-text.md`)
-8. **Runtime-safe:** no inline script, no `eval`, no remote fonts or assets.
+8. **Every message has its place:** text at the field, `ConfirmDialog`,
+   `Notice`, nothing, `Toast` or `InfoTip`, decided by one list and never by
+   taste. A limit, a rule, a consequence, a state, an error or a step to take
+   never stands behind a symbol. `check-kit-copies.mjs` fails a message box a
+   product draws itself. (`docs/rules/messages.md`)
+9. **Runtime-safe:** no inline script, no `eval`, no remote fonts or assets.
    Everything a screen needs ships with the product.
 
 ## Where things are
@@ -82,7 +87,8 @@ version. The rules it summarises live in full beside it, in
 | Form fields | class recipes in `field` (`FIELD_INPUT`, `FIELD_LABEL`, `FIELD_HINT`, `SEARCH_PILL`, `filterPill`). The field brings its distances: 8px under a `label` or `span` directly before it, 6px above a `p` directly after it, so write none (in a flex or grid parent, that parent's `gap`); between two fields 16px or more (`space-y-4`). A hint is one short sentence; a limit, a rule or a consequence stays visible and never goes behind a symbol |
 | Text sizes | five steps, Tailwind's names, all in rem: `text-xs` 12 for a word in a shape (badge, key, table head, a time), `text-sm` 14 for everything read (body, label, hint, table, button), `text-base` 16 for a lead, a card title and long documents, `text-lg` 18 for a dialog title, `text-2xl` 24 for the page title. No `text-[13px]`. A text that is read gets `max-w-read`, about 80 characters |
 | Status | `Badge` |
-| A message that belongs to the page | `Notice` (`tone` info, success, warning, danger; `role` only when it appears while the page is open; `action`), 16px to its neighbours by itself; one at a time where possible |
+| A message that belongs to the page | `Notice` (`tone` info, success, warning, danger; `role` only when it appears while the page is open; `action`), 16px to its neighbours by itself; one at a time where possible (`docs/rules/messages.md`) |
+| An explanation nobody misses who never opens it | `InfoTip` beside the words it explains; above a field in `FIELD_HEAD` with the label |
 | Records read across | `Table` (sortable, `width` per column), `Pager` under a paged list |
 | A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |
 | Entry points to pages | `Tile` (`layout="entry"`, `tone`, `state` for a record's sections; `lines` for a status tile: two whole lines, then "and N more" via `labels.moreLines`, meta at the bottom of a stretched row; no `href` for a status area without a page: same card, no link) |

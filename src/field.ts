@@ -31,7 +31,16 @@ export const FIELD_INVALID = 'border-danger focus:border-danger focus:ring-dange
 /** The label above a field. `block`, so a label that wraps keeps its own line height. */
 export const FIELD_LABEL = 'block text-sm font-medium text-fg';
 
-/** The sentence under a field that explains what it does. */
+/**
+ * The line above a field when its label has an `InfoTip` beside it: label and
+ * symbol go in, the field follows and keeps its 8px.
+ */
+export const FIELD_HEAD = 'field-head flex items-center';
+
+/**
+ * The sentence under a field that explains what it does: one short sentence. A
+ * limit or a rule stands here, never behind a symbol (`docs/rules/messages.md`).
+ */
 export const FIELD_HINT = 'max-w-read text-sm text-subtle';
 
 /**

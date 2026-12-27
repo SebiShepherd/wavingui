@@ -59,6 +59,27 @@ test('a notice keeps 16px to what stands above and below it', async ({ page }) =
   expect(new Set(gaps.map(Math.round))).toEqual(new Set([16]));
 });
 
+test("a notice's icon stands on the middle of its first line, with one line and with several", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const found = await page.locator('[data-notice]').evaluateAll((all) =>
+    all.map((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el.querySelector('svg + div')!);
+      const lines = [...range.getClientRects()].filter((r) => r.width > 2);
+      const middle = (r: DOMRect) => (r.top + r.bottom) / 2;
+      const icon = middle(el.querySelector('svg')!.getBoundingClientRect());
+      return { lines: new Set(lines.map((r) => Math.round(r.top))).size, action: !!el.querySelector('button'), toFirst: Math.abs(icon - middle(lines[0]!)), toBox: Math.abs(icon - middle(el.getBoundingClientRect())) };
+    }),
+  );
+  expect(found.some((n) => n.lines === 1) && found.some((n) => n.lines > 1)).toBe(true);
+  for (const { lines, action, toFirst, toBox } of found) {
+    expect(toFirst).toBeLessThanOrEqual(1);
+    // With one line the first line is the middle of the box.
+    if (lines === 1 && !action) expect(toBox).toBeLessThanOrEqual(1);
+  }
+});
+
 test('a label beside its field stays on its middle line', async ({ page }) => {
   await open(page);
   const middle = (el: Element) => {

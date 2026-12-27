@@ -28,7 +28,7 @@ interface ConfirmDialogProps {
  * native dialog cannot carry the theme, cannot state consequences in more than
  * one line, and puts the confirm button wherever the OS wants it. Escape and
  * the backdrop cancel; focus starts on Cancel so an accidental Enter does not
- * destroy anything.
+ * destroy anything. Which message goes where: `docs/rules/messages.md`.
  */
 export function ConfirmDialog({
   open = true,

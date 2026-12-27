@@ -53,14 +53,18 @@ export function AnchoredPopover({ anchorRef, onDismiss, children, label, classNa
         const rect = anchor.getBoundingClientRect();
         const height = panel?.offsetHeight ?? 0;
         const width = panel?.offsetWidth ?? rect.width;
-        const below = window.innerHeight - rect.bottom - MARGIN;
+        // The size a fixed element is placed in. `window.innerWidth` counts the
+        // scrollbar, and on a phone it grows with a page wider than the screen: the
+        // panel then hung over the edge (measured at 320px, spec 0009).
+        const { clientWidth: screenWidth, clientHeight: screenHeight } = document.documentElement;
+        const below = screenHeight - rect.bottom - MARGIN;
         const above = rect.top - MARGIN;
         const flip = side === 'below' ? height > below && above > below : height > above && below > above;
         const up = (side === 'above') !== flip;
         // Held inside the viewport horizontally: a menu on a right-hand column
         // would otherwise hang off the edge of the window.
-        const panelWidth = Math.min(Math.max(rect.width, width), MAX_WIDTH, window.innerWidth - 2 * MARGIN);
-        const left = Math.max(MARGIN, Math.min(rect.left, window.innerWidth - panelWidth - MARGIN));
+        const panelWidth = Math.min(Math.max(rect.width, width), MAX_WIDTH, screenWidth - 2 * MARGIN);
+        const left = Math.max(MARGIN, Math.min(rect.left, screenWidth - panelWidth - MARGIN));
         setBox({
             top: up ? Math.max(MARGIN, rect.top - height - GAP) : rect.bottom + GAP,
             left,

@@ -1,7 +1,7 @@
 # Spec 0009: distances of fields and boxes, the type scale, the notice and the scrim
 
-- Status: **proposal, built on a branch, waiting for the sponsor's look at the
-  pictures**
+- Status: **built, waiting for the sponsor's review of this pull request**. The
+  points below he decided on six pictures, in chat on 2026-12-27
 - Started: 2026-12-27
 - Research: `docs/research/field-spacing.md` and
   `docs/research/type-help-and-notices.md`, each committed on this branch before
@@ -11,6 +11,20 @@
   the distance between the lines of those words. Later the same day: a result box
   touches the line above it, the hint under a field is too small to read without
   leaning in, and the sentence that a site is read-only is overlooked
+
+## The sponsor's decisions, 2026-12-27
+
+1. Distances, sizes and scrim: "Ich denke, die Abstände passen jetzt so."
+2. The hint of a field: form B, one short sentence visible and the rest behind
+   the info symbol, on the condition that hiding longer explanations agrees with
+   common recommendations. It does within limits: nothing whose absence makes
+   something go wrong (part 3).
+3. The notice replaces the products' own boxes (part 4).
+
+He also asked how other projects take this over, and which box is used when.
+`docs/rules/messages.md` ships in the package and answers it, `SKILL.md` points
+there, the components bring their distances with them, and `check-kit-copies.mjs`
+fails a box drawn by hand.
 
 Part 1 is the distance of fields and the scrim, part 2 the sizes, part 3 what may
 stand behind a symbol, part 4 the box for a message.
@@ -160,8 +174,19 @@ behind the symbol, "Jeder Hostname ist möglich" goes, because it says that ther
 is no rule. The symbol opens by click and tap, stays until it is closed, and is a
 button with a name.
 
-The symbol is not built in the kit on this branch: whether it is wanted is the
-sponsor's question, and the picture shows it from a prototype.
+**`InfoTip`** is the symbol: a toggletip. It opens by click, tap, Enter or Space,
+not by a pointer passing over it, and stays until its button is pressed again,
+Escape, or a press elsewhere (Carbon's toggletip). In a dialog Escape closes the
+explanation first. The button is named after the words it explains, 36px large
+without making its line taller (WCAG 2.5.8 asks for 24), and a live region beside
+it says the text once. The panel is at most 288px wide, as Carbon's, and keeps 8px
+to every edge of the screen.
+
+For that `AnchoredPopover` measures the screen by the root element and no longer by
+`window.innerWidth`, which grows on a phone with a page wider than the screen: at
+320px the panel hung over the edge. Every menu of the kit gains by it.
+
+`FIELD_HEAD` holds a label with its symbol above a field and keeps the 8px.
 
 # Part 4: the notice
 
@@ -181,6 +206,18 @@ the line above it, because the caller pulled it up with `-mt-4`; other lists
 followed after 12px. A neighbour's own margin collapses into it. In a flex or
 grid parent, that parent's `gap` comes on top.
 
+**The icon stands on the first line**, in a box of one line and of several. The
+sponsor asked whether it should be centred, as in the toast. Primer's Banner has
+`align-items: start`
+(https://raw.githubusercontent.com/primer/react/main/packages/react/src/Banner/Banner.module.css)
+and Carbon's inline notification a fixed margin of 14px above the icon
+(https://raw.githubusercontent.com/carbon-design-system/carbon/main/packages/styles/scss/components/notification/_inline-notification.scss),
+both read 2026-12-27. Reading starts at the first line, and beside the third of five
+lines the icon would point at nothing. With one line the first line is the middle
+of the box. The toast centres because it has one line and buttons.
+
+**Which box when** is in `docs/rules/messages.md`.
+
 What it does not replace: the toast for a result that needs no place on the page,
 the text under a field for an error of that field.
 
@@ -198,7 +235,16 @@ gap, and a label is closer to its field than to what stands over it. A label
 beside its field stays on its middle line. The scrim takes at least a third of
 the light from the page, in both themes. On v0.9.5's code the spacing test fails
 at both widths and the scrim test fails in the dark theme. A notice stands 16px
-from what is above and below it.
+from what is above and below it, and its icon on the middle of the first line.
+
+`e2e/info-tip.spec.ts`: pointer, keyboard and finger, 320 and 390px wide, the
+target, the live region, and Escape in a dialog.
+
+`tools/check-kit-copies.mjs`, which products run in CI, fails an element that has a
+wash as its ground, a field's or card's corners and a padding: a message box drawn
+by hand. Tried on 2026-12-27: 11 of 11 boxes in WavingPanel's main, none after
+their replacement, none wrongly in KnowYourLimit, 15 in Hikaru. The same exceptions
+as for copies apply, under the name `Notice`.
 
 ## Consumers
 
