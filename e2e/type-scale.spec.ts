@@ -12,6 +12,8 @@ for (const width of [390, 1280]) {
     await page.goto('/');
     await page.locator('#galleryWrapped').waitFor();
     await page.evaluate(() => document.fonts.ready);
+    // The auth frame fades in: at its first frame its labels are not visible yet.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x.effect?.getTiming().iterations !== Infinity).map((x) => x.finished)));
     const texts = await textSizes(page);
     expect(texts.filter((t) => t.sentence).length).toBeGreaterThan(20);
     for (const { text, size, sentence, perLine } of texts) {

@@ -15,6 +15,8 @@ async function open(page: Page, theme: 'light' | 'dark' = 'light') {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'wavingui gallery' })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+  // The auth frame fades in: at its first frame its labels are not visible yet.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x.effect?.getTiming().iterations !== Infinity).map((x) => x.finished)));
 }
 
 function hold(gaps: readonly FieldGap[]) {
