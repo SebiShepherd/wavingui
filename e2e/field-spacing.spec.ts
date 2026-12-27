@@ -45,6 +45,20 @@ for (const width of [390, 1280]) {
   });
 }
 
+test('a notice keeps 16px to what stands above and below it', async ({ page }) => {
+  await open(page);
+  const gaps = await page.locator('[data-notice]').evaluateAll((all) =>
+    all.flatMap((el) =>
+      [el.previousElementSibling, el.nextElementSibling].filter((n) => n !== null).map((next) => {
+        const [a, b] = [el.getBoundingClientRect(), next.getBoundingClientRect()];
+        return Math.max(b.top - a.bottom, a.top - b.bottom);
+      }),
+    ),
+  );
+  expect(gaps.length).toBeGreaterThanOrEqual(8);
+  expect(new Set(gaps.map(Math.round))).toEqual(new Set([16]));
+});
+
 test('a label beside its field stays on its middle line', async ({ page }) => {
   await open(page);
   const middle = (el: Element) => {

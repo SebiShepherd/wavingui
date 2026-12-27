@@ -27,7 +27,7 @@ export function Pager({ offset, pageSize, total, onNewer, onOlder }: PagerProps)
   const last = Math.min(offset + pageSize, total);
   return (
     <nav aria-label={labels.pagination} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <p aria-live="polite" className="text-[13.5px] text-muted">
+      <p aria-live="polite" className="text-sm text-muted">
         {labels.pagerRange(offset + 1, last, total)}
       </p>
       {/* `ml-auto`: when the bar wraps on a phone, the steps keep to the right. */}

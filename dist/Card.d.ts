@@ -20,7 +20,7 @@ interface CardProps {
 }
 export declare function Card({ children, padding, bordered, interactive, className, }: CardProps): import("react").JSX.Element;
 /**
- * A card's own heading. 15/600 with the description under it, which is the
+ * A card's own heading. 16/600 with the description under it, which is the
  * step below a section title and above body text.
  */
 export declare function CardTitle({ children, description, }: {

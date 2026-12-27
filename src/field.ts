@@ -29,10 +29,10 @@ export const FIELD_INPUT = `${FIELD} h-10`;
 export const FIELD_INVALID = 'border-danger focus:border-danger focus:ring-danger-wash';
 
 /** The label above a field. `block`, so a label that wraps keeps its own line height. */
-export const FIELD_LABEL = 'block text-[13.5px] font-medium text-fg';
+export const FIELD_LABEL = 'block text-sm font-medium text-fg';
 
 /** The sentence under a field that explains what it does. */
-export const FIELD_HINT = 'text-[12.5px] text-subtle';
+export const FIELD_HINT = 'max-w-read text-sm text-subtle';
 
 /**
  * A search field or a filter control in the chrome of a list.
@@ -44,7 +44,7 @@ export const SEARCH_PILL = `flex h-9 items-center gap-2 rounded-pill border bord
 
 /** The bare input inside a `SEARCH_PILL`. */
 export const SEARCH_INPUT =
-  'w-full min-w-0 bg-transparent text-[13.5px] text-fg placeholder:text-subtle focus:outline-none';
+  'w-full min-w-0 bg-transparent text-sm text-fg placeholder:text-subtle focus:outline-none';
 
 /**
  * A filter or sort control in a chrome bar: same pill, smaller, a button.
@@ -56,7 +56,7 @@ export const SEARCH_INPUT =
  * order it wrote them. Always pass exactly one of the two.
  */
 export const FILTER_PILL_BASE =
-  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-[13px] transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45';
+  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-sm transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45';
 
 /**
  * The pill's height, apart from the rest of it, because one caller needs a

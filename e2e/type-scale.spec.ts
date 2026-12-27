@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+import { textSizes } from './text-sizes';
+
+/** Spec 0009: 12, 14, 16, 18 and 24px, and nothing that is read stands below 14. */
+const STEPS = [12, 14, 16, 18, 24];
+/** WCAG 1.4.8 asks for 80 and USWDS for 45 to 90; a measure in `ch` lands between them. */
+const LONGEST_LINE = 90;
+
+for (const width of [390, 1280]) {
+  test(`every text takes a step of the scale, and a sentence at least 14px, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await page.locator('#galleryWrapped').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const texts = await textSizes(page);
+    expect(texts.filter((t) => t.sentence).length).toBeGreaterThan(20);
+    for (const { text, size, sentence, perLine } of texts) {
+      expect.soft(STEPS, `"${text}" is ${size}px`).toContain(size);
+      if (!sentence) continue;
+      expect.soft(size, `"${text}" is read, not glanced at`).toBeGreaterThanOrEqual(14);
+      expect.soft(perLine, `"${text}": characters in a line`).toBeLessThanOrEqual(LONGEST_LINE);
+    }
+  });
+}

@@ -153,10 +153,10 @@ export function Table<Row>({
       // would otherwise escape the scroller and widen the page.
       className={`relative overflow-x-auto rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className ?? ''}`}
     >
-      <table className="w-full border-collapse text-[14px] text-fg">
+      <table className="w-full border-collapse text-sm text-fg">
         <caption
           id={captionId}
-          className={captionVisible ? 'px-4 pb-2 text-start text-[15px] font-semibold' : 'sr-only'}
+          className={captionVisible ? 'px-4 pb-2 text-start text-base font-semibold' : 'sr-only'}
         >
           {label}
           {loading && showSkeleton ? <span className="sr-only">, {labels.loading}</span> : null}
@@ -180,7 +180,7 @@ export function Table<Row>({
                   key={column.key}
                   scope="col"
                   aria-sort={active}
-                  className={`px-4 py-2 text-[12px] font-medium whitespace-nowrap text-muted ${alignClass(column.align)}`}
+                  className={`px-4 py-2 text-xs font-medium whitespace-nowrap text-muted ${alignClass(column.align)}`}
                 >
                   {column.headerHidden ? (
                     <span className="sr-only">{column.header}</span>

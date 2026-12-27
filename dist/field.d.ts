@@ -23,9 +23,9 @@ export declare const FIELD_INPUT = "field-gaps w-full rounded-field border borde
 /** A field that failed validation. Replaces the border, keeps everything else. */
 export declare const FIELD_INVALID = "border-danger focus:border-danger focus:ring-danger-wash";
 /** The label above a field. `block`, so a label that wraps keeps its own line height. */
-export declare const FIELD_LABEL = "block text-[13.5px] font-medium text-fg";
+export declare const FIELD_LABEL = "block text-sm font-medium text-fg";
 /** The sentence under a field that explains what it does. */
-export declare const FIELD_HINT = "text-[12.5px] text-subtle";
+export declare const FIELD_HINT = "max-w-read text-sm text-subtle";
 /**
  * A search field or a filter control in the chrome of a list.
  *
@@ -34,7 +34,7 @@ export declare const FIELD_HINT = "text-[12.5px] text-subtle";
  */
 export declare const SEARCH_PILL = "flex h-9 items-center gap-2 rounded-pill border border-border bg-surface px-3.5 transition-press focus-within:border-accent focus-within:ring-[3px] focus-within:ring-accent-wash";
 /** The bare input inside a `SEARCH_PILL`. */
-export declare const SEARCH_INPUT = "w-full min-w-0 bg-transparent text-[13.5px] text-fg placeholder:text-subtle focus:outline-none";
+export declare const SEARCH_INPUT = "w-full min-w-0 bg-transparent text-sm text-fg placeholder:text-subtle focus:outline-none";
 /**
  * A filter or sort control in a chrome bar: same pill, smaller, a button.
  *
@@ -44,7 +44,7 @@ export declare const SEARCH_INPUT = "w-full min-w-0 bg-transparent text-[13.5px]
  * be relying on the order Tailwind happened to emit them in rather than on the
  * order it wrote them. Always pass exactly one of the two.
  */
-export declare const FILTER_PILL_BASE = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-[13px] transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45";
+export declare const FILTER_PILL_BASE = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-sm transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45";
 /**
  * The pill's height, apart from the rest of it, because one caller needs a
  * different one: inside a selection bar these triggers stand beside `h-8`
@@ -80,7 +80,7 @@ export declare const FILTER_PILL_IDLE = "border-border bg-surface text-muted hov
 /** The pill while its menu is open or its filter is set. */
 export declare const FILTER_PILL_ACTIVE = "border-accent bg-accent-wash font-medium text-accent";
 /** The everyday pill: shape plus the resting colours. */
-export declare const FILTER_PILL = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-[13px] transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45 h-[30px] px-2 sm:px-3 border-border bg-surface text-muted hover:text-fg";
+export declare const FILTER_PILL = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border text-sm transition-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-45 h-[30px] px-2 sm:px-3 border-border bg-surface text-muted hover:text-fg";
 /**
  * Shape plus whichever state the caller is in, and whichever inset its contents
  * need. `leading: 'avatar'` is for a pill whose first child is a circle;

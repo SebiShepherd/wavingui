@@ -154,7 +154,7 @@ function Panel({
         <div className="flex min-h-0 gap-3">
           {leading && <div className="shrink-0">{leading}</div>}
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <h2 className="shrink-0 text-[17px] font-semibold text-fg">{title}</h2>
+            <h2 className="shrink-0 text-lg font-semibold text-fg">{title}</h2>
             {/* The 4px inset keeps a focused field's 3px ring from being cut at the scroll edge. */}
             <div
               ref={body}

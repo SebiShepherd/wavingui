@@ -61,8 +61,8 @@ const VARIANT = {
  * header where a full-height button would set the row's height for it.
  */
 const SIZE = {
-    sm: 'h-8 px-3.5 text-[13px]',
-    md: 'h-[38px] px-4 text-[13.5px]',
+    sm: 'h-8 px-3.5 text-sm',
+    md: 'h-[38px] px-4 text-sm',
 };
 const BASE = 'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
 /** The class list for one button, for a caller that cannot render a `<button>`. */

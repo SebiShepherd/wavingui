@@ -32,7 +32,7 @@ import type { ReactNode } from 'react';
  */
 export function Kbd({ children }: { readonly children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 shrink-0 select-none items-center justify-center rounded-[6px] border border-border px-1.5 font-mono text-[11px] leading-none text-subtle">
+    <kbd className="inline-flex h-5 shrink-0 select-none items-center justify-center rounded-[6px] border border-border px-1.5 font-mono text-xs leading-none text-subtle">
       <span className="optical-center translate-y-[0.35px]">{children}</span>
     </kbd>
   );

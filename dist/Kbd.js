@@ -30,5 +30,5 @@ import { jsx as _jsx } from "react/jsx-runtime";
  * with no keyboard is noise), so callers wrap it rather than restyle it.
  */
 export function Kbd({ children }) {
-    return (_jsx("kbd", { className: "inline-flex h-5 shrink-0 select-none items-center justify-center rounded-[6px] border border-border px-1.5 font-mono text-[11px] leading-none text-subtle", children: _jsx("span", { className: "optical-center translate-y-[0.35px]", children: children }) }));
+    return (_jsx("kbd", { className: "inline-flex h-5 shrink-0 select-none items-center justify-center rounded-[6px] border border-border px-1.5 font-mono text-xs leading-none text-subtle", children: _jsx("span", { className: "optical-center translate-y-[0.35px]", children: children }) }));
 }

@@ -25,13 +25,13 @@ export function SettingsCard({ icon, title, description, children }: SettingsCar
       {icon ? (
         <div className="flex items-center gap-2">
           {icon}
-          <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
+          <h3 className="text-base font-semibold text-fg">{title}</h3>
         </div>
       ) : (
-        <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
+        <h3 className="text-base font-semibold text-fg">{title}</h3>
       )}
       {description && (
-        <p className={`${icon ? 'mt-2' : 'mt-1'} text-[12.5px] text-subtle`}>{description}</p>
+        <p className={`${icon ? 'mt-2' : 'mt-1'} max-w-read text-sm text-subtle`}>{description}</p>
       )}
       {children}
     </Card>
@@ -91,7 +91,7 @@ interface RowProps {
  */
 export function Row({ primary, secondary, badges, detail, action, leading, trailing, actionAlign = 'start', children }: RowProps) {
   return (
-    <li className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-[13px] @sm:items-center">
+    <li className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-sm @sm:items-center">
       {children ?? (
         <>
           {/* Leading and trailing are centred on the first line of the labels
@@ -110,7 +110,7 @@ export function Row({ primary, secondary, badges, detail, action, leading, trail
             ) : (
               <span className="font-medium text-fg">{primary}</span>
             )}
-            {detail && <p className="mt-0.5 text-[12.5px] text-subtle">{detail}</p>}
+            {detail && <p className="mt-0.5 text-sm text-subtle">{detail}</p>}
           </div>
           {/* Below a 384px list the action takes its own line under the labels, so it
               never squeezes them into a narrow column beside it (wavingui#27). */}

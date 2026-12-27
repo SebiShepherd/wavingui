@@ -71,6 +71,7 @@ import {
   LabelsProvider,
   Overline,
   Pager,
+  Notice,
   Page,
   PageHeader,
   Person,
@@ -254,8 +255,8 @@ export function Gallery() {
     <div className="mx-auto max-w-[1080px] space-y-8 px-6 py-8 pb-24">
       <header className="flex items-start gap-4">
         <div className="flex-1">
-          <h1 className="text-[26px] font-semibold leading-tight text-fg">wavingui gallery</h1>
-          <p className="mt-1.5 text-[14.5px] text-muted">
+          <h1 className="text-2xl font-semibold leading-tight text-fg">wavingui gallery</h1>
+          <p className="mt-1.5 text-base text-muted">
             Every shared component in every state, in whichever theme is on.
           </p>
         </div>
@@ -452,7 +453,7 @@ export function Gallery() {
           <p className="text-sm text-muted">Its files go with it. This cannot be undone.</p>
           {/* An inline label in the products' own wrapper: the case that had no distance (spec 0009). */}
           <form className="mt-4 space-y-1.5" onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="galleryTyped" className="text-[13.5px] text-muted">
+            <label htmlFor="galleryTyped" className="text-sm text-muted">
               Type photos.example-family.example here to confirm
             </label>
             <input id="galleryTyped" className={FIELD_INPUT} autoComplete="off" />
@@ -534,7 +535,7 @@ export function Gallery() {
               </button>
             </Tooltip>
           ))}
-          <span className="text-xs text-subtle">
+          <span className="max-w-read text-sm text-subtle">
             The bubble is `aria-hidden`: the trigger carries the name itself, and a description that
             repeats it makes the control announce twice.
           </span>
@@ -572,7 +573,7 @@ export function Gallery() {
             options={LOCK_OPTIONS}
             onSelect={noop}
           />
-          <span className="text-xs text-subtle">
+          <span className="max-w-read text-sm text-subtle">
             A resolved ticket cannot be resolved again; putting it back to open is exactly what is
             wanted then, so the caret is never disabled with the verb.
           </span>
@@ -583,7 +584,7 @@ export function Gallery() {
         note="One appearance, every user of it side by side, in each state it actually has. What is shared is surface, radius, border and shadow; what each caller composes is its own contents, because a divider with one empty side is a shape carried over without its purpose."
       >
         <div className="relative flex h-40 flex-col rounded-field border border-border bg-bg p-2">
-          <p className="text-xs text-subtle">A selection (floats clear of the edge)</p>
+          <p className="max-w-read text-sm text-subtle">A selection (floats clear of the edge)</p>
           <ActionBar
             count={3}
             total={12}
@@ -596,7 +597,7 @@ export function Gallery() {
           />
         </div>
         <div className="relative flex h-40 flex-col rounded-field border border-border bg-bg p-2">
-          <p className="text-xs text-subtle">Role editor, unsaved changes (docked on the edge)</p>
+          <p className="max-w-read text-sm text-subtle">Role editor, unsaved changes (docked on the edge)</p>
           <FloatingBar role="group" inset={false} label="Save Admin">
             <Button size="sm" variant="primary">
               Save Admin
@@ -607,7 +608,7 @@ export function Gallery() {
           </FloatingBar>
         </div>
         <div className="relative flex h-40 flex-col rounded-field border border-border bg-bg p-2">
-          <p className="text-xs text-subtle">
+          <p className="max-w-read text-sm text-subtle">
             Role editor, just saved (the confirmation and nothing else)
           </p>
           <FloatingBar role="group" inset={false} label="Save Admin">
@@ -617,7 +618,7 @@ export function Gallery() {
             </span>
           </FloatingBar>
         </div>
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           With nothing changed and nothing just saved, the role editor renders no bar at all: it
           would cover the last rows of the list to offer a button that cannot be pressed.
         </p>
@@ -787,7 +788,7 @@ export function Gallery() {
           <Kbd>⌘K</Kbd>
           <Kbd>L</Kbd>
           <Kbd>#</Kbd>
-          <span className="flex items-center gap-1.5 text-[13px] text-muted">
+          <span className="flex items-center gap-1.5 text-sm text-muted">
             Beside a label it annotates <Kbd>E</Kbd>
           </span>
         </div>
@@ -862,7 +863,7 @@ export function Gallery() {
             {sitePaused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
             {sitePaused ? 'Resume example.com' : 'Pause example.com'}
           </Button>
-          <span className="text-xs text-subtle">Runs for two seconds when pressed.</span>
+          <span className="text-sm text-subtle">Runs for two seconds when pressed.</span>
           {/* What is running is the product's to say, in a polite live region that is there before it speaks. */}
           <p role="status" className="sr-only">
             {switching ? (sitePaused ? 'Resuming example.com' : 'Pausing example.com') : ''}
@@ -887,7 +888,7 @@ export function Gallery() {
           <div>
             <label htmlFor="galleryRejected" className={FIELD_LABEL}>Rejected</label>
             <input id="galleryRejected" aria-invalid aria-describedby="galleryRejectedError" className={`${FIELD_INPUT} ${FIELD_INVALID}`} readOnly value="not-an-email" />
-            <p id="galleryRejectedError" className="text-[12.5px] text-danger">That is not an email address.</p>
+            <p id="galleryRejectedError" className="text-sm text-danger">That is not an email address.</p>
           </div>
           <div>
             <label htmlFor="galleryDisabled" className={FIELD_LABEL}>Disabled</label>
@@ -920,6 +921,21 @@ export function Gallery() {
           <button type="button" className={filterPill(true)}>
             Latest
           </button>
+        </div>
+      </Section>
+      <Section
+        title="Notices"
+        note="A message that belongs to the page: what holds for it, or what an action on it came to. The tone is in the icon and the ground. 16px to whatever stands above and below."
+      >
+        <div>
+          <p className={FIELD_HINT}>A line of explanation above the first box, as under the buttons of a file list.</p>
+          <Notice>This site is bound to a repository. Every fetch replaces its files, so they can only be downloaded here.</Notice>
+          <Notice tone="success">index.html is now called start.html.</Notice>
+          <Notice tone="warning" action={<Button size="sm" variant="secondary">Try again</Button>}>
+            The service has not answered for five minutes. What is shown may be out of date, and changes are not saved until it is back.
+          </Notice>
+          <Notice tone="danger">The name was not changed. A file with this name is already there.</Notice>
+          <p className="text-sm text-muted">What follows the box.</p>
         </div>
       </Section>
       <Section
@@ -990,7 +1006,7 @@ export function Gallery() {
           <SettingsCard title="Your password" description="Changing it asks for the current one first.">
             <p className="mt-4 text-sm text-muted">The form sits here.</p>
           </SettingsCard>
-          <p className="text-sm text-muted">In a list narrower than 384px, as on a 390px phone: the labels wrap as whole words and the action takes its own line under them.</p>
+          <p className="max-w-read text-sm text-muted">In a list narrower than 384px, as on a 390px phone: the labels wrap as whole words and the action takes its own line under them.</p>
           <div className="max-w-[358px]">
             <SessionsCard phoneBrowser="Mobile Safari 18.2 on iOS" />
           </div>
@@ -1004,13 +1020,13 @@ export function Gallery() {
           <AuthShell mark={wavingeye.mark} wordmark="WAVINGEYE" foot="The line the product puts at the foot.">
             <form className={AUTH_CARD} onSubmit={(e) => e.preventDefault()}>
               <div className="space-y-1.5">
-                <label htmlFor="galleryEmail" className="text-[13.5px] text-muted">
+                <label htmlFor="galleryEmail" className="text-sm text-muted">
                   Email
                 </label>
                 <input id="galleryEmail" type="email" placeholder="you@company.com" className={`h-[42px] ${FIELD_INPUT}`} />
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="galleryPassword" className="text-[13.5px] text-muted">
+                <label htmlFor="galleryPassword" className="text-sm text-muted">
                   Password
                 </label>
                 <input id="galleryPassword" type="password" placeholder="••••••••" className={`h-[42px] ${FIELD_INPUT}`} />
@@ -1045,15 +1061,15 @@ export function Gallery() {
         />
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="min-w-0">
-            <p className="mb-1.5 text-xs text-subtle">Empty</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Empty</p>
             <Table label="Sessions, empty" columns={SESSION_COLUMNS} rows={[]} rowKey={(s) => s.id} empty="Nobody is signed in." />
           </div>
           <div className="min-w-0">
-            <p className="mb-1.5 text-xs text-subtle">Loading</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Loading</p>
             <Table label="Sessions, loading" columns={SESSION_COLUMNS} rows={[]} rowKey={(s) => s.id} empty="" loading />
           </div>
           <div className="min-w-0">
-            <p className="mb-1.5 text-xs text-subtle">Error</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Error</p>
             <Table
               label="Sessions, error"
               columns={SESSION_COLUMNS}
@@ -1072,13 +1088,13 @@ export function Gallery() {
           </div>
         </div>
         <div>
-          <p className="mb-1.5 text-xs text-subtle">At 320px: the table scrolls, the page does not</p>
+          <p className="mb-1.5 max-w-read text-sm text-subtle">At 320px: the table scrolls, the page does not</p>
           <div className="w-[320px] max-w-full rounded-field border border-border">
             <Table label="Sessions, narrow" columns={SESSION_COLUMNS} rows={SESSIONS} rowKey={(s) => s.id} empty="" />
           </div>
         </div>
         <div className="space-y-3">
-          <p className="text-xs text-subtle">
+          <p className="max-w-read text-sm text-subtle">
             Columns with a width keep their x position: kind, status and actions are sized, the address takes the rest. Short
             names, long names and empty line up.
           </p>
@@ -1099,25 +1115,25 @@ export function Gallery() {
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <div>
-            <p className="mb-1.5 text-xs text-subtle">List rows (the queue)</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">List rows (the queue)</p>
             <Card padding="none" className="overflow-hidden py-1.5">
               <SkeletonRows rows={3} />
             </Card>
           </div>
           <div>
-            <p className="mb-1.5 text-xs text-subtle">Table rows (contacts)</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Table rows (contacts)</p>
             <Card padding="none" className="overflow-hidden py-1.5">
               <SkeletonTableRows rows={3} />
             </Card>
           </div>
           <div>
-            <p className="mb-1.5 text-xs text-subtle">Stat cards (the dashboard)</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Stat cards (the dashboard)</p>
             <div className="grid grid-cols-2 gap-3">
               <SkeletonCards cards={2} />
             </div>
           </div>
           <div>
-            <p className="mb-1.5 text-xs text-subtle">Lines (a record's fields)</p>
+            <p className="mb-1.5 max-w-read text-sm text-subtle">Lines (a record's fields)</p>
             <Card padding="sm">
               <SkeletonLines lines={4} />
             </Card>
@@ -1132,7 +1148,7 @@ export function Gallery() {
           <Tile href="#backup" title="Backup" icon={<Archive className="h-5 w-5" />} description="Nightly restic run to the NAS" />
         </div>
         <Tile href="#backup" layout="row" title="Backup" icon={<Archive className="h-5 w-5" />} meta="Security and care" description={<>… check that the last <mark>backup</mark> ran: read the newest line of the log …</>} />
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           Entry tiles for the sections of one record: the icon centred on a title and one line saying where the section
           stands. The entry that destroys is red and comes last.
         </p>
@@ -1143,7 +1159,7 @@ export function Gallery() {
           <Tile href="#repo" layout="entry" title="Repository" icon={<GitBranch className="h-5 w-5" />} description="Not connected" />
           <Tile href="#delete" layout="entry" tone="danger" title="Delete site" icon={<Trash2 className="h-5 w-5" />} description="Remove the content and its DNS records" />
         </div>
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           A state in the icon square: its colour and its own glyph. Warning and danger colour the line too; success keeps it
           quiet.
         </p>
@@ -1152,7 +1168,7 @@ export function Gallery() {
           <Tile href="#cert" layout="entry" state="warning" title="Certificate" icon={<ShieldAlert className="h-5 w-5" />} description="Expires in 9 days" />
           <Tile href="#cert" layout="entry" state="danger" title="Certificate" icon={<ShieldX className="h-5 w-5" />} description="Expired on 2 Dec 2026" />
         </div>
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           Status tiles for a start page: cause lines in place of a description, each whole, at most two and then a count of
           the rest in the state colour. The meta line sits at the bottom, so a row of tiles lines it up.
         </p>
@@ -1168,7 +1184,7 @@ export function Gallery() {
             meta="Last run: yesterday, 22:35"
           />
         </div>
-        <p className="text-xs text-subtle">A status tile without a page of its own: no href, the same look, no link, no hover lift.</p>
+        <p className="max-w-read text-sm text-subtle">A status tile without a page of its own: no href, the same look, no link, no hover lift.</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="status-tiles-plain">
           <Tile title="Disk and memory" state="success" icon={<ShieldCheck className="h-5 w-5" />} lines={['Disk 48 % used, 102 GB free.']} meta="As of 2 hours ago (20 Dec 2026, 07:00)" />
         </div>
@@ -1502,8 +1518,8 @@ function Section({
   return (
     <section className="space-y-4 rounded-card bg-surface p-5 shadow-card sm:p-6">
       <div>
-        <h2 className="text-[15px] font-semibold text-fg">{title}</h2>
-        {note && <p className="mt-1 text-xs text-subtle">{note}</p>}
+        <h2 className="text-base font-semibold text-fg">{title}</h2>
+        {note && <p className="mt-1 max-w-read text-sm text-subtle">{note}</p>}
       </div>
       {children}
     </section>

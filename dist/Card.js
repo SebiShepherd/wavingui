@@ -13,16 +13,16 @@ export function Card({ children, padding = 'md', bordered = false, interactive =
     return (_jsx("div", { className: `${CARD} ${PADDING[padding]} ${bordered ? 'border border-border' : ''} ${interactive ? 'transition-press hover:-translate-y-px hover:shadow-popover' : ''} ${className ?? ''}`, children: children }));
 }
 /**
- * A card's own heading. 15/600 with the description under it, which is the
+ * A card's own heading. 16/600 with the description under it, which is the
  * step below a section title and above body text.
  */
 export function CardTitle({ children, description, }) {
-    return (_jsxs("div", { className: "mb-3", children: [_jsx("h2", { className: "text-[15px] font-semibold text-fg", children: children }), description && _jsx("p", { className: "mt-1 text-[13px] text-muted", children: description })] }));
+    return (_jsxs("div", { className: "mb-3", children: [_jsx("h2", { className: "text-base font-semibold text-fg", children: children }), description && _jsx("p", { className: "mt-1 max-w-read text-sm text-muted", children: description })] }));
 }
 /**
  * The small uppercase label over a group of fields or a list of tags. One
  * definition, because it appeared with three different letter-spacings.
  */
 export function Overline({ children }) {
-    return (_jsx("span", { className: "block text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle", children: children }));
+    return (_jsx("span", { className: "block text-xs font-semibold uppercase tracking-[0.08em] text-subtle", children: children }));
 }
