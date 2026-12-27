@@ -6,7 +6,9 @@ import type { ReactNode } from 'react';
  * A list, not a `Table`: a table scrolls sideways on a phone, and a row here
  * has to fit 390px with its actions. From a container of 42rem the entries
  * line up in columns (one grid, each row a subgrid, so a long name or a
- * missing size moves nothing); below it a row is the phone row of WavingPanel
+ * missing size moves nothing; the first column is `auto`, because a row's own
+ * padding comes out of its edge columns and a fixed one would not grow for
+ * it); below it a row is the phone row of WavingPanel
  * v2 R1: kind and name on the first line, size and date under the name, the
  * actions under those, all indented on the name. Size and date carry their
  * names for a screen reader, so they never run together.

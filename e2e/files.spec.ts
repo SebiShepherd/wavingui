@@ -103,6 +103,34 @@ for (const theme of ['light', 'dark'] as const) {
   }
 }
 
+/*
+ * The row's own padding comes out of the list's edge tracks (each row is a
+ * subgrid), so a first track of a fixed 32px left the kind tile only 18px and
+ * the tile ran 2px under the name. Measured on the list's own width, because that
+ * is what switches the layout: a phone, a tablet and a laptop content area.
+ */
+for (const width of [358, 700, 1000] as const) {
+  test(`the kind tile stands 12px before the name in a list ${width}px wide`, async ({ page }) => {
+    await open(page, 1280, 'light');
+    const list = page.getByRole('list', { name: 'Files in lab.wavingeye.com' });
+    const rows = await list.evaluate((ul, px) => {
+      ul.parentElement!.style.width = `${px}px`;
+      return [...ul.children].map((li) => {
+        const row = li.getBoundingClientRect();
+        const tile = li.querySelector('[role="img"]')!.getBoundingClientRect();
+        const name = li.children[1]!.getBoundingClientRect();
+        return { text: li.children[1]!.textContent, lead: tile.left - row.left, tile: tile.width, gap: name.left - tile.right };
+      });
+    }, width);
+    expect(rows).toHaveLength(7);
+    for (const row of rows) {
+      expect(row.lead, `${row.text}: the row's edge to the tile`).toBeCloseTo(16, 0);
+      expect(row.tile, `${row.text}: the tile`).toBeCloseTo(32, 0);
+      expect(row.gap, `${row.text}: the tile to the name`).toBeCloseTo(12, 0);
+    }
+  });
+}
+
 test('the upload button is reached by keyboard, opens the picker, keeps focus and hands over the files', async ({
   page,
 }) => {
