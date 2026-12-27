@@ -12,7 +12,8 @@ const PORT = process.env['GALLERY_PORT'] ?? '4310';
  */
 export default defineConfig({
   testDir: './e2e',
-  ...(process.env['RUN_VISUAL'] ? {} : { grepInvert: /@visual/ }),
+  // A picture 19000px tall takes longer than the default 5s on a busy machine.
+  ...(process.env['RUN_VISUAL'] ? { timeout: 120_000, expect: { timeout: 60_000 } } : { grepInvert: /@visual/ }),
   forbidOnly: !!process.env['CI'],
   workers: 1,
   reporter: 'list',
