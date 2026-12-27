@@ -86,6 +86,24 @@ from memory. Values that are not in a source say so.
   that it can be dismissed, hovered and persists [23]. Primer advises against
   both: "persist the content so it's always available" [24].
 
+### What comes before the symbol
+
+The sponsor asked on 2026-12-27 whether there are better ways to tidy up. Added the
+same day:
+
+- **Leave out.** "Every extra unit of information in an interface competes with the
+  relevant units of information and diminishes their relative visibility" [30].
+- **Say it when it matters.** What is said before it is needed is "challenging to
+  remember", and tips on the task at hand are "less likely to be ignored because
+  they provide timely information" [31].
+- **Overlay or link.** An overlay on the page saves the change of context and suits
+  short answers, a link suits "more context and in-depth information" [32]. No
+  source found ranks one before the other.
+- **Two levels need the right split.** "You have to disclose everything that users
+  frequently need up front", and the way to the second level has to be obvious and
+  its name has to say what waits there [33]. The GOV.UK details component does it
+  with a link in words, for "information that only some users will need" [19].
+
 ## 3. The message box
 
 | System | Standing message | Result of an action | Kinds | Text colour | Distance |
@@ -102,6 +120,9 @@ from memory. Values that are not in a source say so.
   normal text colour.
 - Use few: Primer allows one banner on a page [26], GOV.UK says it is "less
   effective if it's overused" [28].
+- **Toasts.** Carbon and Atlassian put an icon in every toast, Polaris in the error
+  by default, Material's snackbar in none and knows no error [34]. None of them
+  marks an error by an edge alone. For WCAG 1.4.1 the words are enough [35].
 - Success only "if the success is not easily apparent in the UI" [26].
 
 ## Not verified
@@ -149,3 +170,9 @@ All read 2026-12-27.
 27. https://designsystem.digital.gov/components/alert/ and the css of 3
 28. https://design-system.service.gov.uk/components/inset-text/, `warning-text/`, `notification-banner/`
 29. https://atlassian.design/components/section-message/usage
+30. https://www.nngroup.com/articles/aesthetic-minimalist-design/
+31. https://www.nngroup.com/articles/help-and-documentation/
+32. https://www.nngroup.com/articles/pop-up-adaptive-help/
+33. https://www.nngroup.com/articles/progressive-disclosure/
+34. Carbon `_toast-notification.scss`, `flag.js` of @atlaskit/flag, https://raw.githubusercontent.com/Shopify/polaris/main/polaris-react/src/components/Frame/components/Toast/Toast.tsx, https://github.com/material-components/material-components-web/blob/master/packages/mdc-snackbar/README.md
+35. https://www.w3.org/WAI/WCAG22/Techniques/general/G14

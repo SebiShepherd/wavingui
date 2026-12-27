@@ -347,7 +347,12 @@ export function Gallery() {
       <Section title="Page header" note="Title, one line of description, actions on the right.">
         <PageHeader
           title="Limits"
-          description="What each app and site may take from your day."
+          description={
+            <>
+              What each app and site may take from your day.{' '}
+              <InfoTip about="Limits">The day starts at the hour you set. What is left over does not carry into the next one.</InfoTip>
+            </>
+          }
           actions={<Button variant="primary">New limit</Button>}
         />
       </Section>

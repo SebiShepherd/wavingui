@@ -46,7 +46,8 @@ export function PageHeader({
   actions,
 }: {
   readonly title: string;
-  readonly description?: string;
+  /** One or two sentences; an `InfoTip` may follow the last one. */
+  readonly description?: ReactNode;
   readonly actions?: ReactNode;
 }) {
   return (

@@ -26,6 +26,7 @@ export declare function Page({ children, width, }: {
  */
 export declare function PageHeader({ title, description, actions, }: {
     readonly title: string;
-    readonly description?: string;
+    /** One or two sentences; an `InfoTip` may follow the last one. */
+    readonly description?: ReactNode;
     readonly actions?: ReactNode;
 }): import("react").JSX.Element;

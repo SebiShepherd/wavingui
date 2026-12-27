@@ -8,10 +8,12 @@ interface InfoTipProps {
 /**
  * An explanation behind an info symbol, beside the words it explains.
  *
+ * The last of five steps for a long explanation: leave out, shorten, say it when
+ * it matters, link, and only then this (`docs/rules/messages.md`).
+ *
  * Only for what nobody misses who never opens it: how something works inside,
  * where a value comes from, what a term means. A limit, a rule, a consequence, a
- * state or an error stays on the page (`docs/rules/messages.md`), because most
- * people never open the symbol.
+ * state or an error stays on the page, because most people never open the symbol.
  *
  * A toggletip, not a tooltip: it opens by click, tap, Enter or Space and stays
  * until the button is pressed again, Escape, or a press elsewhere, so it works on

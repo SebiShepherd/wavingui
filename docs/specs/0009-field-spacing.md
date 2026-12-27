@@ -156,7 +156,11 @@ and its code to 14.
 # Part 3: what may stand behind a symbol
 
 NN/g: "assume that most users will never see the info tip". So a text goes behind
-the symbol only when nothing goes wrong for somebody who never opens it.
+the symbol only when nothing goes wrong for somebody who never opens it, and it is
+the last of five steps: leave out, shorten to one sentence, say it when it matters,
+link to the page that explains it, and only then the symbol
+(`docs/rules/messages.md`). The sponsor asked for better ways than the symbol on
+2026-12-27; the order and what supports each step are in the research, section 2.
 
 | Kind of text | Place | Example in WavingPanel |
 |---|---|---|
@@ -168,10 +172,13 @@ the symbol only when nothing goes wrong for somebody who never opens it.
 | What happens next, where to find a value, why something is asked, how it works inside | short and visible, or behind the symbol | the DNS entry, where the content comes from |
 
 The hint of "Neue statische Webseite" has four sentences and none of them is a
-limit. GOV.UK asks for "a single short sentence". Proposed: "Die Webseite zeigt
-zuerst eine Platzhalterseite." stays, the DNS entry and the ways to the content go
-behind the symbol, "Jeder Hostname ist möglich" goes, because it says that there
-is no rule. The symbol opens by click and tap, stays until it is closed, and is a
+limit. GOV.UK asks for "a single short sentence". "Die Webseite zeigt zuerst eine
+Platzhalterseite." stays and "Jeder Hostname ist möglich" goes, because it says that
+there is no rule. The DNS entry and the ways to the content are behind the symbol
+in form B, which the sponsor chose. The order leads to a form C without a symbol:
+the result of creating a site names the DNS entry already, with its values, and can
+name the ways to the content. Which of the two WavingPanel takes is decided with
+its texts, not here. The symbol opens by click and tap, stays until it is closed, and is a
 button with a name.
 
 **`InfoTip`** is the symbol: a toggletip. It opens by click, tap, Enter or Space,

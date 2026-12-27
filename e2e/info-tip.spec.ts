@@ -74,6 +74,13 @@ test('its target is at least 24px, it adds no height to its line, and its words 
   await expect(page.locator('body > [role=group] > [aria-hidden=true]')).toHaveCount(1);
 });
 
+test('at the end of a sentence it adds no height to the paragraph', async ({ page }) => {
+  await page.goto('/');
+  const lead = page.locator('p', { hasText: 'What each app and site may take from your day.' }).first();
+  await expect(lead.getByRole('button', { name: 'About Limits' })).toBeVisible();
+  expect((await lead.boundingBox())!.height).toBe(24);
+});
+
 test('inside a dialog, Escape closes the explanation first and the dialog second', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Type to confirm' }).click();
