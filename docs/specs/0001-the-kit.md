@@ -871,3 +871,27 @@ usage, "Overflow content"
 https://carbondesignsystem.com/components/modal/usage/ and WAI-ARIA APG,
 Dialog (Modal) pattern
 https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/, read 2026-12-21.
+
+## Changed in v0.9.5
+
+**The kind tile of a `FileList` stands clear of the name in columns too.** From
+a container of 42rem the first column was a fixed `2rem` and each row a subgrid
+with `px-4`. A subgrid's padding is taken out of the edge tracks it spans, and a
+fixed track does not grow for it, so the 32px tile had 18px and its right edge
+lay 2px behind the start of the name. The sponsor saw it in WavingPanel's file
+manager on a laptop, 2026-12-27.
+
+- **The first column is `auto`.** It grows to the tile plus the row's padding.
+  The name starts 12px after the tile at every width, as on a phone and in the
+  loading rows.
+- **Unchanged.** The phone row, the loading rows (a flex row, no subgrid), the
+  size, date and action columns. `FileList` is the kit's only subgrid.
+
+Checked in `e2e/files.spec.ts` ("the kind tile stands 12px before the name") in
+lists 358, 700 and 1000px wide: 12, -2 and -2px before, 12px in all three after.
+Baselines re-rendered.
+
+Source: CSS Grid Layout Module Level 2, section Subgrids: "If the subgrid has
+margins/borders/padding, the size of those margins/borders/padding also
+influences sizing", which only a track sized by its content can follow
+(https://www.w3.org/TR/css-grid-2/#subgrids, read 2026-12-27).
