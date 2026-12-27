@@ -47,6 +47,9 @@ export default {
     command: ['npx', 'playwright', 'test', '--grep', '@visual'],
     resultsDir: 'test-results',
     baselinesDir: 'e2e/states.spec.ts-snapshots',
+    // What Playwright 1.64 prints when it compared: kagami's own patterns are
+    // from an older one, and would file a deviation as a run that broke.
+    comparedPatterns: [/of all image pixels\) are different/, /Expected an image \d+px by/, /snapshot doesn't exist/i],
     updateHint: 'npm run baselines, and commit the result in the same change',
     frames: [
       [390, 844],
