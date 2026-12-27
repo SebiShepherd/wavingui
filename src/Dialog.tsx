@@ -161,7 +161,8 @@ function Panel({
               onScroll={measure}
               className={`-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? '[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2rem),transparent)]' : ''}`}
             >
-              <div ref={content}>{children}</div>
+              {/* The body's distance from the title; a caller's own `mt-*` collapses into it. */}
+              <div ref={content} className="mt-2.5">{children}</div>
             </div>
           </div>
         </div>

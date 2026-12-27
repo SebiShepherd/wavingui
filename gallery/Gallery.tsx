@@ -55,8 +55,11 @@ import {
   Checkbox,
   ConfirmDialog,
   Dialog,
+  FIELD,
+  FIELD_HINT,
   FIELD_INPUT,
   FIELD_INVALID,
+  FIELD_LABEL,
   FILTER_PILL,
   filterPill,
   FloatingBar,
@@ -222,6 +225,7 @@ export function Gallery() {
   const [confirming, setConfirming] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [longOpen, setLongOpen] = useState(false);
+  const [typeOpen, setTypeOpen] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [sitePaused, setSitePaused] = useState(false);
   const toast = useToast();
@@ -440,6 +444,19 @@ export function Gallery() {
               <li key={i}>Step {i + 1}: read, checked and written back.</li>
             ))}
           </ol>
+        </Dialog>
+        <Button variant="secondary" className="ml-2.5" onClick={() => setTypeOpen(true)}>
+          Type to confirm
+        </Button>
+        <Dialog open={typeOpen} title="Delete this site?" onClose={() => setTypeOpen(false)} footer={<Button variant="secondary" onClick={() => setTypeOpen(false)}>Close</Button>}>
+          <p className="text-sm text-muted">Its files go with it. This cannot be undone.</p>
+          {/* An inline label in the products' own wrapper: the case that had no distance (spec 0009). */}
+          <form className="mt-4 space-y-1.5" onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="galleryTyped" className="text-[13.5px] text-muted">
+              Type photos.example-family.example here to confirm
+            </label>
+            <input id="galleryTyped" className={FIELD_INPUT} autoComplete="off" />
+          </form>
         </Dialog>
       </Section>
 
@@ -857,24 +874,40 @@ export function Gallery() {
         note="One height, one radius, one focus treatment, whatever the control underneath is. Search and filter are pills instead, because they float on a pane rather than sitting in a form."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <span className="block text-[13.5px] font-medium text-fg">Empty</span>
-            <input className={FIELD_INPUT} placeholder="you@company.com" readOnly />
-            <p className="text-[12.5px] text-subtle">Used for sign-in and notifications.</p>
+          {/* No distance on any wrapper here: the field brings its own (spec 0009). */}
+          <div>
+            <label htmlFor="galleryEmpty" className={FIELD_LABEL}>Empty</label>
+            <input id="galleryEmpty" aria-describedby="galleryEmptyHint" className={FIELD_INPUT} placeholder="you@company.com" readOnly />
+            <p id="galleryEmptyHint" className={FIELD_HINT}>Used for sign-in and notifications.</p>
           </div>
-          <div className="space-y-1.5">
-            <span className="block text-[13.5px] font-medium text-fg">Filled</span>
-            <input className={FIELD_INPUT} readOnly value="elena.brooks@wavingeye.com" />
+          <div>
+            <label htmlFor="galleryFilled" className={FIELD_LABEL}>Filled</label>
+            <input id="galleryFilled" className={FIELD_INPUT} readOnly value="elena.brooks@wavingeye.com" />
           </div>
-          <div className="space-y-1.5">
-            <span className="block text-[13.5px] font-medium text-fg">Rejected</span>
-            <input className={`${FIELD_INPUT} ${FIELD_INVALID}`} readOnly value="not-an-email" />
-            <p className="text-[12.5px] text-danger">That is not an email address.</p>
+          <div>
+            <label htmlFor="galleryRejected" className={FIELD_LABEL}>Rejected</label>
+            <input id="galleryRejected" aria-invalid aria-describedby="galleryRejectedError" className={`${FIELD_INPUT} ${FIELD_INVALID}`} readOnly value="not-an-email" />
+            <p id="galleryRejectedError" className="text-[12.5px] text-danger">That is not an email address.</p>
           </div>
-          <div className="space-y-1.5">
-            <span className="block text-[13.5px] font-medium text-fg">Disabled</span>
-            <input className={FIELD_INPUT} disabled value="Cannot be changed" readOnly />
+          <div>
+            <label htmlFor="galleryDisabled" className={FIELD_LABEL}>Disabled</label>
+            <input id="galleryDisabled" className={FIELD_INPUT} disabled value="Cannot be changed" readOnly />
           </div>
+          <div className="max-w-60">
+            <label htmlFor="galleryWrapped" className={FIELD_LABEL}>A label too long for its line, which then takes a second one</label>
+            <select id="galleryWrapped" aria-describedby="galleryWrappedHint" className={FIELD_INPUT} defaultValue="weekly">
+              <option value="weekly">Every week</option>
+            </select>
+            <p id="galleryWrappedHint" className={FIELD_HINT}>A hint wraps as well and stays with the field above it.</p>
+          </div>
+          <div className="max-w-60">
+            <label htmlFor="galleryNotes" className={FIELD_LABEL}>Several lines</label>
+            <textarea id="galleryNotes" className={`${FIELD} h-20 py-2.5`} readOnly value="Sets its own height." />
+          </div>
+          <label className="flex items-center gap-2 text-sm text-muted">
+            <span className="w-24 shrink-0">Time zone</span>
+            <input className={FIELD_INPUT} readOnly value="Europe/Berlin" aria-label="Time zone, beside its field" />
+          </label>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <label className={`${SEARCH_PILL} w-56`}>

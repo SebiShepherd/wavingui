@@ -158,8 +158,10 @@
   --color-danger-wash: #fee9e7;
 
   /* What dims the page behind a dialog. A role rather than `bg-fg/45` in each
-     dialog, so every overlay dims by the same amount in both themes. */
-  --color-scrim: color-mix(in srgb, var(--color-fg) 45%, transparent);
+     dialog, and an ink of its own like the shadows below: made from `fg` it was
+     light in the dark theme and lifted the page instead of dimming it (spec
+     0009). */
+  --color-scrim: rgb(26 26 24 / 0.45);
 
   /* Skeletons. Two stops: the resting block and the sweep. */
   --color-skeleton: #f1efea;
@@ -228,6 +230,7 @@
   --color-skeleton: #23262e;
   --color-skeleton-sweep: #2c3038;
 
+  --color-scrim: rgb(0 0 0 / 0.6);
 
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.5);
@@ -309,6 +312,31 @@ body {
   transition-property: opacity, transform;
   transition-timing-function: var(--ease-out-soft);
   transition-duration: var(--duration-overlay);
+}
+
+/*
+ * How far the texts of a field stand from it (spec 0009): 8px under a `label`
+ * or `span` directly before it, 6px above a `p` directly after it.
+ *
+ * The field carries both, as USWDS's input does, because every form uses the
+ * field and each form wrote the distance for itself. `space-y-*` on the wrapper
+ * is no substitute: Tailwind 4 puts it under the label, a label is inline, and
+ * an inline box ignores it. Where a wrapper has one, the margins collapse and
+ * the larger holds, which is why the field is a block.
+ *
+ * Not in a flex or grid parent: there the label stands beside the field, or the
+ * parent's `gap` is the distance.
+ */
+@utility field-gaps {
+  display: block;
+
+  :is(label, span):not(.sr-only, .flex > *, .inline-flex > *, .grid > *) + & {
+    margin-top: 0.5rem;
+  }
+
+  &:not(.flex > *, .inline-flex > *, .grid > *) + p {
+    margin-top: 0.375rem;
+  }
 }
 
 /* Skeletons: the queue, the table and the cards all show the shape of what is

@@ -61,7 +61,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
+      <p className="text-sm leading-relaxed text-muted">{body}</p>
     </Dialog>
   );
 }

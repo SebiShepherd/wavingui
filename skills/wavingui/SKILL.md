@@ -79,7 +79,7 @@ version. The rules it summarises live in full beside it, in
 | Page with title and actions | `Page`, `PageHeader` |
 | Queue and pick layout | `Workspace` |
 | Buttons | `Button`, `IconButton`, `ButtonLink`, `SplitButton`; `busy` while an action runs (spinner, focus kept, no second click), never `disabled` for that; a `SplitButton` option with `tone: 'danger'` and an `icon` for the one that undoes the control |
-| Form fields | class recipes in `field` (`FIELD_INPUT`, `SEARCH_PILL`, `filterPill`) |
+| Form fields | class recipes in `field` (`FIELD_INPUT`, `FIELD_LABEL`, `FIELD_HINT`, `SEARCH_PILL`, `filterPill`). The field brings its distances: 8px under a `label` or `span` directly before it, 6px above a `p` directly after it, so write none (in a flex or grid parent, that parent's `gap`); between two fields 16px or more (`space-y-4`) |
 | Status | `Badge` |
 | Records read across | `Table` (sortable, `width` per column), `Pager` under a paged list |
 | A list of things with a kind, a status and actions | `RowList`, `Row` (`leading`, `trailing`, `actionAlign`), `KindTile` |

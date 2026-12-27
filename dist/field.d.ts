@@ -10,14 +10,20 @@
  */
 /** The focus treatment, on its own so a custom control can wear it too. */
 export declare const FOCUS_RING = "focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent-wash";
-/** A text input, a select or a textarea. 40px high, 12px radius. */
-export declare const FIELD = "w-full rounded-field border border-border bg-bg px-3.5 text-sm text-fg transition-press placeholder:text-subtle disabled:opacity-50 focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent-wash";
+/**
+ * A text input, a select or a textarea. 40px high, 12px radius.
+ *
+ * `field-gaps` (wavingui.css, spec 0009) gives it its distances: 8px under a
+ * label, 6px above a hint or error. The field carries them, so a form gets them
+ * by using the field and no caller sets or forgets them.
+ */
+export declare const FIELD = "field-gaps w-full rounded-field border border-border bg-bg px-3.5 text-sm text-fg transition-press placeholder:text-subtle disabled:opacity-50 focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent-wash";
 /** The same, sized for a single line. Textareas set their own height. */
-export declare const FIELD_INPUT = "w-full rounded-field border border-border bg-bg px-3.5 text-sm text-fg transition-press placeholder:text-subtle disabled:opacity-50 focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent-wash h-10";
+export declare const FIELD_INPUT = "field-gaps w-full rounded-field border border-border bg-bg px-3.5 text-sm text-fg transition-press placeholder:text-subtle disabled:opacity-50 focus:outline-none focus:border-accent focus:ring-[3px] focus:ring-accent-wash h-10";
 /** A field that failed validation. Replaces the border, keeps everything else. */
 export declare const FIELD_INVALID = "border-danger focus:border-danger focus:ring-danger-wash";
-/** The label above a field. */
-export declare const FIELD_LABEL = "text-[13.5px] font-medium text-fg";
+/** The label above a field. `block`, so a label that wraps keeps its own line height. */
+export declare const FIELD_LABEL = "block text-[13.5px] font-medium text-fg";
 /** The sentence under a field that explains what it does. */
 export declare const FIELD_HINT = "text-[12.5px] text-subtle";
 /**
