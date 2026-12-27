@@ -953,6 +953,9 @@ export function Gallery() {
           <p className={FIELD_HINT}>A line of explanation above the first box, as under the buttons of a file list.</p>
           <Notice>This site is bound to a repository. Every fetch replaces its files, so they can only be downloaded here.</Notice>
           <Notice tone="success">index.html is now called start.html.</Notice>
+          <div className="mt-4 max-w-64">
+            <Notice tone="success">photo-album.example-family.example is set up.</Notice>
+          </div>
           <Notice tone="warning" action={<Button size="sm" variant="secondary">Try again</Button>}>
             The service has not answered for five minutes. What is shown may be out of date, and changes are not saved until it is back.
           </Notice>

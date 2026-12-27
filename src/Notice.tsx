@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
+import { softBreaks } from './Toast';
 
 export type NoticeTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -20,6 +21,7 @@ interface NoticeProps {
   readonly role?: 'status' | 'alert' | 'timer';
   /** Buttons that belong to the message: under it on a phone, beside it from `sm`. */
   readonly action?: ReactNode;
+  /** A string breaks a long host name only before its domain, as in the toast. */
   readonly children: ReactNode;
   readonly ref?: Ref<HTMLDivElement>;
 }
@@ -52,7 +54,7 @@ export function Notice({ tone = 'info', role, action, children, ref }: NoticePro
     >
       <div className="flex min-w-0 items-start gap-2">
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${ink}`} aria-hidden />
-        <div className="min-w-0 max-w-read break-words">{children}</div>
+        <div className="min-w-0 max-w-read break-words">{typeof children === 'string' ? softBreaks(children) : children}</div>
       </div>
       {action && <div className="flex shrink-0 flex-wrap gap-2">{action}</div>}
     </div>

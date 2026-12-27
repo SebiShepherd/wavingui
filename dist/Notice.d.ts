@@ -10,6 +10,7 @@ interface NoticeProps {
     readonly role?: 'status' | 'alert' | 'timer';
     /** Buttons that belong to the message: under it on a phone, beside it from `sm`. */
     readonly action?: ReactNode;
+    /** A string breaks a long host name only before its domain, as in the toast. */
     readonly children: ReactNode;
     readonly ref?: Ref<HTMLDivElement>;
 }

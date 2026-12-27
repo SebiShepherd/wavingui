@@ -69,7 +69,9 @@ test("a notice's icon stands on the middle of its first line, with one line and 
       const lines = [...range.getClientRects()].filter((r) => r.width > 2);
       const middle = (r: DOMRect) => (r.top + r.bottom) / 2;
       const icon = middle(el.querySelector('svg')!.getBoundingClientRect());
-      return { lines: new Set(lines.map((r) => Math.round(r.top))).size, action: !!el.querySelector('button'), toFirst: Math.abs(icon - middle(lines[0]!)), toBox: Math.abs(icon - middle(el.getBoundingClientRect())) };
+      // A host name is a box of its own on the line, a pixel off the words beside it; lines are 20px apart.
+      const count = lines.map(middle).sort((a, b) => a - b).filter((y, i, all) => i === 0 || y - all[i - 1]! > 10).length;
+      return { lines: count, action: !!el.querySelector('button'), toFirst: Math.abs(icon - middle(lines[0]!)), toBox: Math.abs(icon - middle(el.getBoundingClientRect())) };
     }),
   );
   expect(found.some((n) => n.lines === 1) && found.some((n) => n.lines > 1)).toBe(true);
@@ -78,6 +80,25 @@ test("a notice's icon stands on the middle of its first line, with one line and 
     // With one line the first line is the middle of the box.
     if (lines === 1 && !action) expect(toBox).toBeLessThanOrEqual(1);
   }
+});
+
+test('a long host name in a notice breaks only before its domain', async ({ page }) => {
+  await open(page);
+  const lines = await page.locator('[data-notice]', { hasText: 'photo-album.example-family.example' }).evaluate((el) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const byLine = new Map<number, string>();
+    for (let node = walker.nextNode(); node; node = walker.nextNode())
+      [...node.textContent!].forEach((letter, i) => {
+        const range = document.createRange();
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const top = Math.round(range.getBoundingClientRect().top);
+        byLine.set(top, (byLine.get(top) ?? '') + letter);
+      });
+    return [...byLine.values()].map((l) => l.trim());
+  });
+  expect(lines[0]).toBe('photo-album.');
+  expect(lines[1]).toContain('example-family.example');
 });
 
 test('a label beside its field stays on its middle line', async ({ page }) => {

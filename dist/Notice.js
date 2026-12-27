@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
+import { softBreaks } from './Toast';
 const TONE = {
     info: { ground: 'bg-accent-wash', ink: 'text-accent', Icon: Info },
     success: { ground: 'bg-success-wash', ink: 'text-success', Icon: CheckCircle2 },
@@ -25,5 +26,5 @@ const TONE = {
  */
 export function Notice({ tone = 'info', role, action, children, ref }) {
     const { ground, ink, Icon } = TONE[tone];
-    return (_jsxs("div", { ref: ref, role: role, "data-notice": tone, className: `my-4 flex scroll-my-4 flex-col gap-3 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 sm:flex-row sm:items-start sm:justify-between ${ground}`, children: [_jsxs("div", { className: "flex min-w-0 items-start gap-2", children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 max-w-read break-words", children: children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2", children: action })] }));
+    return (_jsxs("div", { ref: ref, role: role, "data-notice": tone, className: `my-4 flex scroll-my-4 flex-col gap-3 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 sm:flex-row sm:items-start sm:justify-between ${ground}`, children: [_jsxs("div", { className: "flex min-w-0 items-start gap-2", children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 max-w-read break-words", children: typeof children === 'string' ? softBreaks(children) : children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2", children: action })] }));
 }

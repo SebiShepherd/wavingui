@@ -224,6 +224,9 @@ both read 2026-12-27. Reading starts at the first line, and beside the third of 
 lines the icon would point at nothing. With one line the first line is the middle
 of the box. The toast centres because it has one line and buttons.
 
+**A long host name** breaks only before its domain, by the toast's `softBreaks`,
+when the message is a string.
+
 **Which box when** is in `docs/rules/messages.md`.
 
 What it does not replace: the toast for a result that needs no place on the page,
