@@ -18,8 +18,17 @@
 2. The hint of a field: form B, one short sentence visible and the rest behind
    the info symbol, on the condition that hiding longer explanations agrees with
    common recommendations. It does within limits: nothing whose absence makes
-   something go wrong (part 3).
+   something go wrong (part 3). In the evening he chose form C instead: one
+   sentence and no symbol. WavingPanel then has no use for `InfoTip`; it stays in
+   the kit for a product that comes to the last of the five steps.
 3. The notice replaces the products' own boxes (part 4).
+
+How much text a screen needs at all is being researched separately at his request.
+The result replaces the section "An explanation that is too long" in
+`docs/rules/messages.md`; nothing else here depends on it.
+
+Pictures, before with v0.9.5 and after with this branch, built from the kit's own
+components with invented content: `docs/design/mockups/0009-*.png`.
 
 He also asked how other projects take this over, and which box is used when.
 `docs/rules/messages.md` ships in the package and answers it, `SKILL.md` points
@@ -178,8 +187,7 @@ Platzhalterseite." stays and "Jeder Hostname ist möglich" goes, because it says
 there is no rule. The DNS entry and the ways to the content are behind the symbol
 in form B, which the sponsor chose. The order leads to a form C without a symbol:
 the result of creating a site names the DNS entry already, with its values, and can
-name the ways to the content. Which of the two WavingPanel takes is decided with
-its texts, not here. The symbol opens by click and tap, stays until it is closed, and is a
+name the ways to the content. The sponsor took form C. The symbol opens by click and tap, stays until it is closed, and is a
 button with a name.
 
 **`InfoTip`** is the symbol: a toggletip. It opens by click, tap, Enter or Space,
