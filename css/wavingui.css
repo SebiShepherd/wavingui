@@ -248,7 +248,7 @@
   color-scheme: light;
   /* The padding of a document page (`Page`), and with it where the page title
      sits. On a phone the rail's brand mark starts at the same distance from
-     the top, so the 32px mark and the first line of the 26px title (32.5px
+     the top, so the 32px mark and the first line of the 24px title (32px
      tall) share a centre (WavingPanel v2 section 5, spec 0001 "Changed in
      v0.7.1"). From `sm` the mark sits 12px from the top, as far as from the
      rail's sides ((56 - 32) / 2), instead of 32px (spec 0001 "Changed in
