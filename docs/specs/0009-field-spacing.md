@@ -1,7 +1,7 @@
 # Spec 0009: distances of fields and boxes, the type scale, the notice and the scrim
 
-- Status: **built, waiting for the sponsor's review of this pull request**. The
-  points below he decided on six pictures, in chat on 2026-12-27
+- Status: **built, waiting for approval** (sponsor review: @SebiShepherd on
+  #53). The points below he decided on six pictures, in chat on 2026-12-27
 - Started: 2026-12-27
 - Research: `docs/research/field-spacing.md` and
   `docs/research/type-help-and-notices.md`, each committed on this branch before
