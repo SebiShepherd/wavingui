@@ -113,4 +113,19 @@ export declare function FloatingBar({ children, label, role, inset, wrapperRef, 
  * Nine pixels, against the 55 the count gives back by dropping its word.
  */
 export declare function FloatingBarDivider(): import("react").JSX.Element;
+/**
+ * A text beside the controls of a bar, such as "2 added, 1 removed", with the
+ * divider that sets it apart.
+ *
+ * On a narrow bar it takes a line of its own under the controls. Beside them it
+ * has no room there: on one line it stood outside the bar on a phone, and
+ * wrapped in place it broke into three (#56). It does not go, because a
+ * number never gives way in a bar (docs/rules/action-bars.md). On its own line it
+ * has nothing to be set apart from, so the divider stays away.
+ * The two lines stand without a gap: a toast rests 80px above the window's edge,
+ * and a taller bar would reach under it.
+ */
+export declare function FloatingBarNote({ children }: {
+    readonly children: ReactNode;
+}): import("react").JSX.Element;
 export {};
