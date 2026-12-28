@@ -43,6 +43,10 @@ jobs:
   # https://docs.github.com/en/actions/reference/security/secure-use
   framework:
     name: framework gates
+    # On the push only. Opening a pull request would judge a description that
+    # cannot hold its pictures yet, and stay red: pr-description.yml judges that,
+    # and again on every edit. A fork has no push here, so it gets its notice.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
