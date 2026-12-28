@@ -23,16 +23,6 @@ async function openGallery(page: Page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/**
- * These pictures stand in pull requests, so they name no real site.
- * ponytail: rewritten here; goes once the breadcrumb's sample names an invented one.
- */
-const withoutRealHosts = (page: Page) =>
-  page.evaluate(() => {
-    for (const label of document.querySelectorAll('nav a > span'))
-      if (/\.wavingeye\.com$/.test(label.textContent ?? '')) label.textContent = 'shop.example.com';
-  });
-
 test('every section of the gallery is a named state, in every block', async ({ page }) => {
   await openGallery(page);
   const sections = page.locator(SECTIONS);
@@ -52,11 +42,9 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
     for (const { state, title, block } of states) {
       test(`${state}, ${size}`, async ({ page }) => {
         await openGallery(page);
-        await withoutRealHosts(page);
         const section = page
           .locator(SECTIONS)
           .filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${title}$`) }) });
-        await expect(section).not.toContainText('.wavingeye.com');
         const shot = block === null ? section : section.locator('> *').nth(block);
         await expect(shot).toHaveScreenshot(`${state}-${size}.png`, { animations: 'disabled' });
       });

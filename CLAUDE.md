@@ -18,8 +18,6 @@ in `.github/kagami-version`, called `<kagami>` below.
   node <kagami>/tools/pictures.mjs --describe <pull request>
   ```
 
-  Pictures on main are the last change's. A pull request without pictures of its
-  own removes them (`git rm -r docs/evaluator/pictures`), or CI asks for them.
   Set `GALLERY_PORT` when something else answers on 4310. Change a component
   after the run, and the pictures are old: run it again.
 - **Tier 0 compares and photographs; nobody walks and nothing judges.** kagami

@@ -73,7 +73,7 @@ describe('RowList and Row', () => {
       <RowList label="Sites">
         <Row
           leading={<span>kind</span>}
-          primary="lab.wavingeye.com"
+          primary="lab.sunny.example"
           trailing={<span>Running</span>}
           actionAlign="end"
           action={<button type="button">Pause</button>}
@@ -82,7 +82,7 @@ describe('RowList and Row', () => {
     );
     const row = screen.getByRole('listitem');
     const parts = [...row.children].map((child) => child.textContent);
-    expect(parts).toEqual(['kind', 'lab.wavingeye.com', 'Running', 'Pause']);
+    expect(parts).toEqual(['kind', 'lab.sunny.example', 'Running', 'Pause']);
     // The action line, when it is a line of its own, is right aligned.
     expect(row.lastElementChild?.className).toContain('justify-end');
   });
