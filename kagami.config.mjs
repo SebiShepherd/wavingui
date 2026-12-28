@@ -1,5 +1,3 @@
-import states from './e2e/states.json' with { type: 'json' };
-
 /**
  * This repository, as kagami sees it.
  *
@@ -44,7 +42,7 @@ export default {
   references: ['docs/research', 'docs/specs'],
 
   visual: {
-    command: ['npx', 'playwright', 'test', '--grep', '@visual'],
+    command: ['npx', 'playwright', 'test', 'e2e/states.spec.ts', '--grep', '@visual'],
     resultsDir: 'test-results',
     baselinesDir: 'e2e/states.spec.ts-snapshots',
     // What Playwright 1.64 prints when it compared: kagami's own patterns are
@@ -55,12 +53,65 @@ export default {
       [390, 844],
       [1280, 720],
     ],
-    pairs: Object.keys(states).map((state) => ({
-      surface: 'gallery',
-      state,
-      narrow: `${state}-narrow-chromium-linux.png`,
-      wide: `${state}-wide-chromium-linux.png`,
-    })),
+    // One pair and no more: the examples below show every state. It stays
+    // because from examples alone a changed component without pictures would
+    // pass while `refuse` is not set (e2e/states.spec.ts).
+    pairs: [
+      {
+        surface: 'gallery',
+        state: 'shell',
+        narrow: 'shell-narrow-chromium-linux.png',
+        wide: 'shell-wide-chromium-linux.png',
+      },
+    ],
+    /**
+     * Every component in every state, narrow and wide, light and dark, drawn
+     * before and after a change. Each state is drawn in a fresh checkout, a
+     * second time in the same one.
+     */
+    examples: {
+      command: ['sh', '-c', '[ -d node_modules ] || npm ci --no-audit --no-fund; npm run examples'],
+      /** `node <kagami>/tools/planted.mjs` plants these and counts what is found. */
+      planted: [
+        {
+          kind: 'error view',
+          file: 'src/Upload.tsx',
+          from: 'className="mt-0.5 max-w-read text-danger"',
+          to: 'className="mt-0.5 max-w-read text-subtle"',
+          shows: ['uploads'],
+        },
+        {
+          kind: 'open menu',
+          file: 'src/AccountMenu.tsx',
+          from: 'text-xs uppercase tracking-wide text-subtle',
+          to: 'text-xs uppercase tracking-wide text-accent',
+          shows: ['account-menu'],
+        },
+        {
+          kind: 'locked button',
+          file: 'src/Button.tsx',
+          from: "const DISABLED_FILL = 'disabled:bg-border';",
+          to: "const DISABLED_FILL = 'disabled:bg-accent-wash';",
+          shows: ['buttons', 'pager'],
+        },
+        {
+          kind: 'dark colour',
+          file: 'css/wavingui.css',
+          from: '--color-brand-tile: #ffffff;',
+          to: '--color-brand-tile: #ffd9a0;',
+          shows: ['brand-mark', 'shell', 'rail-beside-page', 'frame', 'auth-frame'],
+        },
+        {
+          // There is no server here: the kit's own words stand for its messages.
+          // No example shows this one, so it has to come out as a gap.
+          kind: 'message of the server',
+          file: 'src/labels.tsx',
+          from: "notCopied: 'Could not copy',",
+          to: "notCopied: 'Copying did not work',",
+          shows: [],
+        },
+      ],
+    },
   },
 
   /** Nobody walks the gallery: a run compares and photographs it (CLAUDE.md). */

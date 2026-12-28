@@ -429,24 +429,6 @@ test.describe('text sits in the middle of its control', () => {
   });
 });
 
-/**
- * The reviewable record: the whole gallery, both themes, at the width the
- * baselines are approved at. Re-rendering them (`npm run baselines`) is how a
- * visual change is approved, in the same commit as the change.
- */
-test.describe('baselines @visual', () => {
-  for (const theme of ['light', 'dark'] as const) {
-    test(`gallery, ${theme}`, async ({ page }) => {
-      await page.setViewportSize({ width: 1280, height: 720 });
-      await openGallery(page, theme);
-      await expect(page).toHaveScreenshot(`gallery-${theme}.png`, {
-        fullPage: true,
-        animations: 'disabled',
-      });
-    });
-  }
-});
-
 /** Screenshots for the reviewing agent, at the widths the UX pass judges. */
 test.describe('ux shots @visual', () => {
   for (const width of [1440, 1024, 820] as const) {
