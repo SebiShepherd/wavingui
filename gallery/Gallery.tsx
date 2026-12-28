@@ -54,6 +54,8 @@ import {
   CardTitle,
   Checkbox,
   ConfirmDialog,
+  CopyButton,
+  CopyField,
   Dialog,
   FIELD,
   FIELD_HINT,
@@ -385,6 +387,28 @@ export function Gallery() {
           <IconButton label="Pause example.com" busy>
             <Pause className="h-[18px] w-[18px]" aria-hidden />
           </IconButton>
+        </div>
+      </Section>
+
+      <Section
+        title="Copy buttons"
+        note="One value to the clipboard. In a table the button stands before its value, so all buttons of a column share one place. On a phone the whole field is the button. The glyph turns into a tick for two seconds, or into a cross when the browser refuses."
+      >
+        <div className="space-y-4">
+          <dl className="space-y-1 text-sm">
+            {COPIES.map(({ name, value, result }) => (
+              <div key={name} className="flex items-start gap-0.5">
+                <dt className="w-20 shrink-0 py-2 text-muted">{name}</dt>
+                <CopyButton value={value} label={`Copy ${name.toLowerCase()}`} result={result} />
+                <dd className="line-clamp-2 min-w-0 pt-2 font-mono text-fg [overflow-wrap:anywhere]">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="max-w-[358px] space-y-2">
+            {COPIES.map(({ name, value, result }) => (
+              <CopyField key={name} name={name} value={value} label={`Copy ${name.toLowerCase()}`} result={result} />
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -1293,6 +1317,14 @@ const GERMAN_PAGER = {
   newer: 'Neuere',
   older: 'Ältere',
 };
+
+/** Invented values: a short one, a long one that is cut, and the two results held still. */
+const COPIES: readonly { readonly name: string; readonly value: string; readonly result?: 'copied' | 'failed' }[] = [
+  { name: 'Host', value: '@' },
+  { name: 'Value', value: '203.0.113.10', result: 'copied' },
+  { name: 'Mail server', value: 'mail.harbour.example', result: 'failed' },
+  { name: 'Key', value: `v=DKIM1; k=rsa; p=${'SampleKeyNotReal'.repeat(14)}` },
+];
 
 const KINDS = [
   { label: 'Static site', glyph: <FileCode className="h-4 w-4" aria-hidden /> },
