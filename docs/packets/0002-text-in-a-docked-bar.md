@@ -1,6 +1,6 @@
 # Packet 0002: the text of a docked bar stays inside it on a phone
 
-- Status: **in progress**
+- Status: **done**
 - Started: 2026-12-28T17:10:00+01:00
 - Issue: wavingui#56
 - Appetite: **sitting**
@@ -24,6 +24,6 @@
 
 ## Done when
 
-- [ ] gate: check-packet-done
-- [ ] test: npm run check
-- [ ] test: npm run e2e
+- [x] gate: check-packet-done
+- [x] test: npm run check
+- [x] test: npm run e2e

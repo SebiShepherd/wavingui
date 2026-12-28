@@ -1,0 +1,33 @@
+{
+  "head": "8ed102b",
+  "base": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d",
+  "run": "my7hil5p",
+  "states": [
+    {
+      "surface": "gallery",
+      "state": "floating-bar",
+      "deviated": false,
+      "narrow": {
+        "before": {
+          "file": "gallery-floating-bar-narrow-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/floating-bar-narrow-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-floating-bar-narrow-after.png",
+          "source": "e2e/states.spec.ts-snapshots/floating-bar-narrow-chromium-linux.png"
+        }
+      },
+      "wide": {
+        "before": {
+          "file": "gallery-floating-bar-wide-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/floating-bar-wide-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-floating-bar-wide-after.png",
+          "source": "e2e/states.spec.ts-snapshots/floating-bar-wide-chromium-linux.png"
+        }
+      }
+    }
+  ],
+  "beyond": []
+}
