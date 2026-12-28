@@ -25,6 +25,13 @@
  *    (`Row`, `FOCUS_RING`, `useToast`), unless the same file imports that name
  *    from `@wavingeye/ui`, renamed or not: a wrapper. Lower case helpers
  *    (`initial`) collide by accident and are left alone.
+ * 3. An element that draws the kit's message box itself: a `className` with a
+ *    wash of the four tones as its ground, a field's or card's corners and a
+ *    padding of its own, on a `div`, `p`, `section` or `aside` with something in
+ *    it. That is `Notice` (spec 0009). A badge or a pill has other corners, an
+ *    icon's tile no padding, a wash under the pointer a prefix (`hover:`).
+ *
+ * An exception for a box names `Notice`.
  *
  * An exception is an entry in the product's `package.json`, under
  * `wavingui.localCopies`, with `name`, `file`, `reason` and `until`. `until` may
@@ -118,6 +125,9 @@ for (const file of files) {
     const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
     found.push({ file, line: line + 1, name, what: `declares ${name}, which the kit exports` });
   }
+  for (const { line } of values.has('Notice') ? drawnBoxes(source) : []) {
+    found.push({ file, line, name: 'Notice', what: 'draws a message box of its own, which is Notice in the kit' });
+  }
 }
 
 const copies = found.filter(
@@ -134,6 +144,7 @@ if (copies.length > 0 || broken.length > 0) {
         'A copy misses every fix the kit ships after the day it was made. Three ways out:',
         `  1. use the kit's export: import it from '${KIT}' and delete the copy;`,
         '  2. rename the product\'s own thing, if it is not the kit\'s component;',
+        '     (a message box: docs/rules/messages.md says which message takes which form);',
         '  3. add a dated exception to package.json, at most 31 days ahead:',
         '     "wavingui": { "localCopies": [{ "name": "Row", "file": "src/settings.tsx",',
         '       "reason": "why the kit\'s Row does not fit yet", "until": "YYYY-MM-DD" }] }',
@@ -163,6 +174,26 @@ function kitImports(source) {
     for (const element of bindings.elements) names.add((element.propertyName ?? element.name).text);
   }
   return names;
+}
+
+/** Elements that draw a message box with classes: ground, corners and padding together. */
+function drawnBoxes(source) {
+  const boxes = [];
+  const visit = (node) => {
+    if (ts.isJsxElement(node) && ['div', 'p', 'section', 'aside'].includes(node.openingElement.tagName.getText(source))) {
+      const attribute = node.openingElement.attributes.properties.find(
+        (a) => ts.isJsxAttribute(a) && a.name.getText(source) === 'className',
+      );
+      const classes = attribute?.initializer?.getText(source).split(/[\s"'`{}$()?]+/) ?? [];
+      const has = (pattern) => classes.some((name) => pattern.test(name));
+      if (has(/^bg-(accent|success|warning|danger)-wash$/) && has(/^rounded-(field|card|bubble|md|lg|xl|\[)/) && has(/^p[xy]?-/)) {
+        boxes.push({ line: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 });
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return boxes;
 }
 
 /** Names declared at the top of a file: functions, classes and variables. */

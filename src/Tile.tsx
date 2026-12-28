@@ -95,12 +95,12 @@ export function Tile({ href, title, icon, description, lines, meta, layout = 'ti
         {href ? (
           <Link
             href={href}
-            className={`block truncate text-[15px] font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${titleColour}`}
+            className={`block truncate text-base font-semibold outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] ${titleColour}`}
           >
             {title}
           </Link>
         ) : (
-          <span className={`block truncate text-[15px] font-semibold ${titleColour}`}>{title}</span>
+          <span className={`block truncate text-base font-semibold ${titleColour}`}>{title}</span>
         )}
         {lines && lines.length > 0 ? (
           <p className={`mt-0.5 text-sm ${colour}`}>
@@ -144,7 +144,7 @@ export function KindTile({ label, children }: KindTileProps) {
       <span
         role="img"
         aria-label={label}
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-field bg-accent-wash text-[11px] font-bold leading-none text-accent"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-field bg-accent-wash text-xs font-bold leading-none text-accent"
       >
         {children}
       </span>

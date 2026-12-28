@@ -48,7 +48,7 @@ interface FileListProps {
   readonly empty: ReactNode;
 }
 
-const STATE = 'px-4 py-10 text-center text-[13px] text-muted';
+const STATE = 'px-4 py-10 text-center text-sm text-muted';
 const AREA = {
   icon: '[grid-area:icon] @2xl:[grid-area:auto]',
   name: '[grid-area:name] @2xl:[grid-area:auto]',
@@ -98,7 +98,7 @@ export function FileList({ label, entries, loading = false, error, empty }: File
           return (
             <li
               key={entry.key}
-              className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-4 py-3 text-[13px] [grid-template-areas:'icon_name'_'._meta'_'._actions'] @2xl:col-span-full @2xl:grid-cols-subgrid @2xl:items-center @2xl:[grid-template-areas:none]"
+              className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-4 py-3 text-sm [grid-template-areas:'icon_name'_'._meta'_'._actions'] @2xl:col-span-full @2xl:grid-cols-subgrid @2xl:items-center @2xl:[grid-template-areas:none]"
             >
               <span className={AREA.icon}>
                 <KindTile label={entry.kind === 'folder' ? labels.folder : labels.file}>

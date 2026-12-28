@@ -53,6 +53,8 @@ interface ToastHandle {
  */
 export declare function softBreaks(text: string): ReactNode;
 /**
+ * Which message goes where: `docs/rules/messages.md`.
+ *
  * The toast itself, without the machinery that schedules it. Exported so the
  * gallery can render both of its states side by side: a component whose only
  * appearance is behind a click is a component nobody reviews.

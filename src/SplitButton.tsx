@@ -100,7 +100,7 @@ export function SplitButton({
         disabled={disabled}
         onClick={onClick}
         aria-label={label}
-        className={`${HALF} gap-2 whitespace-nowrap px-3 text-[13px] font-semibold`}
+        className={`${HALF} gap-2 whitespace-nowrap px-3 text-sm font-semibold`}
       >
         {icon}
         {/* `hidden` removes the word as a flex item, so the gap beside it goes
@@ -135,7 +135,7 @@ export function SplitButton({
           {/* The menu says what it sets. The wide half beside it is one value of
               the same field, and a menu that opens onto a bare list of statuses
               leaves the reader to infer that. */}
-          <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-wide text-subtle">
+          <p className="px-2.5 pb-1 pt-1.5 text-xs font-medium uppercase tracking-wide text-subtle">
             {menuLabel}
           </p>
           {options.map((option) => (
@@ -167,7 +167,7 @@ export function SplitButton({
               <span className="flex min-w-0 flex-col items-start">
                 <span className="truncate">{option.label}</span>
                 {option.description && (
-                  <span className="text-[11px] font-normal leading-tight text-subtle">
+                  <span className="text-xs font-normal leading-tight text-subtle">
                     {option.description}
                   </span>
                 )}

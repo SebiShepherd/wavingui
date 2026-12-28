@@ -27,12 +27,12 @@ export function AuthShell({ mark, wordmark, foot, children }: AuthShellProps) {
       <div className="pop-in w-full max-w-[400px]">
         <div className="mb-7 flex flex-col items-center gap-3">
           <BrandMark mark={mark} size="lg" />
-          <span className="text-[22px] font-semibold tracking-[0.25em] text-fg">{wordmark}</span>
+          <span className="text-2xl font-semibold tracking-[0.25em] text-fg">{wordmark}</span>
         </div>
 
         {children}
 
-        <p className="mt-6 text-center text-xs text-subtle">{foot}</p>
+        <p className="mt-6 text-center text-sm text-subtle">{foot}</p>
       </div>
     </div>
   );

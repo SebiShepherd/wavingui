@@ -10,7 +10,7 @@ const SIZE: Record<AvatarSize, string> = {
   // size rather than a class a caller passes in, because two utilities setting
   // the same property are decided by the order Tailwind emitted them, not by
   // the order the caller wrote them - and the caller silently loses.
-  xs: 'h-5 w-5 text-[10px]',
+  xs: 'h-5 w-5 text-xs',
   sm: 'h-7 w-7 text-xs',
   md: 'h-8 w-8 text-xs',
   lg: 'h-10 w-10 text-sm',
