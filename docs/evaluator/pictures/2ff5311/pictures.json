@@ -1,0 +1,174 @@
+{
+  "head": "2ff5311",
+  "base": "e2d86f1604f65363c9fcbea555c229972ce57c85",
+  "run": "my7vr7cr",
+  "pairs": true,
+  "states": [],
+  "beyond": [],
+  "examples": {
+    "compared": 204,
+    "first": false,
+    "undrawn": null,
+    "shown": [
+      {
+        "example": "copy-buttons",
+        "view": "wide-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-copied",
+        "view": "wide-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-copied-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-refused",
+        "view": "wide-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-refused-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons",
+        "view": "wide-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-wide-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-copied",
+        "view": "wide-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-copied-wide-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-refused",
+        "view": "wide-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-refused-wide-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons",
+        "view": "narrow-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-narrow-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-copied",
+        "view": "narrow-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-copied-narrow-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-refused",
+        "view": "narrow-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-refused-narrow-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons",
+        "view": "narrow-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-narrow-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-copied",
+        "view": "narrow-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-copied-narrow-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "copy-buttons-refused",
+        "view": "narrow-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-copy-buttons-refused-narrow-dark-after.png"
+        },
+        "equal": []
+      }
+    ],
+    "beyond": [],
+    "unsteady": [
+      {
+        "example": "tooltip-open"
+      }
+    ],
+    "gone": [],
+    "gaps": [
+      {
+        "file": "src/CopyButton.tsx",
+        "from": 26,
+        "to": 26,
+        "why": "did not run"
+      },
+      {
+        "file": "src/CopyButton.tsx",
+        "from": 36,
+        "to": 36,
+        "why": "did not run"
+      },
+      {
+        "file": "src/Prose.tsx",
+        "from": 28,
+        "to": 28,
+        "why": "did not run"
+      },
+      {
+        "file": "src/Prose.tsx",
+        "from": 30,
+        "to": 30,
+        "why": "did not run"
+      },
+      {
+        "file": "src/Prose.tsx",
+        "from": 37,
+        "to": 37,
+        "why": "did not run"
+      }
+    ]
+  }
+}

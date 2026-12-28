@@ -10,7 +10,7 @@ describe('Prose', () => {
     expect(screen.getByRole('heading', { name: 'Prüfen' })).toBeTruthy();
     expect(screen.getByRole('table')).toBeTruthy();
     const button = screen.getByRole('button', { name: 'Copy code' });
-    expect(button.parentElement?.querySelector('pre')?.getAttribute('tabindex')).toBe('0');
+    expect(button.closest('.prose-code')?.querySelector('pre')?.getAttribute('tabindex')).toBe('0');
   });
 
   it('copies the block without its last newline and announces it', async () => {

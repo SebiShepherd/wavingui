@@ -10,6 +10,7 @@ export * from './Button';
 export * from './Card';
 export * from './Checkbox';
 export * from './ConfirmDialog';
+export * from './CopyButton';
 export * from './Dialog';
 export * from './FileList';
 export * from './FloatingBar';

@@ -29,7 +29,7 @@ export interface Labels {
     /** Who the menu acts on, when there is neither a name nor an address. */
     readonly signedIn: string;
     readonly signOut: string;
-    /** The copy button on a code block in `Prose`, and what it announces. */
+    /** The copy button on a code block in `Prose`; what every copy button says when it worked or the browser refused. */
     readonly copyCode: string;
     readonly copied: string;
     readonly notCopied: string;
