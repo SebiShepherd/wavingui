@@ -10,7 +10,8 @@ Each section is photographed at both, in the light theme
 (`e2e/states.spec.ts`), and a pull request shows the changed ones before and
 after.
 
-- **390x844**: a phone; the sponsor reads pull requests on one
+- **390x844**: a phone, with touch and no hover, because some states show only
+  there; the sponsor reads pull requests on one
 - **1280x720**: the desktop the component sheet is approved at
 
 GitLab asks authors for "Before and After screenshots (or videos) of your

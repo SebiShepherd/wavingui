@@ -45,11 +45,12 @@ test('every section of the gallery is a named state, in every block', async ({ p
   }
 });
 
-test.describe('states @visual', () => {
-  for (const { state, title, block } of states) {
-    for (const [size, [width, height]] of Object.entries(SIZES)) {
+for (const [size, [width, height]] of Object.entries(SIZES)) {
+  test.describe(`states @visual, ${size}`, () => {
+    // A phone has no hover, and some states show only there: a list in selection mode.
+    test.use({ viewport: { width, height }, hasTouch: size === 'narrow', isMobile: size === 'narrow' });
+    for (const { state, title, block } of states) {
       test(`${state}, ${size}`, async ({ page }) => {
-        await page.setViewportSize({ width, height });
         await openGallery(page);
         await withoutRealHosts(page);
         const section = page
@@ -60,5 +61,5 @@ test.describe('states @visual', () => {
         await expect(shot).toHaveScreenshot(`${state}-${size}.png`, { animations: 'disabled' });
       });
     }
-  }
-});
+  });
+}

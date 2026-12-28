@@ -36,7 +36,7 @@ export default {
   ],
 
   /** The commit the framework's gates were adopted at; history before it is not judged. */
-  adoptedAt: 'f9de5a15620a78855fa9d1bf75d289d1eb5ba7c9',
+  adoptedAt: 'a1eccffee9323d198f504eb4549a3a78dff9e515',
 
   normative: [/^gates\//, /^tools\//, /^docs\/rules\//, /^kagami\.config\.mjs$/],
 
