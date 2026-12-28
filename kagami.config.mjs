@@ -92,7 +92,7 @@ export default {
           file: 'src/Button.tsx',
           from: "const DISABLED_FILL = 'disabled:bg-border';",
           to: "const DISABLED_FILL = 'disabled:bg-accent-wash';",
-          shows: ['buttons', 'dialog-open-typing'],
+          shows: ['buttons', 'pager'],
         },
         {
           kind: 'dark colour',
