@@ -2,11 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import json from './states.json' with { type: 'json' };
 
 /**
- * One narrow and one wide baseline per section of the gallery. A pull request
- * shows the changed ones before and after (`visual.pairs` in
- * kagami.config.mjs), and the whole gallery is 19000px tall: on a phone nobody
- * finds the change in that. `states.json` names the sections for both files: by
- * title, or by title and block where a section is too long for one picture.
+ * `states.json` names the sections of the gallery, by title, or by title and
+ * block where a section is too long for one picture. `draw-examples.mjs`
+ * photographs each of them before and after a change.
  */
 const states = Object.entries(json as unknown as Record<string, string | [string, number]>).map(
   ([state, at]) => ({ state, title: typeof at === 'string' ? at : at[0], block: typeof at === 'string' ? null : at[1] }),
@@ -35,19 +33,18 @@ test('every section of the gallery is a named state, in every block', async ({ p
   }
 });
 
+/**
+ * The one state with a committed baseline. Naming it in `visual.pairs` is what
+ * makes CI refuse a changed component without pictures: from the examples alone
+ * kagami says so and lets it pass while `visual.examples.refuse` is not set.
+ */
 for (const [size, [width, height]] of Object.entries(SIZES)) {
-  test.describe(`states @visual, ${size}`, () => {
-    // A phone has no hover, and some states show only there: a list in selection mode.
+  test.describe(`baseline @visual, ${size}`, () => {
     test.use({ viewport: { width, height }, hasTouch: size === 'narrow', isMobile: size === 'narrow' });
-    for (const { state, title, block } of states) {
-      test(`${state}, ${size}`, async ({ page }) => {
-        await openGallery(page);
-        const section = page
-          .locator(SECTIONS)
-          .filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${title}$`) }) });
-        const shot = block === null ? section : section.locator('> *').nth(block);
-        await expect(shot).toHaveScreenshot(`${state}-${size}.png`, { animations: 'disabled' });
-      });
-    }
+    test(`shell, ${size}`, async ({ page }) => {
+      await openGallery(page);
+      const shell = page.locator(SECTIONS).filter({ has: page.locator(TITLE, { hasText: /^Shell$/ }) });
+      await expect(shell).toHaveScreenshot(`shell-${size}.png`, { animations: 'disabled' });
+    });
   });
 }

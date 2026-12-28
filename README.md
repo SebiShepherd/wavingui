@@ -11,7 +11,7 @@ npm ci
 npm run check      # typecheck, build, unit specs, gates
 npm run gallery    # the gallery, at http://localhost:4310
 npm run e2e        # the built gallery under the runtime CSP, with state checks
-npm run baselines  # re-render the visual baselines; this is how a change is approved
+npm run baselines  # re-render the one committed baseline; every other picture is drawn by a run (CLAUDE.md)
 ```
 
 ## Using it in a product
@@ -117,7 +117,7 @@ by a version bump.
 | `dist/` | the build of `src/`, committed so a git install needs no compile; `gates/check-dist.mjs` keeps it exact |
 | `theme-init.js` | the pre-paint theme script |
 | `gallery/` | every component in every state, no network |
-| `e2e/` | the gallery checks and the visual baselines |
+| `e2e/` | the gallery checks, and what photographs every component before and after a change |
 | `docs/design/surfaces/`, `kagami.config.mjs`, `CLAUDE.md` | the change process: what CI asks of a change, and how its pictures are made |
 | `gates/` | the theme against the brand's floors, the palette reset, dist/ against a fresh build |
 | `tools/check-ui-text.mjs` | the UI-text rule, shipped for products to run |

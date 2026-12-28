@@ -63,9 +63,8 @@ viewport it is photographed at.
 
 ## Frames
 
-- **1280x720** - the desktop the component sheet is approved at (`gallery`
-  baseline); the sheet exists to compare components in one frame, not to be
-  responsive
+- **1280x720**: the desktop the component sheet is approved at; the sheet
+  exists to compare components in one frame, not to be responsive
 - This kit photographs each section at a phone's width as well, so that a pull
   request can show it: `docs/design/surfaces/gallery.md`
 
