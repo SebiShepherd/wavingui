@@ -143,3 +143,5 @@ and checked against a fresh build, so the tag is the release.
 Code: Apache-2.0 (`LICENSE`). Fonts: SIL Open Font License 1.1, licences beside
 the files in `css/fonts/`. The WavingEye mark is not part of this repository;
 products pass it in from wavingbrand, under wavingbrand's terms.
+
+A probe — this line is removed again.
