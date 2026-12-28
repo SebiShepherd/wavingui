@@ -118,6 +118,7 @@ by a version bump.
 | `theme-init.js` | the pre-paint theme script |
 | `gallery/` | every component in every state, no network |
 | `e2e/` | the gallery checks and the visual baselines |
+| `docs/design/surfaces/`, `kagami.config.mjs`, `CLAUDE.md` | the change process: what CI asks of a change, and how its pictures are made |
 | `gates/` | the theme against the brand's floors, the palette reset, dist/ against a fresh build |
 | `tools/check-ui-text.mjs` | the UI-text rule, shipped for products to run |
 | `tools/check-kit-copies.mjs` | the copy check, shipped for products to run |

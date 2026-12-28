@@ -1,3 +1,5 @@
+import states from './e2e/states.json' with { type: 'json' };
+
 /**
  * This repository, as kagami sees it.
  *
@@ -8,34 +10,69 @@
  * the kit are where people walk.
  */
 export default {
-  surfaces: [[/^gallery\//, 'gallery']],
+  /**
+   * The components and the styles are the gallery: it draws nothing else, and
+   * nothing else here draws them. A file on no surface asks for no pictures, so
+   * `shared` or `tokensOnly` would let a changed component or colour pass
+   * without them.
+   */
+  surfaces: [[/^(gallery|src|css)\/|^theme-init\.js$/, 'gallery']],
 
-  /** Everything the gallery renders. A change here can move any of it. */
-  shared: [/^src\//, /^css\//, /^theme-init\.js$/, /^package(-lock)?\.json$/],
-
-  /** Appearance without structure. */
-  tokensOnly: [/^css\/wavingui\.css$/],
+  /** What can move any of it without being a file of it. */
+  shared: [/^package\.json$/],
 
   ignored: [
-    /^docs\//,
     /^skills\//,
-    /^\.github\//,
-    /\.md$/,
-    /\.spec\.tsx?$/,
     /^e2e\//,
     /^gates\//,
     /^tools\//,
     /^dist\//,
-    /^kagami\.config\.mjs$/,
+    /^(playwright|vitest)\.config\.ts$/,
+    /^tsconfig(\.build)?\.json$/,
+    /^\.npmrc$/,
+    /^LICENSE$/,
+    // The Renovate preset the products extend.
+    /^default\.json$/,
   ],
+
+  /** The commit the framework's gates were adopted at; history before it is not judged. */
+  adoptedAt: 'a1eccffee9323d198f504eb4549a3a78dff9e515',
 
   normative: [/^gates\//, /^tools\//, /^docs\/rules\//, /^kagami\.config\.mjs$/],
 
+  /** Where the sources of a rule are written down. */
+  references: ['docs/research', 'docs/specs'],
+
   visual: {
     command: ['npx', 'playwright', 'test', '--grep', '@visual'],
-    baselinesDir: 'e2e/gallery.spec.ts-snapshots',
+    resultsDir: 'test-results',
+    baselinesDir: 'e2e/states.spec.ts-snapshots',
+    // What Playwright 1.64 prints when it compared: kagami's own patterns are
+    // from an older one, and would file a deviation as a run that broke.
+    comparedPatterns: [/of all image pixels\) are different/, /Expected an image \d+px by/, /snapshot doesn't exist/i],
     updateHint: 'npm run baselines, and commit the result in the same change',
+    frames: [
+      [390, 844],
+      [1280, 720],
+    ],
+    pairs: Object.keys(states).map((state) => ({
+      surface: 'gallery',
+      state,
+      narrow: `${state}-narrow-chromium-linux.png`,
+      wide: `${state}-wide-chromium-linux.png`,
+    })),
   },
 
-  catalogueRoots: [],
+  /** Nobody walks the gallery: a run compares and photographs it (CLAUDE.md). */
+  unwalked: {
+    gallery: 'A page of samples: nobody has a task on it. People walk the products that use the kit.',
+  },
+  catalogueRoots: ['.'],
+  preflight: [],
+  product: {
+    description: 'the gallery of a component library: every component in every state, on one page',
+    signInPath: null,
+  },
+  api: { signIn: null, session: null },
+  graph: { command: null },
 };

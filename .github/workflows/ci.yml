@@ -36,3 +36,31 @@ jobs:
       # Visual baselines stay opt-in (RUN_VISUAL=1): they were rendered on one
       # machine and another machine's rasteriser would only add noise.
       - run: npm run e2e
+
+  # The framework's rules, at the version .github/kagami-version names. On
+  # GitHub's runner and never on ours, because self-hosted runners "should
+  # almost never be used for public repositories":
+  # https://docs.github.com/en/actions/reference/security/secure-use
+  framework:
+    name: framework gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - id: kagami
+        uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - if: steps.kagami.outputs.available == 'true'
+        env:
+          BASE_REF: origin/main
+          GH_TOKEN: ${{ github.token }}
+        run: node "$RUNNER_TEMP/kagami/tools/gates.mjs"

@@ -2,3 +2,4 @@ node_modules
 gallery/dist
 test-results
 playwright-report
+evaluator-runs
