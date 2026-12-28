@@ -396,17 +396,17 @@ export function Gallery() {
       >
         <div className="space-y-4">
           <dl className="space-y-1 text-sm">
-            {COPIES.map(({ name, value, result }) => (
+            {COPIES.map(({ name, value }) => (
               <div key={name} className="flex items-start gap-0.5">
                 <dt className="w-20 shrink-0 py-2 text-muted">{name}</dt>
-                <CopyButton value={value} label={`Copy ${name.toLowerCase()}`} result={result} />
+                <CopyButton value={value} label={`Copy ${name.toLowerCase()}`} />
                 <dd className="line-clamp-2 min-w-0 pt-2 font-mono text-fg [overflow-wrap:anywhere]">{value}</dd>
               </div>
             ))}
           </dl>
           <div className="max-w-[358px] space-y-2">
-            {COPIES.map(({ name, value, result }) => (
-              <CopyField key={name} name={name} value={value} label={`Copy ${name.toLowerCase()}`} result={result} />
+            {COPIES.map(({ name, value }) => (
+              <CopyField key={name} name={name} value={value} label={`Copy ${name.toLowerCase()}`} />
             ))}
           </div>
         </div>
@@ -1318,11 +1318,10 @@ const GERMAN_PAGER = {
   older: 'Ältere',
 };
 
-/** Invented values: a short one, a long one that is cut, and the two results held still. */
-const COPIES: readonly { readonly name: string; readonly value: string; readonly result?: 'copied' | 'failed' }[] = [
+/** Invented values: a short one, an address, and a long one that is cut on the screen. */
+const COPIES = [
   { name: 'Host', value: '@' },
-  { name: 'Value', value: '203.0.113.10', result: 'copied' },
-  { name: 'Mail server', value: 'mail.harbour.example', result: 'failed' },
+  { name: 'Value', value: '203.0.113.10' },
   { name: 'Key', value: `v=DKIM1; k=rsa; p=${'SampleKeyNotReal'.repeat(14)}` },
 ];
 

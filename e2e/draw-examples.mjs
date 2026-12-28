@@ -19,9 +19,21 @@ import states from './states.json' with { type: 'json' };
 
 const press = (name, nth = 0) => (page) => page.getByRole('button', { name }).nth(nth).click();
 
+/** Presses both kinds of copy button, with a clipboard that takes the value or refuses it. What they answer stands for two seconds; here it stays. */
+const copy = (works) => async (page) => {
+  await page.evaluate((ok) => {
+    globalThis.setTimeout = () => 0;
+    navigator.clipboard.writeText = () => (ok ? Promise.resolve() : Promise.reject(new Error('refused')));
+  }, works);
+  await press('Copy value')(page);
+  await press('Copy key', 1)(page);
+};
+
 /** Section, and what is done in it before the picture of the whole window. */
 const OPENED = {
   'confirm-dialog-open': ['Confirm dialog', press('Delete limit')],
+  'copy-buttons-copied': ['Copy buttons', copy(true)],
+  'copy-buttons-refused': ['Copy buttons', copy(false)],
   'dialog-open': ['Dialog', press('Lock for a while')],
   'dialog-open-long': ['Dialog', press('Show every step')],
   'dialog-open-typing': ['Dialog', press('Type to confirm')],

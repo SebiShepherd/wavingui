@@ -14,7 +14,7 @@ import { useLabels } from './labels';
  */
 const SHOWN_MS = 2000;
 /** What came of the last press, for as long as it shows, and the words for it. */
-function useCopy(value, held) {
+function useCopy(value) {
     const labels = useLabels();
     const [result, setResult] = useState(null);
     const [said, setSaid] = useState('');
@@ -31,11 +31,10 @@ function useCopy(value, held) {
         // Emptied first, so a second copy is announced again.
         requestAnimationFrame(() => setSaid(word[next]));
     };
-    const shown = held ?? result;
     return {
         copy: () => void copy(),
-        word: shown && word[shown],
-        glyph: shown === 'copied' ? (_jsx(Check, { className: "h-4 w-4 shrink-0 text-success", "aria-hidden": true })) : shown === 'failed' ? (_jsx(X, { className: "h-4 w-4 shrink-0 text-danger", "aria-hidden": true })) : (_jsx(Copy, { className: "h-4 w-4 shrink-0", "aria-hidden": true })),
+        word: result && word[result],
+        glyph: result === 'copied' ? (_jsx(Check, { className: "h-4 w-4 shrink-0 text-success", "aria-hidden": true })) : result === 'failed' ? (_jsx(X, { className: "h-4 w-4 shrink-0 text-danger", "aria-hidden": true })) : (_jsx(Copy, { className: "h-4 w-4 shrink-0", "aria-hidden": true })),
         announcement: (_jsx("span", { role: "status", "aria-live": "polite", className: "sr-only", children: said })),
     };
 }
@@ -44,16 +43,16 @@ function useCopy(value, held) {
  * at the same place in every row; behind values of different length the buttons
  * of a column jump (spec 0010).
  */
-export function CopyButton({ value, label, className, result }) {
-    const { copy, word, glyph, announcement } = useCopy(value, result);
+export function CopyButton({ value, label, className }) {
+    const { copy, word, glyph, announcement } = useCopy(value);
     return (_jsxs(_Fragment, { children: [_jsx(IconButton, { label: word || label, className: className, onClick: copy, children: glyph }), announcement] }));
 }
 /**
  * A named value as one button, as wide as its place: for a phone, where the whole
  * field is the target. Three lines at most; the press copies all of it.
  */
-export function CopyField({ name, value, label, className = '', result }) {
-    const { copy, word, glyph, announcement } = useCopy(value, result);
+export function CopyField({ name, value, label, className = '' }) {
+    const { copy, word, glyph, announcement } = useCopy(value);
     const id = useId();
     return (_jsxs(_Fragment, { children: [_jsxs("button", { type: "button", "aria-label": word || label, "aria-describedby": id, onClick: copy, className: `flex min-h-11 w-full items-center gap-3 rounded-field bg-surface-raised px-3 py-2 text-left text-muted transition-press hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`, children: [_jsxs("span", { className: "min-w-0 flex-1", children: [_jsx("span", { className: "block text-sm text-muted", children: name }), _jsx("span", { id: id, className: "line-clamp-3 font-mono text-sm text-fg [overflow-wrap:anywhere]", children: value })] }), glyph] }), announcement] }));
 }

@@ -18,7 +18,7 @@ const SHOWN_MS = 2000;
 type Result = 'copied' | 'failed';
 
 /** What came of the last press, for as long as it shows, and the words for it. */
-function useCopy(value: string, held?: Result) {
+function useCopy(value: string) {
   const labels = useLabels();
   const [result, setResult] = useState<Result | null>(null);
   const [said, setSaid] = useState('');
@@ -40,14 +40,13 @@ function useCopy(value: string, held?: Result) {
     requestAnimationFrame(() => setSaid(word[next]));
   };
 
-  const shown = held ?? result;
   return {
     copy: () => void copy(),
-    word: shown && word[shown],
+    word: result && word[result],
     glyph:
-      shown === 'copied' ? (
+      result === 'copied' ? (
         <Check className="h-4 w-4 shrink-0 text-success" aria-hidden />
-      ) : shown === 'failed' ? (
+      ) : result === 'failed' ? (
         <X className="h-4 w-4 shrink-0 text-danger" aria-hidden />
       ) : (
         <Copy className="h-4 w-4 shrink-0" aria-hidden />
@@ -66,8 +65,6 @@ interface CopyProps {
   /** What the button does, with the thing it copies: "Copy the name". */
   readonly label: string;
   readonly className?: string;
-  /** Holds a result still, for a gallery or a picture. */
-  readonly result?: Result;
 }
 
 /**
@@ -75,8 +72,8 @@ interface CopyProps {
  * at the same place in every row; behind values of different length the buttons
  * of a column jump (spec 0010).
  */
-export function CopyButton({ value, label, className, result }: CopyProps) {
-  const { copy, word, glyph, announcement } = useCopy(value, result);
+export function CopyButton({ value, label, className }: CopyProps) {
+  const { copy, word, glyph, announcement } = useCopy(value);
   return (
     <>
       <IconButton label={word || label} className={className} onClick={copy}>
@@ -91,8 +88,8 @@ export function CopyButton({ value, label, className, result }: CopyProps) {
  * A named value as one button, as wide as its place: for a phone, where the whole
  * field is the target. Three lines at most; the press copies all of it.
  */
-export function CopyField({ name, value, label, className = '', result }: CopyProps & { /** The word above the value: "Name". */ readonly name: string }) {
-  const { copy, word, glyph, announcement } = useCopy(value, result);
+export function CopyField({ name, value, label, className = '' }: CopyProps & { /** The word above the value: "Name". */ readonly name: string }) {
+  const { copy, word, glyph, announcement } = useCopy(value);
   const id = useId();
   return (
     <>
