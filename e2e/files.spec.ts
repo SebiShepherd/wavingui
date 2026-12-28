@@ -8,10 +8,10 @@ async function open(page: Page, width: number, theme: 'light' | 'dark') {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Files', exact: true })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await page.getByRole('list', { name: 'Files in lab.wavingeye.com' }).scrollIntoViewIfNeeded();
+  await page.getByRole('list', { name: 'Files in lab.sunny.example' }).scrollIntoViewIfNeeded();
 }
 
-const LONGEST = /^png-transparent-red-map-pin/;
+const LONGEST = /^our-wheelbarrow-old-tin-pot/;
 
 for (const theme of ['light', 'dark'] as const) {
   for (const width of [390, 1024, 1280] as const) {
@@ -20,7 +20,7 @@ for (const theme of ['light', 'dark'] as const) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth), 'the page scrolls sideways').toBe(width);
 
       const list = page.getByRole('list', {
-        name: 'Files in lab.wavingeye.com',
+        name: 'Files in lab.sunny.example',
       });
       const rows = list.getByRole('listitem');
       expect(await rows.count()).toBe(7);
@@ -59,7 +59,7 @@ for (const theme of ['light', 'dark'] as const) {
         expect(new Set(parts.map((p) => Math.round(p.date.left))).size).toBe(1);
       }
 
-      // The longest real name breaks only after a dot or a hyphen, never mid word.
+      // The longest name breaks only after a dot or a hyphen, never mid word.
       const longest = list.getByRole('listitem').filter({ hasText: LONGEST }).locator('span.font-medium');
       const lines = await longest.evaluate((el) => {
         const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -87,7 +87,7 @@ for (const theme of ['light', 'dark'] as const) {
         name: 'Path, deep',
         exact: true,
       });
-      await expect(nav.locator('[aria-current="page"]')).toHaveText('HttpClient');
+      await expect(nav.locator('[aria-current="page"]')).toHaveText('FinalDraft');
       const links = nav.getByRole('link');
       if (width === 390) {
         // Folded: the site, the ellipsis, the parent, the current folder.
@@ -112,7 +112,7 @@ for (const theme of ['light', 'dark'] as const) {
 for (const width of [358, 700, 1000] as const) {
   test(`the kind tile stands 12px before the name in a list ${width}px wide`, async ({ page }) => {
     await open(page, 1280, 'light');
-    const list = page.getByRole('list', { name: 'Files in lab.wavingeye.com' });
+    const list = page.getByRole('list', { name: 'Files in lab.sunny.example' });
     const rows = await list.evaluate((ul, px) => {
       ul.parentElement!.style.width = `${px}px`;
       return [...ul.children].map((li) => {
@@ -154,16 +154,16 @@ test('the upload button is reached by keyboard, opens the picker, keeps focus an
 
 test('files dropped on the list arrive; the frame shows only while they are over it', async ({ page }) => {
   await open(page, 1280, 'dark');
-  const list = page.getByRole('list', { name: 'Files in lab.wavingeye.com' });
+  const list = page.getByRole('list', { name: 'Files in lab.sunny.example' });
   const data = await page.evaluateHandle(() => {
     const dt = new DataTransfer();
     dt.items.add(new File(['x'], 'logo.svg', { type: 'image/svg+xml' }));
     return dt;
   });
   await list.dispatchEvent('dragenter', { dataTransfer: data });
-  await expect(page.getByText('Drop to upload to lab.wavingeye.com')).toBeVisible();
+  await expect(page.getByText('Drop to upload to lab.sunny.example')).toBeVisible();
   await list.dispatchEvent('drop', { dataTransfer: data });
-  await expect(page.getByText('Drop to upload to lab.wavingeye.com')).toBeHidden();
+  await expect(page.getByText('Drop to upload to lab.sunny.example')).toBeHidden();
   await expect(page.getByRole('list', { name: 'Dropped' })).toContainText('logo.svg');
 });
 

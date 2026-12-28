@@ -13,9 +13,8 @@ import {
 } from '../src';
 
 /**
- * The parts of a file manager (spec 0001, v0.9.0), with the longest names and
- * the deepest path found on the server on 2026-12-20, so the edge cases are
- * real ones.
+ * The parts of a file manager (spec 0001, v0.9.0), with long names and a deep
+ * path, so the edge cases show. All of them are invented.
  */
 const ICON = 'h-[18px] w-[18px]';
 
@@ -50,7 +49,7 @@ function EntryActions({
 }
 
 const LONGEST =
-  'png-transparent-red-map-pin-art-gps-navigation-systems-computer-icons-icon-design-places-miscellaneous-angle-image-file-formats-thumbnail.png';
+  'our-wheelbarrow-old-tin-pot-and-new-vegetables-baskets-sunshine-beans-bean-flower-sheets-international-april-march-plan-summary-catalogue.png';
 
 const RAW: readonly (Pick<FileEntry, 'name' | 'kind' | 'size' | 'modified'> & {
   readonly text?: boolean;
@@ -72,7 +71,7 @@ const RAW: readonly (Pick<FileEntry, 'name' | 'kind' | 'size' | 'modified'> & {
     text: true,
   },
   {
-    name: 'antonio-vivaldi-der-sommer-sommerkonzert-2009-vogelperspektive-4-1080x675.jpg.webp',
+    name: 'evening-concert-the-garden-neighbourhood-2020-photographically-4-1080x675.jpg.webp',
     kind: 'file',
     size: '212 KB',
     modified: '2026-11-30 08:01',
@@ -112,29 +111,29 @@ const MANY = Array.from({ length: 60 }, (_, i) =>
 );
 
 const SHORT_TRAIL = [
-  { label: 'lab.wavingeye.com', href: '?path=' },
+  { label: 'lab.sunny.example', href: '?path=' },
   { label: 'img', href: '?path=img' },
 ];
 
-/** The deepest folder under /srv/www on 2026-12-20, 15 levels below the site. */
+/** A folder 16 levels below its site. */
 const DEEP_TRAIL = [
-  'gymp.wavingeye.com',
-  'wp-content',
-  'plugins',
-  'wp-webhooks',
-  'core',
-  'includes',
-  'integrations',
-  'woocommerce',
-  'misc',
-  'rest-api',
-  'vendor',
-  'automattic',
-  'woocommerce',
-  'tests',
-  'WooCommerce',
-  'Tests',
-  'HttpClient',
+  'shop.sunny.example',
+  'my-archive',
+  'gardens',
+  'spring-work',
+  'beds',
+  'planting',
+  'measurements',
+  'greenhouses',
+  'soil',
+  'by-month',
+  'summer',
+  'vegetables',
+  'greenhouses',
+  'notes',
+  'Greenhouses',
+  'Notes',
+  'FinalDraft',
 ].map((label, i, all) => ({
   label,
   href: `?path=${all.slice(1, i + 1).join('/')}`,
@@ -157,11 +156,11 @@ const UPLOADS: UploadItem[] = [
   },
   {
     key: 'e',
-    name: 'antonio-vivaldi-der-sommer-sommerkonzert-2009-vogelperspektive-4-1080x675.jpg.webp',
+    name: 'evening-concert-the-garden-neighbourhood-2020-photographically-4-1080x675.jpg.webp',
     state: 'error',
     error: 'The connection dropped. Try again.',
     action: (
-      <IconButton label="Retry antonio-vivaldi-der-sommer-sommerkonzert-2009-vogelperspektive-4-1080x675.jpg.webp">
+      <IconButton label="Retry evening-concert-the-garden-neighbourhood-2020-photographically-4-1080x675.jpg.webp">
         <RotateCw className={ICON} aria-hidden />
       </IconButton>
     ),
@@ -185,7 +184,7 @@ export function FilesSample() {
     <>
       <div className="space-y-2">
         <p className="max-w-read text-sm text-subtle">
-          Breadcrumb: a short path, and the deepest real one. Below 32rem the middle folds to an ellipsis.
+          Breadcrumb: a short path, and a deep one. Below 32rem the middle folds to an ellipsis.
         </p>
         <Breadcrumb label="Path, short" items={SHORT_TRAIL} />
         <Breadcrumb label="Path, deep" items={DEEP_TRAIL} />
@@ -212,8 +211,8 @@ export function FilesSample() {
           </UploadButton>
           <span className="text-sm text-subtle">At rest and running.</span>
         </div>
-        <FileDrop onFiles={take} hint="Drop to upload to lab.wavingeye.com">
-          <FileList label="Files in lab.wavingeye.com" entries={ENTRIES} empty="" />
+        <FileDrop onFiles={take} hint="Drop to upload to lab.sunny.example">
+          <FileList label="Files in lab.sunny.example" entries={ENTRIES} empty="" />
         </FileDrop>
         {dropped.length > 0 && <UploadList label="Dropped" items={dropped} />}
       </div>

@@ -7,7 +7,7 @@ import { FileDrop, UploadButton, UploadList } from './Upload';
 /** Spec 0001, v0.9.0: the parts WavingPanel v2 N1 needs. */
 describe('Breadcrumb', () => {
   const trail = [
-    { label: 'lab.wavingeye.com', href: '/f' },
+    { label: 'lab.sunny.example', href: '/f' },
     { label: 'assets', href: '/f?p=assets' },
     { label: 'img', href: '/f?p=assets/img' },
     { label: 'icons', href: '/f?p=assets/img/icons' },

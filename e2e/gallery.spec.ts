@@ -398,7 +398,7 @@ test.describe('a running button (spec 0001, v0.7.2)', () => {
 test('inline code in a prose table stays whole, on one line', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openGallery(page);
-  const code = page.locator('.prose td code', { hasText: '/opt/infra/backup/vps-backup.sh' });
+  const code = page.locator('.prose td code', { hasText: '/opt/store/copies/day-backup.sh' });
   await code.scrollIntoViewIfNeeded();
   const lines = await code.evaluate((el) => el.getClientRects().length);
   expect(lines, 'the path broke over lines').toBe(1);
@@ -569,14 +569,14 @@ test.describe('where a toast sits and how long it stays (spec 0001, v0.7.4)', ()
 });
 
 // The sponsor's decision of 2026-12-20 (spec 0001, "Changed in v0.8.2"): on his
-// Fairphone `automated.wavingeye.com pausiert.` ran under Undo. Beside the rail
+// Fairphone `workshops.sunny.example disabled.` ran under Undo. Beside the rail
 // at 390 the toast is 302px wide (289 at 115%, the rail and padding being rem); at the root font scaled to 115% as well, the
 // message stays left of Undo, a host breaks only before its domain, and words
 // break only at spaces or after `.`, `-` or `/`.
 test.describe('a long message beside Undo (spec 0001, v0.8.2)', () => {
   const messages = [
-    ['Show a long address', 'automated.wavingeye.com pausiert.', 'wavingeye.com'],
-    ['Show a longer address', 'chatbotview-vorschau.wavingeye.com pausiert.', 'wavingeye.com'],
+    ['Show a long address', 'workshops.sunny.example disabled.', 'sunny.example'],
+    ['Show a longer address', 'greenhouses-calendar.sunny.example disabled.', 'sunny.example'],
     ['Show a long sentence', 'Die Einstellungen wurden für alle überwachten Webseiten des Servers übernommen.', null],
   ] as const;
   for (const scale of ['100%', '115%'] as const) {

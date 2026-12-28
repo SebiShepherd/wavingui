@@ -154,8 +154,8 @@ function readTheme(): ThemeChoice {
 
 /** Long messages for the toast beside a rail, each with Undo: label, then message. */
 export const LONG_TOASTS = [
-  ['Show a long address', 'automated.wavingeye.com pausiert.'],
-  ['Show a longer address', 'chatbotview-vorschau.wavingeye.com pausiert.'],
+  ['Show a long address', 'workshops.sunny.example disabled.'],
+  ['Show a longer address', 'greenhouses-calendar.sunny.example disabled.'],
   ['Show a long sentence', 'Die Einstellungen wurden für alle überwachten Webseiten des Servers übernommen.'],
 ] as const;
 
@@ -883,7 +883,7 @@ export function Gallery() {
           </div>
           <div>
             <label htmlFor="galleryFilled" className={FIELD_LABEL}>Filled</label>
-            <input id="galleryFilled" className={FIELD_INPUT} readOnly value="elena.brooks@wavingeye.com" />
+            <input id="galleryFilled" className={FIELD_INPUT} readOnly value="elena.brooks@sunny.example" />
           </div>
           <div>
             <label htmlFor="galleryRejected" className={FIELD_LABEL}>Rejected</label>
@@ -1448,12 +1448,12 @@ const ACCOUNT_GROUPS = [
 const PROSE_SAMPLE = `<h2>Check the state</h2>
 <p>Run this on the server. A healthy answer lists one snapshot per night; the newest is from <code>03:00</code> today.</p>
 <pre><code>sudo restic -r /srv/backup snapshots --latest 3
-sudo systemctl status vps-backup.timer
+sudo systemctl status day-backup.timer
 </code></pre>
 <h3>Where it lives</h3>
 <table><thead><tr><th>What</th><th>Path</th></tr></thead><tbody>
-<tr><td>Script</td><td><code>/opt/infra/backup/vps-backup.sh</code></td></tr>
-<tr><td>Password</td><td><code>/root/.restic-password</code></td></tr>
+<tr><td>Script</td><td><code>/opt/store/copies/day-backup.sh</code></td></tr>
+<tr><td>Password</td><td><code>/root/.backup-password</code></td></tr>
 </tbody></table>
 <ul><li>Backups run nightly.</li><li>A failure sends a notification.</li></ul>
 <ol><li>Open the tunnel.</li><li>Sign in over SSH.</li></ol>`;
