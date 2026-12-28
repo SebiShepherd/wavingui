@@ -459,6 +459,29 @@ test.describe('ux shots @visual', () => {
   }
 });
 
+for (const width of [320, 390, 1280]) {
+  test(`every part of a docked bar stands inside it at ${width}px (#56)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openGallery(page);
+    const bar = page.getByRole('group', { name: 'Save Admin' }).filter({ hasText: '2 added, 1 removed' });
+    const { box, parts, lines } = await bar.evaluate((el) => {
+      const x = (e: Element) => ({ left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right });
+      const range = document.createRange();
+      range.selectNodeContents(el.lastElementChild!);
+      return {
+        box: x(el),
+        parts: [...el.children].map((child) => ({ text: child.textContent, ...x(child) })),
+        lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size,
+      };
+    });
+    for (const { text, left, right } of parts) {
+      expect(left, text ?? '').toBeGreaterThanOrEqual(box.left);
+      expect(right, text ?? '').toBeLessThanOrEqual(box.right);
+    }
+    expect(lines, 'the count').toBe(1);
+  });
+}
+
 /** Click the gallery's trigger and return the provider's toast, not the gallery's samples. */
 async function raiseToast(page: Page) {
   const trigger = page.getByRole('button', { name: 'Show one with Undo' });

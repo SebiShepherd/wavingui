@@ -118,6 +118,10 @@ overflow`. The selector is first, which is where PatternFly puts a bulk
   `responsive.spec.ts` measures both halves at 390, 1024, 1280, 1440 and 1920:
   the bar inside its column, nothing in it clipped, and the offer reachable at
   every width.
+- **A text beside the controls is a `FloatingBarNote`.** "2 added, 1 removed" is
+  a number, so it stays at every width: beside the controls behind a divider,
+  and below 400px on a line of its own under them, without the divider. Held on
+  one line in place it stood 44px outside the bar at 390px (#56).
 - **An icon-only control in a bar is a square, not a short pill.** With the word
   gone the buttons came out 24px wide against 32px tall, and the menu triggers
   beside them stayed on the 30px filter pill, so a row of six controls had three

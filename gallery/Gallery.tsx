@@ -63,7 +63,7 @@ import {
   FILTER_PILL,
   filterPill,
   FloatingBar,
-  FloatingBarDivider,
+  FloatingBarNote,
   HexColorPicker,
   IconButton,
   Kbd,
@@ -603,8 +603,7 @@ export function Gallery() {
               Save Admin
             </Button>
             <span className="px-2 text-sm text-muted">Discard</span>
-            <FloatingBarDivider />
-            <span className="whitespace-nowrap px-2 text-xs text-subtle">2 added, 1 removed</span>
+            <FloatingBarNote>2 added, 1 removed</FloatingBarNote>
           </FloatingBar>
         </div>
         <div className="relative flex h-40 flex-col rounded-field border border-border bg-bg p-2">
