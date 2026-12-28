@@ -36,7 +36,8 @@
     "gallery": "vite gallery",
     "gallery:build": "vite build gallery",
     "e2e": "playwright test",
-    "baselines": "RUN_VISUAL=1 playwright test --grep @visual --update-snapshots",
+    "examples": "node e2e/draw-examples.mjs",
+    "baselines": "RUN_VISUAL=1 playwright test e2e/states.spec.ts --grep @visual --update-snapshots",
     "gates": "node gates/run.mjs",
     "check": "npm run typecheck && npm run build && npm test && npm run gates"
   },
@@ -56,6 +57,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
     "@wavingeye/brand": "github:SebiShepherd/wavingbrand#v0.1.0",
+    "istanbul-lib-instrument": "^6.0.3",
     "jsdom": "~22.1.0",
     "lucide-react": "^1.18.0",
     "react": "^19.0.0",

@@ -9,7 +9,7 @@ in `.github/kagami-version`, called `<kagami>` below.
   pull request. A commit that touches `src/`, `css/` or `gallery/` names its
   packet on a line of its own: `Packet: 0001`.
 - **A changed component is shown before and after** in the description. Commit
-  the change with its new baselines (`npm run baselines`), then:
+  the change, then:
 
   ```
   node <kagami>/src/run.mjs --base-url http://localhost:4310 --tier 0
@@ -18,6 +18,10 @@ in `.github/kagami-version`, called `<kagami>` below.
   node <kagami>/tools/pictures.mjs --describe <pull request>
   ```
 
+  The run draws every example on main and on the branch, 192 pictures each time,
+  narrow and wide, light and dark, and shows what differs. That takes 10 to 20
+  minutes. A changed line no example drew is named as a gap: add the example. A
+  state that needs a click gets a line in `OPENED` in `e2e/draw-examples.mjs`.
   Set `GALLERY_PORT` when something else answers on 4310. Change a component
   after the run, and the pictures are old: run it again.
 - **Tier 0 compares and photographs; nobody walks and nothing judges.** kagami
@@ -25,6 +29,7 @@ in `.github/kagami-version`, called `<kagami>` below.
   none. The commit says so, `evaluator: n/a - <reason>`, until kagami has a rule
   for a project without people in it
   (https://github.com/SebiShepherd/wavingui/issues/54).
-- **A new section of the gallery** gets a line in `e2e/states.json`.
+- **A new section of the gallery** gets a line in `e2e/states.json`, and is drawn
+  from then on.
 - **This repository is public**, and so are its CI logs. Invented samples only,
   no private data, and no text out of kagami.
