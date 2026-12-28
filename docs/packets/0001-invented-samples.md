@@ -1,6 +1,6 @@
 # Packet 0001: the gallery's samples are invented
 
-- Status: **in progress**
+- Status: **done**
 - Started: 2026-12-28T16:30:00+01:00
 - Issue: none; found while the gallery's pictures were made for wavingui#54
 - Appetite: **sitting**
@@ -23,6 +23,6 @@
 
 ## Done when
 
-- [ ] gate: check-packet-done
-- [ ] test: npm run check
-- [ ] test: npm run e2e
+- [x] gate: check-packet-done
+- [x] test: npm run check
+- [x] test: npm run e2e

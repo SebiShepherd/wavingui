@@ -1,0 +1,117 @@
+{
+  "head": "fcce642",
+  "base": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d",
+  "run": "my7gbjnw",
+  "states": [
+    {
+      "surface": "gallery",
+      "state": "fields",
+      "deviated": false,
+      "narrow": {
+        "before": {
+          "file": "gallery-fields-narrow-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/fields-narrow-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-fields-narrow-after.png",
+          "source": "e2e/states.spec.ts-snapshots/fields-narrow-chromium-linux.png"
+        }
+      },
+      "wide": {
+        "before": {
+          "file": "gallery-fields-wide-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/fields-wide-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-fields-wide-after.png",
+          "source": "e2e/states.spec.ts-snapshots/fields-wide-chromium-linux.png"
+        }
+      }
+    },
+    {
+      "surface": "gallery",
+      "state": "breadcrumb",
+      "deviated": false,
+      "narrow": {
+        "before": {
+          "file": "gallery-breadcrumb-narrow-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/breadcrumb-narrow-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-breadcrumb-narrow-after.png",
+          "source": "e2e/states.spec.ts-snapshots/breadcrumb-narrow-chromium-linux.png"
+        }
+      },
+      "wide": {
+        "before": {
+          "file": "gallery-breadcrumb-wide-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/breadcrumb-wide-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-breadcrumb-wide-after.png",
+          "source": "e2e/states.spec.ts-snapshots/breadcrumb-wide-chromium-linux.png"
+        }
+      }
+    },
+    {
+      "surface": "gallery",
+      "state": "file-list",
+      "deviated": false,
+      "narrow": {
+        "before": {
+          "file": "gallery-file-list-narrow-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/file-list-narrow-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-file-list-narrow-after.png",
+          "source": "e2e/states.spec.ts-snapshots/file-list-narrow-chromium-linux.png"
+        }
+      },
+      "wide": {
+        "before": {
+          "file": "gallery-file-list-wide-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/file-list-wide-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-file-list-wide-after.png",
+          "source": "e2e/states.spec.ts-snapshots/file-list-wide-chromium-linux.png"
+        }
+      }
+    },
+    {
+      "surface": "gallery",
+      "state": "uploads",
+      "deviated": false,
+      "narrow": {
+        "before": {
+          "file": "gallery-uploads-narrow-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/uploads-narrow-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-uploads-narrow-after.png",
+          "source": "e2e/states.spec.ts-snapshots/uploads-narrow-chromium-linux.png"
+        }
+      },
+      "wide": {
+        "before": {
+          "file": "gallery-uploads-wide-before.png",
+          "source": "3b4c15bf60d1bd65fa7a8fb0f80679e29acea32d:e2e/states.spec.ts-snapshots/uploads-wide-chromium-linux.png"
+        },
+        "after": {
+          "file": "gallery-uploads-wide-after.png",
+          "source": "e2e/states.spec.ts-snapshots/uploads-wide-chromium-linux.png"
+        }
+      }
+    }
+  ],
+  "beyond": [
+    {
+      "surface": "gallery",
+      "state": "file-list-phone"
+    },
+    {
+      "surface": "gallery",
+      "state": "prose"
+    }
+  ]
+}
