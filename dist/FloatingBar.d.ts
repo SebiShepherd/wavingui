@@ -122,6 +122,8 @@ export declare function FloatingBarDivider(): import("react").JSX.Element;
  * wrapped in place it broke into three (#56). It does not go, because a
  * number never gives way in a bar (docs/rules/action-bars.md). On its own line it
  * has nothing to be set apart from, so the divider stays away.
+ * The two lines stand without a gap: a toast rests 80px above the window's edge,
+ * and a taller bar would reach under it.
  */
 export declare function FloatingBarNote({ children }: {
     readonly children: ReactNode;

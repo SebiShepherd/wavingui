@@ -167,7 +167,7 @@ export function FloatingBar({ children, label, role = 'toolbar', inset = true, w
             // so when a control's own padding left less room than the glyph asked
             // for, the glyph is what yielded - silently, and only at the widths
             // where the padding was wrong.
-            className: `pointer-events-auto flex min-w-0 max-w-full items-center rounded-card border border-border bg-overlay py-2 shadow-bar has-[[data-bar-note]]:flex-wrap has-[[data-bar-note]]:justify-center [&_svg]:shrink-0 ${
+            className: `pointer-events-auto flex min-w-0 max-w-full items-center rounded-card border border-border bg-overlay py-2 shadow-bar has-[[data-bar-note]]:flex-wrap has-[[data-bar-note]]:justify-center has-[[data-bar-note]]:gap-y-0 [&_svg]:shrink-0 ${
             // The inset is part of the same answer as the labels; the gap is
             // not, and it used to be. Collapsing both left the count touching the
             // first verb and the verbs touching each other at every width the
@@ -200,6 +200,8 @@ export function FloatingBarDivider() {
  * wrapped in place it broke into three (#56). It does not go, because a
  * number never gives way in a bar (docs/rules/action-bars.md). On its own line it
  * has nothing to be set apart from, so the divider stays away.
+ * The two lines stand without a gap: a toast rests 80px above the window's edge,
+ * and a taller bar would reach under it.
  */
 export function FloatingBarNote({ children }) {
     const { word } = useBarLabels();
