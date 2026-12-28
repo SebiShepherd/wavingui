@@ -46,14 +46,15 @@ export function PageHeader({
   actions,
 }: {
   readonly title: string;
+  /** Leave it out unless it passes the test in `docs/rules/messages.md`: the title says what the page is. */
   readonly description?: string;
   readonly actions?: ReactNode;
 }) {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-[26px] font-semibold leading-tight text-fg">{title}</h1>
-        {description && <p className="mt-1.5 text-[14.5px] text-muted">{description}</p>}
+        <h1 className="text-2xl font-semibold text-fg">{title}</h1>
+        {description && <p className="mt-1.5 max-w-read text-base text-muted">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2.5">{actions}</div>}
     </div>

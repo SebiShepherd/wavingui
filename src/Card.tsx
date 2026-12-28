@@ -42,7 +42,7 @@ export function Card({
 }
 
 /**
- * A card's own heading. 15/600 with the description under it, which is the
+ * A card's own heading. 16/600 with the description under it, which is the
  * step below a section title and above body text.
  */
 export function CardTitle({
@@ -54,8 +54,8 @@ export function CardTitle({
 }) {
   return (
     <div className="mb-3">
-      <h2 className="text-[15px] font-semibold text-fg">{children}</h2>
-      {description && <p className="mt-1 text-[13px] text-muted">{description}</p>}
+      <h2 className="text-base font-semibold text-fg">{children}</h2>
+      {description && <p className="mt-1 max-w-read text-sm text-muted">{description}</p>}
     </div>
   );
 }
@@ -66,7 +66,7 @@ export function CardTitle({
  */
 export function Overline({ children }: { readonly children: ReactNode }) {
   return (
-    <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">
+    <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
       {children}
     </span>
   );

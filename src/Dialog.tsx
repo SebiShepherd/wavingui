@@ -154,14 +154,15 @@ function Panel({
         <div className="flex min-h-0 gap-3">
           {leading && <div className="shrink-0">{leading}</div>}
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <h2 className="shrink-0 text-[17px] font-semibold text-fg">{title}</h2>
+            <h2 className="shrink-0 text-lg font-semibold text-fg">{title}</h2>
             {/* The 4px inset keeps a focused field's 3px ring from being cut at the scroll edge. */}
             <div
               ref={body}
               onScroll={measure}
               className={`-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? '[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2rem),transparent)]' : ''}`}
             >
-              <div ref={content}>{children}</div>
+              {/* The body's distance from the title; a caller's own `mt-*` collapses into it. */}
+              <div ref={content} className="mt-2.5">{children}</div>
             </div>
           </div>
         </div>

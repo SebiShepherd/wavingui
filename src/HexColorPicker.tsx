@@ -451,7 +451,7 @@ function ColorPopover({
         </div>
         {/* Said, not silently undone, and the row is always here so saying it
             does not push the footer down. */}
-        <p role={invalid ? 'alert' : undefined} className="mt-1.5 h-4 text-xs text-danger">
+        <p role={invalid ? 'alert' : undefined} className="mt-1.5 h-4 text-sm text-danger">
           {invalid ? 'Six hex digits, such as #2563eb.' : ''}
         </p>
       </div>
@@ -474,7 +474,7 @@ function ColorPopover({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex h-[38px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-accent px-4 text-[13.5px] font-semibold text-accent-on transition-press hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-45"
+          className="inline-flex h-[38px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-accent px-4 text-sm font-semibold text-accent-on transition-press hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-45"
         >
           Done
         </button>

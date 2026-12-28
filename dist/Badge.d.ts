@@ -15,17 +15,14 @@ interface BadgeProps {
  * `py-0.5`. The label goes through `opticalText`, whose `text-box: trim-both`
  * cuts the half-leading off the inline box - so a pill sized by its
  * line-height has no line-height left to be sized by, and collapses onto the
- * cap height of an 11px word. Every other control that centres its label this
+ * cap height of an 12px word. Every other control that centres its label this
  * way already states a height (`Button` is `h-8`/`h-[38px]`, `Kbd` is `h-5`);
  * this one was the exception, and it only showed once browsers shipped the
  * property and the `@supports` guard around it started matching.
  *
- * 11px is Hikaru's smallest step, kept on purpose (spec 0007): it is the
- * minimum Apple gives for iOS text and above the 10pt it gives for macOS
- * (Human Interface Guidelines, Typography, read 2026-12-14), and WCAG sets no
- * minimum size. Carbon's tag is 12px, a house choice rather than a floor, so
- * raising this would be taste. The label is semibold and the caller writes it
- * in sentence case; the kit never uppercases it.
+ * 12px, the smallest step of the scale (spec 0009), which is for a word in a
+ * shape and never for a sentence; Carbon's tag has the same. It was 11px, a
+ * step of its own.
  */
 export declare function Badge({ tone, children, icon, className, title }: BadgeProps): import("react").JSX.Element;
 /** The tone for a badge, for a caller that renders the pill itself. */

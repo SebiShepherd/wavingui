@@ -148,7 +148,7 @@ export function UploadList({ label, items }: { readonly label: string; readonly 
       {items.map((item) => (
         <li
           key={item.key}
-          className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-3 text-[13px]"
+          className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-3 text-sm"
         >
           <span className="flex h-5 items-center">
             {item.state === 'uploading' ? (
@@ -177,7 +177,7 @@ export function UploadList({ label, items }: { readonly label: string; readonly 
               />
             )}
             {item.state === 'error' && item.error && (
-              <p role="alert" className="mt-0.5 text-danger">
+              <p role="alert" className="mt-0.5 max-w-read text-danger">
                 {item.error}
               </p>
             )}

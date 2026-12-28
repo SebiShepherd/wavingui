@@ -184,7 +184,7 @@ export function FilesSample() {
   return (
     <>
       <div className="space-y-2">
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           Breadcrumb: a short path, and the deepest real one. Below 32rem the middle folds to an ellipsis.
         </p>
         <Breadcrumb label="Path, short" items={SHORT_TRAIL} />
@@ -210,7 +210,7 @@ export function FilesSample() {
           <UploadButton onFiles={take} busy>
             Upload files
           </UploadButton>
-          <span className="text-xs text-subtle">At rest and running.</span>
+          <span className="text-sm text-subtle">At rest and running.</span>
         </div>
         <FileDrop onFiles={take} hint="Drop to upload to lab.wavingeye.com">
           <FileList label="Files in lab.wavingeye.com" entries={ENTRIES} empty="" />
@@ -219,7 +219,7 @@ export function FilesSample() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs text-subtle">
+        <p className="max-w-read text-sm text-subtle">
           Uploads: with a known share, running without one, arrived, and two failures with their way out.
         </p>
         <UploadList label="Uploads" items={UPLOADS} />
@@ -227,7 +227,7 @@ export function FilesSample() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="min-w-0">
-          <p className="mb-1.5 text-xs text-subtle">Empty folder</p>
+          <p className="mb-1.5 max-w-read text-sm text-subtle">Empty folder</p>
           <FileList
             label="Files in img, empty"
             entries={[]}
@@ -242,11 +242,11 @@ export function FilesSample() {
           />
         </div>
         <div className="min-w-0">
-          <p className="mb-1.5 text-xs text-subtle">Loading</p>
+          <p className="mb-1.5 max-w-read text-sm text-subtle">Loading</p>
           <FileList label="Files, loading" entries={[]} empty="" loading />
         </div>
         <div className="min-w-0">
-          <p className="mb-1.5 text-xs text-subtle">Error</p>
+          <p className="mb-1.5 max-w-read text-sm text-subtle">Error</p>
           <FileList
             label="Files, error"
             entries={[]}
@@ -262,7 +262,7 @@ export function FilesSample() {
       </div>
 
       <div>
-        <p className="mb-1.5 text-xs text-subtle">
+        <p className="mb-1.5 max-w-read text-sm text-subtle">
           At a phone's width: kind and name, then size and date, then the actions, indented on the name
         </p>
         <div className="w-[358px] max-w-full">
@@ -271,7 +271,7 @@ export function FilesSample() {
       </div>
 
       <div>
-        <p className="mb-1.5 text-xs text-subtle">Many files: 60 entries, scrolled inside this sample only</p>
+        <p className="mb-1.5 max-w-read text-sm text-subtle">Many files: 60 entries, scrolled inside this sample only</p>
         <div
           role="region"
           aria-label="Many files"
