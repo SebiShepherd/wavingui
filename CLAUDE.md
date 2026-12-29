@@ -8,6 +8,12 @@ in `.github/kagami-version`, called `<kagami>` below.
 - **Work happens in packets:** one file under `docs/packets/`, one branch, one
   pull request. A commit that touches `src/`, `css/` or `gallery/` names its
   packet on a line of its own: `Packet: 0001`.
+- **What reaches every product is decided in the packet first:** `css/`,
+  `theme-init.js`, `src/index.ts`, `tools/`, `default.json` and
+  `.github/actions/`. The packet holds `## Decisions` and `## Classification`, in
+  the shape of `<kagami>/templates/packet.consumer.md`, before the first commit
+  that changes one of them.
+- **Words on screen** follow `docs/copy.json`.
 - **A changed component is shown before and after** in the description. Commit
   the change, then:
 

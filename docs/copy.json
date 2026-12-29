@@ -1,0 +1,67 @@
+{
+  "$comment": "The kit's decisions on its own words (src/labels.tsx) and on the samples of the gallery. They are English and stand in the components, so the rules at the top are the English ones; a product brings its own words and its own decisions. Every entry says what the kit's words already do. A change here is a rule change the sponsor decides.",
+  "address": "neutral",
+  "terms": [
+    {
+      "use": "sign in",
+      "not": ["log in", "login"],
+      "$comment": "the kit's own words: Sign out, Signed in"
+    },
+    {
+      "use": "colour",
+      "$comment": "British spelling, as in Custom colour and No colour set; no \"not\" word, since prefers-color-scheme in the code would be refused with it"
+    },
+    { "use": "HTML", "$comment": "a name, written in capitals" },
+    { "use": "CSS", "$comment": "a name, written in capitals" },
+    { "use": "DOM", "$comment": "a name, written in capitals" },
+    { "use": "DNS", "$comment": "a name, written in capitals" },
+    { "use": "PHP", "$comment": "a name, written in capitals" },
+    { "use": "SSH", "$comment": "a name, written in capitals" },
+    { "use": "NAS", "$comment": "a name, written in capitals" }
+  ],
+  "forbidden": [
+    {
+      "word": "invalid",
+      "instead": "say what is expected",
+      "source": "govuk-error-message"
+    },
+    {
+      "word": "Oops",
+      "instead": "say what happened",
+      "source": "govuk-error-message"
+    },
+    {
+      "word": "please",
+      "instead": "say what to do",
+      "source": "govuk-error-message"
+    },
+    {
+      "word": "sorry",
+      "instead": "say what happened and what to do",
+      "source": "govuk-error-message"
+    }
+  ],
+  "buttons": {
+    "alone": ["OK", "Yes", "No"],
+    "maxWords": 5,
+    "elements": ["button", "Button", "IconButton", "UploadButton", "SplitButton"],
+    "keys": "^ENGLISH\\.(close|dismiss|undo|signOut|copyCode|newer|older)$",
+    "source": "siemens-ix-button-labels",
+    "$comment": "keys: the kit's button texts in src/labels.tsx"
+  },
+  "patterns": [
+    {
+      "kind": "error message",
+      "rule": "Say what went wrong and what to do, and blame nobody. GOV.UK: do not use please, sorry, oops, valid or invalid (https://design-system.service.gov.uk/components/error-message/, read 2026-12-29).",
+      "source": "govuk-error-message",
+      "examples": []
+    },
+    {
+      "kind": "button",
+      "rule": "A verb for what happens, at most five words, never OK, Yes or No alone.",
+      "source": "siemens-ix-button-labels",
+      "examples": []
+    }
+  ],
+  "protected": []
+}
