@@ -273,18 +273,47 @@ Each is checkable on the running gallery or in a consumer without reading code.
 
 ## References
 
-*Added on 2026-12-29.* The products the kit was measured against, from the
-research named at the top, which holds what each does and what was taken. All
-four were read for it.
+*Added on 2026-12-29.* What the decisions above rest on, taken from the research
+named at the top. Every page was opened and every quote checked again on
+2026-12-29.
 
-- GitHub Primer, how a component's life and versions are handled:
-  https://primer.style/guides/component-lifecycle, read 2026-10-18
-- IBM Carbon, colour roles that hold in every theme:
-  https://carbondesignsystem.com/elements/color/tokens/, read 2026-10-18
-- Porsche Design System, how versions are counted:
-  https://designsystem.porsche.com/v3/must-know/versioning/, read 2026-10-18
-- shadcn/ui, copies instead of a package, which was decided against:
-  https://ui.shadcn.com/docs/registry/registry-item-json, read 2026-10-18
+Products of the same kind:
+
+- **GitHub Primer** is a package with versions: "Breaking changes to these
+  components will result in a major version bump in the component package and
+  Primer will provide a migration path"
+  (<https://primer.style/product/getting-started/component-status/>, read
+  2026-12-29). Taken for decision 1.
+- **shadcn/ui** is the other way, copies in every product: "This is not a
+  component library. It is how you build your component library."
+  (<https://ui.shadcn.com/docs>, read 2026-12-29). Decided against in decision 1.
+- **IBM Carbon**, one set of colour roles for every theme: "Tokens are universal
+  and never change across themes"
+  (<https://www.carbondesignsystem.com/building-blocks/foundations/themes/overview>,
+  read 2026-12-29). Taken for T1 and for a product's own accent.
+- **Porsche Design System**, rules for agents inside the package: the skill
+  "ships inside the Porsche Design System npm packages, so it always describes the
+  version your project actually uses"
+  (<https://designsystem.porsche.com/v4/skills/knowledge/>, read 2026-12-29).
+  Taken for decision 5.
+
+What the tools and the places it runs in ask for:
+
+- **Tailwind CSS**, decision 3: naming a source "is especially useful when you
+  need to scan an external library that is built with Tailwind"
+  (<https://tailwindcss.com/docs/detecting-classes-in-source-files>, read
+  2026-12-29).
+- **Playwright**, decision 4: a component test "runs against a small story gallery
+  page served by your own dev server"
+  (<https://playwright.dev/docs/test-components>, read 2026-12-29). The gallery is
+  such a page, without Storybook.
+- **Tauri and Chrome extensions**, decision 6: "Tauri restricts the Content
+  Security Policy (CSP) of your HTML pages"
+  (<https://v2.tauri.app/security/csp/>, read 2026-12-29), and under Chrome's
+  default policy an extension "won't run inline Javascript or be able to evaluate
+  strings as executable code"
+  (<https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy>,
+  read 2026-12-29).
 
 ## Questions for the sponsor
 
@@ -596,7 +625,7 @@ content area within 1px; v0.7.4's checks on the gallery page still hold.
 
 **A toast message never runs under its button.** The sponsor found it on his
 phone on 2026-12-20 (Fairphone 6, standard font size, WavingPanel live): the
-message `workshops.sunny.example pausiert.` ran under "Rückgängig", because a
+message "workshops.sunny.example pausiert." ran under "Rückgängig", because a
 long word without a break opportunity overflows the message's `min-w-0` span.
 
 The sponsor's decision of 2026-12-20:
@@ -606,7 +635,7 @@ The sponsor's decision of 2026-12-20:
 - The message never overlaps the button. A word that does not fit breaks only
   at sensible places: after `.`, `-` or `/` inside a long token, and a host name
   only before its last two labels, so the domain stays together
-  (`workshops.` above `sunny.example pausiert.`). This is the rule the sponsor
+  (`workshops.` above "sunny.example pausiert."). This is the rule the sponsor
   approved for long addresses in WavingPanel (spec v2 section 5, "Lange
   Adressen"). Only a token with no such place breaks anywhere, as the last
   resort: `overflow-wrap: break-word`, not `anywhere`, so an ordinary word is
@@ -628,15 +657,15 @@ Measured in the gallery's frame sample (`?frame`, 390x640 beside the rail,
 three new triggers), right edge of the message's glyphs against the left edge
 of Undo:
 
-- Before, `workshops.sunny.example pausiert.`: glyphs to x 255 against Undo
+- Before, "workshops.sunny.example pausiert.": glyphs to x 255 against Undo
   from x 252 at 100%; to x 298 against x 232 at a root font of 115%.
 - After, at 100% (toast 302 wide): `workshops.` / `sunny.example` /
-  `pausiert.` with glyphs to x 183; `greenhouses-calendar.` / `sunny.example` /
-  `pausiert.` to x 228; the German sentence in five lines broken at spaces, to
+  "pausiert." with glyphs to x 183; `greenhouses-calendar.` / `sunny.example` /
+  "pausiert." to x 228; the German sentence in five lines broken at spaces, to
   x 233. Undo starts at x 252.
 - After, at 115% (toast 289 wide, the rail and padding being rem):
-  `workshops.` / `sunny.example` / `pausiert.` to x 213; `greenhouses-` /
-  `calendar.` / `sunny.example` / `pausiert.` to x 213; the sentence in seven
+  `workshops.` / `sunny.example` / "pausiert." to x 213; `greenhouses-` /
+  `calendar.` / `sunny.example` / "pausiert." to x 213; the sentence in seven
   lines broken at spaces, to x 211. Undo starts at x 232.
 
 Checked in `e2e/gallery.spec.ts` for the three messages at 100% and 115%: the
