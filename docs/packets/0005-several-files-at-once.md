@@ -1,6 +1,6 @@
 # Packet 0005: several entries of a file list at once
 
-- Status: **in progress**
+- Status: **done**
 - Started: 2026-12-29T10:35:00+01:00
 - Issue: n/a, WavingPanel's file manager needs it
 - Appetite: **sitting**
@@ -26,6 +26,6 @@
 
 ## Done when
 
-- [ ] gate: check-packet-done
+- [x] gate: check-packet-done
 - [x] test: npm run check
 - [x] test: npm run e2e
