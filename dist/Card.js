@@ -17,7 +17,7 @@ export function Card({ children, padding = 'md', bordered = false, interactive =
  * step below a section title and above body text.
  */
 export function CardTitle({ children, description, }) {
-    return (_jsxs("div", { className: "mb-3", children: [_jsx("h2", { className: "text-base font-semibold text-fg", children: children }), description && _jsx("p", { className: "mt-1 max-w-read text-sm text-muted", children: description })] }));
+    return (_jsxs("div", { className: "mb-3", children: [_jsx("h2", { className: "text-base font-semibold text-fg", children: children }), description && _jsx("p", { className: "mt-1 max-w-read text-pretty text-sm text-muted", children: description })] }));
 }
 /**
  * The small uppercase label over a group of fields or a list of tags. One

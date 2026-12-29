@@ -31,7 +31,7 @@ export function SettingsCard({ icon, title, description, children }: SettingsCar
         <h3 className="text-base font-semibold text-fg">{title}</h3>
       )}
       {description && (
-        <p className={`${icon ? 'mt-2' : 'mt-1'} max-w-read text-sm text-subtle`}>{description}</p>
+        <p className={`${icon ? 'mt-2' : 'mt-1'} max-w-read text-pretty text-sm text-subtle`}>{description}</p>
       )}
       {children}
     </Card>
@@ -91,7 +91,9 @@ interface RowProps {
  */
 export function Row({ primary, secondary, badges, detail, action, leading, trailing, actionAlign = 'start', children }: RowProps) {
   return (
-    <li className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-sm @sm:items-center">
+    // A leading tile is 32px on a line of 20px, so on the stacked row it would stand 6px from the
+    // line above, where the last control keeps 12px to the one below: the row begins 6px lower.
+    <li className={`flex flex-wrap items-start gap-x-4 gap-y-1 px-4 py-3 text-sm @sm:items-center ${leading ? 'pt-[18px] @sm:pt-3' : ''}`}>
       {children ?? (
         <>
           {/* Leading and trailing are centred on the first line of the labels

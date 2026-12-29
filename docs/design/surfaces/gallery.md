@@ -34,6 +34,9 @@ rendering can vary based on the host OS, version, settings, hardware"
   read 2026-12-29). Not taken: a box that only shows on hover, which a phone does
   not have. The behaviour stands in
   [`../../specs/0011-file-selection.md`](../../specs/0011-file-selection.md).
+- **Sites in rows on a phone, a notice with a button, the description of a page and
+  of a card** (packet 0006): nothing new to see, each stands a few pixels better.
+  `e2e/alignment.spec.ts` holds the distances.
 
 ## Lists
 
