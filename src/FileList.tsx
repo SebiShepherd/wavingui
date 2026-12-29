@@ -164,7 +164,7 @@ export function FileList({ label, entries, loading = false, error, empty, select
           return (
             <li
               key={entry.key}
-              className={`grid items-start gap-x-3 gap-y-1 px-4 py-3 text-sm @2xl:col-span-full @2xl:grid-cols-subgrid @2xl:items-center @2xl:[grid-template-areas:none] ${ROW[selection ? 'boxed' : 'plain']} ${selection?.keys.has(entry.key) ? 'bg-accent-wash' : ''}`}
+              className={`grid items-start gap-x-3 gap-y-1 px-4 py-3 text-sm @2xl:col-span-full @2xl:grid-cols-subgrid @2xl:items-center @2xl:[grid-template-areas:none] ${ROW[selection ? 'boxed' : 'plain']} ${selection?.keys.has(entry.key) ? 'bg-accent-wash last:rounded-b-card' : ''}`}
             >
               {selection && (
                 <span className={`${AREA.box} ${BOX}`}>
