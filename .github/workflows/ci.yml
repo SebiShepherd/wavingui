@@ -15,7 +15,37 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+permissions:
+  contents: read
+
 jobs:
+  # `ready for approval` tells the sponsor that a pull request waits for nothing
+  # but him. A label does not belong to a commit, so a new push takes it off
+  # first. On GitHub's runner and never on ours, like every job here, because
+  # self-hosted runners "should almost never be used for public repositories":
+  # https://docs.github.com/en/actions/reference/security/secure-use
+  # (read 2026-12-29)
+  unready:
+    name: ready signal off
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          READY_SHA: ${{ github.sha }}
+        run: node "$RUNNER_TEMP/kagami/tools/ready-signal.mjs" clear
+
   check:
     name: typecheck · build · unit · gates
     runs-on: ubuntu-latest
@@ -46,3 +76,76 @@ jobs:
       # Visual baselines stay opt-in (RUN_VISUAL=1): they were rendered on one
       # machine and another machine's rasteriser would only add noise.
       - run: npm run e2e
+
+  # The framework's rules, at the version .github/kagami-version names. In this
+  # workflow, so that the last job can wait for it and read what it refused. The
+  # description is judged by pr-description.yml, which also speaks to a fork.
+  framework:
+    name: framework gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      # check-dependencies reads the open alerts and names one here only when it
+      # is more than 60 days old. The advisories and this lockfile are public
+      # anyway.
+      # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+      # (read 2026-12-29)
+      vulnerability-alerts: read
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          BASE_REF: origin/main
+          GH_TOKEN: ${{ github.token }}
+          KAGAMI_STEP_REPORT: ${{ runner.temp }}/steps.json
+        run: node "$RUNNER_TEMP/kagami/tools/gates.mjs"
+      # Which rules refused, and which only because the approval is missing.
+      - id: report
+        if: always()
+        run: echo "report=$(cat "$RUNNER_TEMP/steps.json" 2>/dev/null)" >> "$GITHUB_OUTPUT"
+
+  # The last job sets the label when every required check passed, or failed only
+  # because the approval is missing, and takes it off otherwise. A job added
+  # here goes into `needs` too. It judges once: what changes afterwards, a
+  # description or a draft, makes pr-description.yml run this job again.
+  # Not `always()`: a run that a newer push ended has nothing to say.
+  ready:
+    name: ready for approval
+    needs: [unready, check, gallery, framework]
+    if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # Judged as the default branch says: a branch cannot change how the
+          # sign that asks for its own approval is set.
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      - uses: ./.github/actions/kagami
+        with:
+          key: ${{ secrets.KAGAMI_DEPLOY_KEY }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          READY_SHA: ${{ github.sha }}
+          READY_RUN: ${{ github.run_id }}
+          READY_REPORT: ${{ needs.framework.outputs.report }}
+        run: node "$RUNNER_TEMP/kagami/tools/ready-signal.mjs" judge
