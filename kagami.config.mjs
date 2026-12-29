@@ -36,7 +36,17 @@ export default {
   /** The commit the framework's gates were adopted at; history before it is not judged. */
   adoptedAt: 'a1eccffee9323d198f504eb4549a3a78dff9e515',
 
-  normative: [/^gates\//, /^tools\//, /^docs\/rules\//, /^kagami\.config\.mjs$/],
+  normative: [
+    /^gates\//,
+    /^tools\//,
+    /^docs\/rules\//,
+    /^docs\/(dependency-policy\.md|copy\.json)$/,
+    /^renovate\.json$/,
+    /^kagami\.config\.mjs$/,
+  ],
+
+  /** How packages are updated: how often, after what wait, and by whom. */
+  dependencies: { policy: 'docs/dependency-policy.md' },
 
   /** Where the sources of a rule are written down. */
   references: ['docs/research', 'docs/specs'],
