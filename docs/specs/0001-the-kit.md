@@ -1,7 +1,25 @@
 # Spec 0001: the kit
 
-Status: **approved 2026-10-18.** Question 1 answered (a), question 2 answered
-(b), both as recommended.
+Status: **waiting for approval, approved with the review named here**
+(sponsor review: @SebiShepherd on #74). Until that review exists it is not
+approved.
+
+From 2026-10-18 to 2026-12-29 this line said "approved 2026-10-18". It was
+written in the session that wrote the specification, and no review and no words
+of the sponsor were kept for it. What he did decide since then stands in the
+sections below with its date.
+
+**Corrected on 2026-12-29**, each marked at its place: who uses the kit; how the
+brand's floors are checked; the ways out of a component's look; how pictures are
+taken; releases; the browser floor; the type scale; the answers to the two
+questions. The list of references was missing and is added. The names of websites
+in the examples are invented.
+
+The sections "Changed in v…" say what was true of that version. Where two of them
+differ, the later one holds, and where specifications 0002 to 0011 differ from
+this one, they hold. A
+change of the kit from here on gets a specification of its own, so that this text
+stays the one that was approved.
 
 Inputs: [`../research/outward.md`](../research/outward.md) (what the reference
 kits do) and [`../research/inward.md`](../research/inward.md) (what Hikaru has).
@@ -53,10 +71,16 @@ wavingui      theme values, non-colour tokens, fonts, components, rules, gallery
 products      Hikaru (web, portal), KnowYourLimit, later ones
 ```
 
+*Correction, 2026-12-29:* WavingPanel and KnowYourLimit use the kit today. Hikaru,
+from which it was taken, still has its own copies.
+
 wavingbrand keeps colour as identity and the contract every theme must satisfy.
 wavingui supplies a theme that satisfies it and everything that is not colour.
 The kit's CI runs wavingbrand's `tools/validate.mjs` against its own theme, so a
 theme that breaks the brand's floors cannot ship.
+
+*Correction, 2026-12-29:* the kit has a check of its own, `gates/check-theme.mjs`.
+It takes the floors from the brand's package, so what it holds is the same.
 
 ## Decisions this spec makes
 
@@ -68,6 +92,8 @@ Each is argued from the research; the alternatives are in the exclusions.
    follows", which a package gives and a copy-in registry does not
    (outward: distribution). Divergence goes through escape hatches on every
    component (`className`, `data-slot`), not through copies.
+   *Correction, 2026-12-29:* no component carries `data-slot`, and only some take
+   `className`. A product that needs something else extends the kit.
 2. **Extraction first, unchanged.** v1 moves the generic set out of Hikaru with
    its behaviour and appearance intact, decoupled from Hikaru's router, API and
    copy. Redesigning while moving would re-baseline every screen twice and make
@@ -82,6 +108,10 @@ Each is argued from the research; the alternatives are in the exclusions.
    state, both themes, shot by Playwright. This keeps Hikaru's existing decision
    (`surfaces/gallery.md`) and its existing harness (outward: state coverage,
    Playwright `mount()` as the reference closest to it).
+   *Correction, 2026-12-29:* since v0.11.0 every part is photographed before and
+   after a change, narrow and wide, light and dark, and the pull request shows
+   what differs. There are no committed pictures of the gallery any more, except
+   one pair.
 5. **The kit ships its rules for agents.** A skill inside the package, matched
    to the installed version, states the budgets, the token-only rule, the
    gallery rule and the UI-text rule, so an agent building any product reads
@@ -164,7 +194,7 @@ it fits the packet. **P3** is a named follow-up, not in v1.
 
 | # | Capability | Reference behaviour | Gap | P |
 |---|---|---|---|---|
-| D1 | Semver tags; a tag builds a release | Primer, Porsche; wavingbrand's own release flow | add | P1 |
+| D1 | Semver tags; a tag builds a release (correction, 2026-12-29: a tag builds nothing, see "v1 as built") | Primer, Porsche; wavingbrand's own release flow | add | P1 |
 | D2 | Peer dependencies React 19, Tailwind 4.3, lucide-react; one copy of the kit per bundle | | declare; document the `modal.ts` singleton | P1 |
 | D3 | Fonts with their OFL texts | OFL requires the licence to travel with the font | add both licences | P1 |
 | D4 | Browser floor documented (Tailwind v4: Safari 16.4, Chrome 111, Firefox 128) | | write it; checking WebKitGTK is part of KYL's architecture step | P1 |
@@ -178,6 +208,11 @@ it fits the packet. **P3** is a named follow-up, not in v1.
 2. **Hikaru portal** moves onto the kit. It shares nothing today, so it is the
    proof that the kit works for a consumer that did not grow it.
 3. **KnowYourLimit** consumes it from its first screen.
+
+*Correction, 2026-12-29:* 1 and 2 have not happened. So the acceptance criteria 3,
+6 and 7 below, which speak of Hikaru, have never been checked. The kit was
+proved by WavingPanel, which did not exist when this was written, and by
+KnowYourLimit.
 
 ## Acceptance criteria
 
@@ -219,6 +254,8 @@ Each is checkable on the running gallery or in a consumer without reading code.
   reviewer.
 - **Type scale and spacing tokens (T8).** Right and overdue, but they change
   every screen of every consumer, so they get their own packet after the move.
+  *Correction, 2026-12-29:* the type scale came with specification 0009 in v0.10.0,
+  five steps from 12 to 24px, with the distances around fields and messages.
 - **An i18n library.** Label props cover every current need.
 - **Domain components** (tag colours, related records, module icon map,
   notifications feed): they stay in Hikaru. The account menu left this list
@@ -233,6 +270,50 @@ Each is checkable on the running gallery or in a consumer without reading code.
   because every target runtime forbids inline script.
 - Naming scrim, tooltip and focus-ring roles (T4). The references name layer and
   state roles; these three names are ours.
+
+## References
+
+*Added on 2026-12-29.* What the decisions above rest on, taken from the research
+named at the top. Every page was opened and every quote checked again on
+2026-12-29.
+
+Products of the same kind:
+
+- **GitHub Primer** is a package with versions: "Breaking changes to these
+  components will result in a major version bump in the component package and
+  Primer will provide a migration path"
+  (<https://primer.style/product/getting-started/component-status/>, read
+  2026-12-29). Taken for decision 1.
+- **shadcn/ui** is the other way, copies in every product: "This is not a
+  component library. It is how you build your component library."
+  (<https://ui.shadcn.com/docs>, read 2026-12-29). Decided against in decision 1.
+- **IBM Carbon**, one set of colour roles for every theme: "Tokens are universal
+  and never change across themes"
+  (<https://www.carbondesignsystem.com/building-blocks/foundations/themes/overview>,
+  read 2026-12-29). Taken for T1 and for a product's own accent.
+- **Porsche Design System**, rules for agents inside the package: the skill
+  "ships inside the Porsche Design System npm packages, so it always describes the
+  version your project actually uses"
+  (<https://designsystem.porsche.com/v4/skills/knowledge/>, read 2026-12-29).
+  Taken for decision 5.
+
+What the tools and the places it runs in ask for:
+
+- **Tailwind CSS**, decision 3: naming a source "is especially useful when you
+  need to scan an external library that is built with Tailwind"
+  (<https://tailwindcss.com/docs/detecting-classes-in-source-files>, read
+  2026-12-29).
+- **Playwright**, decision 4: a component test "runs against a small story gallery
+  page served by your own dev server"
+  (<https://playwright.dev/docs/test-components>, read 2026-12-29). The gallery is
+  such a page, without Storybook.
+- **Tauri and Chrome extensions**, decision 6: "Tauri restricts the Content
+  Security Policy (CSP) of your HTML pages"
+  (<https://v2.tauri.app/security/csp/>, read 2026-12-29), and under Chrome's
+  default policy an extension "won't run inline Javascript or be able to evaluate
+  strings as executable code"
+  (<https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy>,
+  read 2026-12-29).
 
 ## Questions for the sponsor
 
@@ -250,6 +331,10 @@ is settled by the research unless you overrule it.
    and lets KYL be told apart from Hikaru at a glance, while everything that
    makes the screens work stays identical.
 
+*Correction, 2026-12-29:* the kit was built with 1 (a) and 2 (b), and the commit of
+that day calls both answered. The sponsor's words for it were not kept. He
+settles both with this specification.
+
 ## v1 as built
 
 Recorded against the capability table, so a reader can see what the first
@@ -258,6 +343,10 @@ build covered and what it moved.
 - **Built:** T1 to T3, T5, T6 (Paper kept, `subtle` fixed to the solver's
   values), C1 to C9, C10 for HexColorPicker, S1 to S4, G1 to G4, G6, G7,
   R1 to R6, D1 to D4.
+- *Correction, 2026-12-29:* two of these were not built. **D1:** a version is a tag,
+  and no release is built from it; what a product installs is `dist/`, which is
+  committed. **D4:** the browser floor is written down here and nowhere a product
+  looks. **G2** was built and replaced, see decision 4.
 - **Narrowed, T4:** only the scrim became a role (`--color-scrim`). The tooltip
   is the inverted `fg` on `bg` pair, and the focus indicator is `accent`, which
   the link floor already holds to 4.5:1; naming either would add a token with
@@ -431,6 +520,9 @@ edge above the bar.
 
 ## Changed in v0.7.4
 
+*Correction, 2026-12-29:* of this section the position and the time hold. The
+surface was taken back in v0.9.1.
+
 **Toasts sit at the bottom centre at every width, on the inverse surface, and
 only a toast with nothing to lose leaves on its own.** The sponsor decided the
 position for every app on 2026-12-18, after v0.7.3's top centre: the top of the
@@ -533,7 +625,7 @@ content area within 1px; v0.7.4's checks on the gallery page still hold.
 
 **A toast message never runs under its button.** The sponsor found it on his
 phone on 2026-12-20 (Fairphone 6, standard font size, WavingPanel live): the
-message `automated.wavingeye.com pausiert.` ran under "Rückgängig", because a
+message "workshops.sunny.example pausiert." ran under "Rückgängig", because a
 long word without a break opportunity overflows the message's `min-w-0` span.
 
 The sponsor's decision of 2026-12-20:
@@ -543,7 +635,7 @@ The sponsor's decision of 2026-12-20:
 - The message never overlaps the button. A word that does not fit breaks only
   at sensible places: after `.`, `-` or `/` inside a long token, and a host name
   only before its last two labels, so the domain stays together
-  (`automated.` above `wavingeye.com pausiert.`). This is the rule the sponsor
+  (`workshops.` above "sunny.example pausiert."). This is the rule the sponsor
   approved for long addresses in WavingPanel (spec v2 section 5, "Lange
   Adressen"). Only a token with no such place breaks anywhere, as the last
   resort: `overflow-wrap: break-word`, not `anywhere`, so an ordinary word is
@@ -565,20 +657,20 @@ Measured in the gallery's frame sample (`?frame`, 390x640 beside the rail,
 three new triggers), right edge of the message's glyphs against the left edge
 of Undo:
 
-- Before, `automated.wavingeye.com pausiert.`: glyphs to x 255 against Undo
+- Before, "workshops.sunny.example pausiert.": glyphs to x 255 against Undo
   from x 252 at 100%; to x 298 against x 232 at a root font of 115%.
-- After, at 100% (toast 302 wide): `automated.` / `wavingeye.com` /
-  `pausiert.` with glyphs to x 183; `chatbotview-vorschau.` / `wavingeye.com` /
-  `pausiert.` to x 228; the German sentence in five lines broken at spaces, to
+- After, at 100% (toast 302 wide): `workshops.` / `sunny.example` /
+  "pausiert." with glyphs to x 183; `greenhouses-calendar.` / `sunny.example` /
+  "pausiert." to x 228; the German sentence in five lines broken at spaces, to
   x 233. Undo starts at x 252.
 - After, at 115% (toast 289 wide, the rail and padding being rem):
-  `automated.` / `wavingeye.com` / `pausiert.` to x 213; `chatbotview-` /
-  `vorschau.` / `wavingeye.com` / `pausiert.` to x 213; the sentence in seven
+  `workshops.` / `sunny.example` / "pausiert." to x 213; `greenhouses-` /
+  `calendar.` / `sunny.example` / "pausiert." to x 213; the sentence in seven
   lines broken at spaces, to x 211. Undo starts at x 232.
 
 Checked in `e2e/gallery.spec.ts` for the three messages at 100% and 115%: the
 message box and its glyphs end left of Undo, every line ends at a space or
-after `.`, `-` or `/`, and `wavingeye.com` stands on one line. `softBreaks`
+after `.`, `-` or `/`, and `sunny.example` stands on one line. `softBreaks`
 has a unit test in `src/Toast.spec.tsx`.
 
 ## Changed in v0.9.0
@@ -624,11 +716,11 @@ follow the references below and the kit's own rules.
   current page, a file manager has no other place naming the open folder. A
   wide trail that does not fit wraps; NN/g's guideline 9 is "Don’t Use
   Breadcrumbs that Wrap to Multiple Lines", but on a laptop it also says to
-  show the full trail, and the deepest real folder on the server (17 levels
-  in `gymp.wavingeye.com`) does not fit 1280px on one line. Names break only
+  show the full trail, and a deep folder (17 levels) does not fit 1280px on one line. Names break only
   at sensible places through `softBreaks` (v0.8.2).
 - **`FileList`** (`label`, `entries` of `{ key, name, kind, href?, size?,
-  modified?, actions? }`, `loading`, `error`, `empty`). A list, not a
+  modified?, actions? }`, `loading`, `error`, `empty`; since v0.12.0 also a
+  selection, specification 0011). A list, not a
   `Table`: a table scrolls sideways on a phone, and WavingPanel's rows must
   fit 390px with their actions (v2 R1 "ohne seitliches Scrollen"). From a
   container of 42rem the entries line up in columns, kind, name, size, date
@@ -697,8 +789,8 @@ follow the references below and the kit's own rules.
 New `Labels`: `folder`, `file`, `size`, `modified`, `uploaded`. A product in
 German sets them once in its `LabelsProvider`.
 
-Gallery: section "Files" with the longest real names on the server on
-2026-12-20 (141 and 82 characters) and its deepest folder, at the section's
+Gallery: section "Files" with two very long names (141 and 82 characters) and a
+folder 16 levels deep, at the section's
 width and at 358px, an empty folder with an upload button, loading, error,
 60 entries, uploads in every state, the upload button at rest and running.
 Checked in `e2e/files.spec.ts` at 390, 1024 and 1280, light and dark: no
