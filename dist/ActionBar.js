@@ -53,7 +53,7 @@ const WARNING_BUTTON = 'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace
 export function ActionBar({ count, total, beyondView = false, onClear, actions, overflow, busy = false, placement = 'sticky', clearsFooter = false, }) {
     const L = useLabels();
     const subject = beyondView ? L.selected(count) : L.selected(count, total);
-    return (_jsx(FloatingBar, { label: `Actions for ${subject}`, placement: placement, clearsFooter: clearsFooter, children: _jsx(Contents, { subject: subject, short: beyondView ? `${count}` : `${count}/${total}`, count: count, total: total, beyondView: beyondView, onClear: onClear, actions: actions, overflow: overflow, busy: busy }) }));
+    return (_jsx(FloatingBar, { label: L.actionsFor(subject), placement: placement, clearsFooter: clearsFooter, children: _jsx(Contents, { subject: subject, short: beyondView ? `${count}` : `${count}/${total}`, count: count, total: total, beyondView: beyondView, onClear: onClear, actions: actions, overflow: overflow, busy: busy }) }));
 }
 /**
  * Inside the bar, where `useBarLabels` can be read: the provider is the bar

@@ -32,6 +32,7 @@
   "file-list-empty": ["Files", 4],
   "file-list-phone": ["Files", 5],
   "file-list-many": ["Files", 6],
+  "file-list-selected": ["Files", 7],
   "skeletons": "Skeletons",
   "tiles": "Tiles",
   "prose": "Prose",

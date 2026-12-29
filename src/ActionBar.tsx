@@ -138,7 +138,7 @@ export function ActionBar({
   const L = useLabels();
   const subject = beyondView ? L.selected(count) : L.selected(count, total);
   return (
-    <FloatingBar label={`Actions for ${subject}`} placement={placement} clearsFooter={clearsFooter}>
+    <FloatingBar label={L.actionsFor(subject)} placement={placement} clearsFooter={clearsFooter}>
       <Contents
         subject={subject}
         short={beyondView ? `${count}` : `${count}/${total}`}

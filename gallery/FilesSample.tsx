@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Download, Pencil, RotateCw, SquarePen, Trash2, X } from 'lucide-react';
+import { Download, FolderInput, Pencil, RotateCw, SquarePen, Trash2, X } from 'lucide-react';
 import {
+  ActionBar,
   Breadcrumb,
   Button,
   FileDrop,
@@ -167,6 +168,44 @@ const UPLOADS: UploadItem[] = [
   },
 ];
 
+/** One entry nothing can be done with: it has no box. */
+const WITH_LINK: readonly FileEntry[] = [
+  ...ENTRIES,
+  { key: 'elsewhere', name: 'elsewhere', kind: 'file', size: 'Link', modified: '2026-07-01 08:00', selectable: false },
+];
+
+function SelectionSample() {
+  const [keys, setKeys] = useState<ReadonlySet<string>>(new Set([ENTRIES[1]!.key, ENTRIES[2]!.key]));
+  const none = () => setKeys(new Set());
+  return (
+    <div>
+      <p className="mb-1.5 max-w-read text-sm text-subtle">
+        Several selected: a box in front of every entry and one for all, shift for a range, Escape to put it down. The
+        entries' own actions stand back, the bar carries the ones for all of them
+      </p>
+      <FileList
+        label="Files, two selected"
+        entries={WITH_LINK}
+        empty=""
+        selection={{ keys, onChange: setKeys }}
+      />
+      {/* Room under the last entry, so the bar covers none that cannot be scrolled free. */}
+      <div className="h-16" />
+      {keys.size > 0 && (
+        <ActionBar
+          count={keys.size}
+          total={ENTRIES.length}
+          onClear={none}
+          actions={[
+            { key: 'move', label: 'Move or copy', icon: <FolderInput className="h-4 w-4" aria-hidden />, onSelect: none },
+            { key: 'delete', label: 'Delete', icon: <Trash2 className="h-4 w-4" aria-hidden />, onSelect: none, tone: 'warning' },
+          ]}
+        />
+      )}
+    </div>
+  );
+}
+
 export function FilesSample() {
   const [dropped, setDropped] = useState<UploadItem[]>([]);
   const [busy, setBusy] = useState(false);
@@ -280,6 +319,8 @@ export function FilesSample() {
           <FileList label="Files in photos" entries={MANY} empty="" />
         </div>
       </div>
+
+      <SelectionSample />
     </>
   );
 }
