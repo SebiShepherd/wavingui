@@ -11,6 +11,15 @@ on:
   push:
     branches: ['**']
 
+# One run per branch: a newer push ends the older one, except on main.
+# "To conditionally cancel currently running jobs or workflows in the same
+# concurrency group, you can specify `cancel-in-progress` as an expression":
+# https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+# (read 2026-12-29)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 permissions:
   contents: read
   pull-requests: read
