@@ -24,8 +24,12 @@ const TONE = {
  * line that is the middle of the box. The toast centres its icon because it
  * has one line and buttons. Beside buttons the first line is on their middle:
  * it is 20px high and a small button 32px, so it begins 6px lower.
+ *
+ * The box decides and not the window: in a side column on a wide screen the
+ * buttons left the words a letter's width (#80). They take half of the box at
+ * most, and long labels stand under each other there.
  */
 export function Notice({ tone = 'info', role, action, children, ref }) {
     const { ground, ink, Icon } = TONE[tone];
-    return (_jsxs("div", { ref: ref, role: role, "data-notice": tone, className: `my-4 flex scroll-my-4 flex-col gap-3 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 sm:flex-row sm:items-start sm:justify-between ${ground}`, children: [_jsxs("div", { className: `flex min-w-0 items-start gap-2 ${action ? 'sm:pt-1.5' : ''}`, children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 max-w-read break-words", children: typeof children === 'string' ? softBreaks(children) : children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2", children: action })] }));
+    return (_jsx("div", { ref: ref, role: role, "data-notice": tone, className: `@container my-4 w-full scroll-my-4 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 ${ground}`, children: _jsxs("div", { className: "flex flex-col gap-3 @lg:flex-row @lg:items-start @lg:justify-between", children: [_jsxs("div", { className: `flex min-w-0 items-start gap-2 ${action ? '@lg:pt-1.5' : ''}`, children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 max-w-read break-words", children: typeof children === 'string' ? softBreaks(children) : children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2 @lg:max-w-1/2 @lg:justify-end", children: action })] }) }));
 }

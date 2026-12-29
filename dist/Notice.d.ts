@@ -8,7 +8,7 @@ interface NoticeProps {
      * loads, which is read in its place.
      */
     readonly role?: 'status' | 'alert' | 'timer';
-    /** Buttons that belong to the message: under it on a phone, beside it from `sm`. */
+    /** Buttons that belong to the message: under it in a narrow box, beside it from 32rem. */
     readonly action?: ReactNode;
     /** A string breaks a long host name only before its domain, as in the toast. */
     readonly children: ReactNode;
@@ -31,6 +31,10 @@ interface NoticeProps {
  * line that is the middle of the box. The toast centres its icon because it
  * has one line and buttons. Beside buttons the first line is on their middle:
  * it is 20px high and a small button 32px, so it begins 6px lower.
+ *
+ * The box decides and not the window: in a side column on a wide screen the
+ * buttons left the words a letter's width (#80). They take half of the box at
+ * most, and long labels stand under each other there.
  */
 export declare function Notice({ tone, role, action, children, ref }: NoticeProps): import("react").JSX.Element;
 export {};

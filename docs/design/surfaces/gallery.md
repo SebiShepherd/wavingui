@@ -37,6 +37,9 @@ rendering can vary based on the host OS, version, settings, hardware"
 - **Sites in rows on a phone, a notice with a button, the description of a page and
   of a card** (packet 0006): nothing new to see, each stands a few pixels better.
   `e2e/alignment.spec.ts` holds the distances.
+- **A notice in a side column, and one with long labels** (packet 0007): the buttons
+  stand under the words where the box is narrow, whatever the window, and beside
+  them they take half of the box at most.
 
 ## Lists
 
