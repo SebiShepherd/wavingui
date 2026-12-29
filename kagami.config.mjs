@@ -65,6 +65,14 @@ export default {
   /** How packages are updated: how often, after what wait, and by whom. */
   dependencies: { policy: 'docs/dependency-policy.md' },
 
+  /**
+   * Whose review approves a specification. check-approval looks for that review
+   * on the pull request the status line names, on the text as it stands. A
+   * specification that says "derived, not separately approved" claims none.
+   */
+  sponsors: ['SebiShepherd'],
+  docs: { approved: /\bstatus:(?!.*\bnot separately approved\b).*\bapproved\b/i },
+
   /** Where the sources of a rule are written down. */
   references: ['docs/research', 'docs/specs'],
 
