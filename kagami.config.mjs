@@ -33,6 +33,23 @@ export default {
     /^default\.json$/,
   ],
 
+  /**
+   * `[pattern, reason]`: what every product takes over, or what acts the moment
+   * it is merged. A branch that touches one works in a packet, and the packet
+   * says what is decided there and on what it rests.
+   *
+   * Not here: a single component, whose change shows in the pictures and reaches
+   * a product with its next version; `package.json` and the workflows, because
+   * the updates of packages and actions touch them and carry no packet.
+   */
+  highPaths: [
+    [/^(css\/|theme-init\.js$)/, 'colours, sizes, distances and fonts of every product'],
+    [/^src\/index\.ts$/, 'what products may import: a name they use cannot be taken back without breaking them'],
+    [/^tools\//, 'the checks that run in the CI of every product, and can stop its work'],
+    [/^default\.json$/, 'the update rules the products read from main, in force with the merge and without a version'],
+    [/^\.github\/actions\//, 'handles the key to the private framework'],
+  ],
+
   /** The commit the framework's gates were adopted at; history before it is not judged. */
   adoptedAt: 'a1eccffee9323d198f504eb4549a3a78dff9e515',
 
@@ -50,6 +67,20 @@ export default {
 
   /** Where the sources of a rule are written down. */
   references: ['docs/research', 'docs/specs'],
+
+  /**
+   * The kit's decisions on its own words, `src/labels.tsx`, and on the gallery's
+   * samples.
+   *
+   * No `catalogue` beside it. kagami reads texts from JSON files, one per
+   * language, and refuses a text in a component. The kit ships English words only,
+   * some of them functions ("3/12 selected"), and a product hands in its own
+   * through `LabelsProvider`, from its own catalogue. The gallery is samples: of
+   * 640 texts the check would refuse, 507 stand there, and nobody translates them.
+   * Decided again when kagami has a rule for a library, at the latest on
+   * 2027-03-31.
+   */
+  copy: 'docs/copy.json',
 
   visual: {
     command: ['npx', 'playwright', 'test', 'e2e/states.spec.ts', '--grep', '@visual'],
