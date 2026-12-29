@@ -34,6 +34,9 @@ rendering can vary based on the host OS, version, settings, hardware"
   read 2026-12-29). Not taken: a box that only shows on hover, which a phone does
   not have. The behaviour stands in
   [`../../specs/0011-file-selection.md`](../../specs/0011-file-selection.md).
+- **Sites in rows on a phone, a notice with a button, the description of a page and
+  of a card** (packet 0006): nothing new to see, each stands a few pixels better.
+  `e2e/alignment.spec.ts` holds the distances.
 
 ## Lists
 
@@ -46,3 +49,16 @@ Invented samples only: this repository is public, and so are the pictures.
 ## Waiting states
 
 None: the page asks no server.
+
+## Text
+
+Read by whoever builds a product with the kit, looking for a component and its
+states. The page has no error of its own and deletes nothing.
+
+- **The title of a section and the note under it:** which component this is, and what
+  decides how it looks. Next the reader copies its use from `gallery/`.
+- **The words inside a sample:** made up, in English, long enough to wrap where a
+  product's words would, such as "The service has not answered for five minutes. What
+  is shown may be out of date, and changes are not saved until it is back."
+- **The kit's own words,** such as "Select all" and "Deselect all": from `Labels`,
+  which a product replaces with those of its language.

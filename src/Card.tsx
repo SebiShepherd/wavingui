@@ -55,7 +55,7 @@ export function CardTitle({
   return (
     <div className="mb-3">
       <h2 className="text-base font-semibold text-fg">{children}</h2>
-      {description && <p className="mt-1 max-w-read text-sm text-muted">{description}</p>}
+      {description && <p className="mt-1 max-w-read text-pretty text-sm text-muted">{description}</p>}
     </div>
   );
 }

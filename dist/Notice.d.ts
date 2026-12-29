@@ -29,7 +29,8 @@ interface NoticeProps {
  * The icon stands on the first line, also in a box of several lines: that is
  * where reading starts, and Primer and Carbon do the same (spec 0009). With one
  * line that is the middle of the box. The toast centres its icon because it
- * has one line and buttons.
+ * has one line and buttons. Beside buttons the first line is on their middle:
+ * it is 20px high and a small button 32px, so it begins 6px lower.
  */
 export declare function Notice({ tone, role, action, children, ref }: NoticeProps): import("react").JSX.Element;
 export {};
