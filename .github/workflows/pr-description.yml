@@ -6,6 +6,11 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
 
+# The last edit counts, so the check of the one before it ends.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -28,11 +33,12 @@ jobs:
 
   # A fork gets no secrets, so nothing above can judge it:
   # https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
-  # `framework gates` never reports there and blocks the merge, which is right.
+  # The required checks start on a push to this repository, so they never report
+  # there and block the merge, which is right.
   fork:
     name: from a fork, not judged
     if: github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "::notice title=A maintainer takes this over::This pull request comes from a fork. The framework's gates need a key a fork does not get, so the required check 'framework gates' never reports here and the pull request cannot be merged as it is. A maintainer reads the change and brings it onto a branch of this repository, where the gates run."
+          echo "::notice title=A maintainer takes this over::This pull request comes from a fork. The required checks run only for a branch of this repository, and one of them needs a key a fork does not get. So they never report here and the pull request cannot be merged as it is. A maintainer reads the change and brings it onto a branch of this repository, where they run."
