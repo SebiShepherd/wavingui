@@ -82,6 +82,8 @@ jobs:
             fi
             sleep 5
           done
+          # Never for an older commit: its run and that of the newer one share a
+          # concurrency group, and the later start ends the other.
           if [ "$job" = null ] || [ "$(gh api "repos/$GH_REPO/pulls/$PULL" --jq .head.sha)" != "$SHA" ]; then
             echo "No last job to run again, or a newer commit is there."
             exit 0
