@@ -1,0 +1,64 @@
+{
+  "head": "76ea5ac",
+  "base": "9c8b61d1b51aebd5f36cddf9186b96d854dc57e6",
+  "run": "my844dp2",
+  "pairs": true,
+  "states": [],
+  "beyond": [],
+  "examples": {
+    "compared": 204,
+    "first": false,
+    "undrawn": null,
+    "shown": [
+      {
+        "example": "tooltip-open",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-tooltip-open-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-tooltip-open-wide-light-after.png"
+        },
+        "equal": [
+          {
+            "example": "tooltip-open",
+            "view": "narrow-light"
+          }
+        ]
+      },
+      {
+        "example": "tooltip-open",
+        "view": "wide-dark",
+        "kind": "changed",
+        "before": {
+          "file": "example-tooltip-open-wide-dark-before.png"
+        },
+        "after": {
+          "file": "example-tooltip-open-wide-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "tooltip-open",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "before": {
+          "file": "example-tooltip-open-narrow-dark-before.png"
+        },
+        "after": {
+          "file": "example-tooltip-open-narrow-dark-after.png"
+        },
+        "equal": []
+      }
+    ],
+    "beyond": [],
+    "unsteady": [
+      {
+        "example": "tooltip-open"
+      }
+    ],
+    "gone": [],
+    "gaps": []
+  }
+}
