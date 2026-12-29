@@ -1,6 +1,6 @@
 # Packet 0006: three places a few pixels off
 
-- Status: **in progress**
+- Status: **done**
 - Started: 2026-12-29T14:05:00+01:00
 - Issue: #72
 - Appetite: **sitting**
@@ -36,6 +36,6 @@
 
 ## Done when
 
-- [ ] gate: check-packet-done
-- [ ] test: npm run check
-- [ ] test: npm run e2e
+- [x] gate: check-packet-done
+- [x] test: npm run check
+- [x] test: npm run e2e
