@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ChangeEvent } from 'react';
 import { Check, Minus } from 'lucide-react';
 
 interface CheckboxProps {
@@ -8,7 +8,7 @@ interface CheckboxProps {
    * select-all has anything to say here; a row's own box is on or off.
    */
   readonly someChecked?: boolean;
-  readonly onChange: () => void;
+  readonly onChange: (event: ChangeEvent<HTMLInputElement>) => void;
   /** What is being selected: "Select HD-2026-0001". Never just "Select". */
   readonly label: string;
   readonly className?: string;

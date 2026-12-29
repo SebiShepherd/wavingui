@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Tag, Trash2 } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
 import { ActionBar, type BarItem } from './ActionBar';
+import { LabelsProvider } from './labels';
 import { useModalPresence } from './modal';
 
 const noop = () => undefined;
@@ -113,6 +114,29 @@ describe('ActionBar', () => {
     expect(screen.getByText('#')).toBeTruthy();
   });
 
+  it('measures itself again after a dialog took it away', () => {
+    const watched: Element[] = [];
+    vi.stubGlobal('ResizeObserver', class {
+      observe(e: Element) { watched.push(e); }
+      disconnect() { watched.length = 0; }
+    });
+    function Dialog() {
+      useModalPresence();
+      return null;
+    }
+    const at = (asking: boolean) => (
+      <>
+        <ActionBar count={1} total={2} actions={[]} onClear={noop} />
+        {asking && <Dialog />}
+      </>
+    );
+    const { rerender } = render(at(false));
+    rerender(at(true));
+    rerender(at(false));
+    expect(watched.at(-1)).toBe(screen.getByRole('toolbar').parentElement);
+    vi.unstubAllGlobals();
+  });
+
   it('renders a menu verb the caller composed', () => {
     const actions: BarItem[] = [
       { key: 'tag', node: <button type="button">Tag</button> },
@@ -160,6 +184,17 @@ describe('ActionBar', () => {
     expect(screen.getByRole('toolbar').parentElement?.className).toContain('pb-11');
   });
 
+
+  it('has its name in the words of the product', () => {
+    render(
+      <LabelsProvider
+        labels={{ selected: (count, total) => `${count}/${total} ausgewählt`, actionsFor: (subject) => `Aktionen für ${subject}` }}
+      >
+        <ActionBar count={2} total={8} onClear={noop} actions={[]} />
+      </LabelsProvider>,
+    );
+    expect(screen.getByRole('toolbar', { name: 'Aktionen für 2/8 ausgewählt' })).toBeTruthy();
+  });
 });
 
 // The budget itself (`ACTION_BUDGET`) is asserted by each product against its

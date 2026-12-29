@@ -134,7 +134,9 @@ export function FloatingBar({ children, label, role = 'toolbar', inset = true, w
         });
         observer.observe(box);
         return () => observer.disconnect();
-    }, []);
+        // A dialog takes the bar away and brings back a new element: watched only
+        // once, the bar measured the old one, zero wide, and lost its words.
+    }, [modal]);
     if (modal)
         return null;
     return (_jsx("div", { ref: (node) => {

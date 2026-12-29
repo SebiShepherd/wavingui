@@ -9,6 +9,7 @@ export const ENGLISH = {
     deselect: 'Deselect (Esc)',
     deselectAll: 'Deselect all',
     selected: (count, total) => (total === undefined ? `${count} selected` : `${count}/${total} selected`),
+    actionsFor: (subject) => `Actions for ${subject}`,
     customColour: 'Custom colour',
     noColour: 'No colour set',
     saturationBrightness: 'Saturation and brightness',
@@ -31,6 +32,8 @@ export const ENGLISH = {
     file: 'File',
     size: 'Size',
     modified: 'Modified',
+    selectAll: 'Select all',
+    selectEntry: (name) => `Select ${name}`,
     uploaded: 'Uploaded',
     moreLines: (count) => `and ${count} more`,
 };

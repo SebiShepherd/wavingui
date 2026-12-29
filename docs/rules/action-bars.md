@@ -177,6 +177,8 @@ overflow`. The selector is first, which is where PatternFly puts a bulk
   to the end of the page. A bar at the end of the document means selecting a row
   at the top and then scrolling past everything to act on it, and on a phone the
   window's bottom edge is also where the thumb is.
+- **The list leaves room under its last row** while the bar is there, at least the bar's
+  own height, or that row can never be scrolled out from under it.
 - The contents have to fit inside the bar, not merely inside the window. The app
   shell is `overflow-hidden`, so a bar wider than its box is clipped rather than
   scrolled: every "no horizontal overflow" check passes while the way out of a

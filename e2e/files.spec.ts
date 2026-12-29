@@ -175,3 +175,50 @@ test('an upload line says how far it is, that it arrived, or why it failed', asy
   await expect(uploads.getByRole('button', { name: 'Remove x.php' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+/** A selection: the box is hit in 44px, and it moves nothing but itself. */
+for (const width of [390, 1280] as const) {
+  test(`boxes to select several at ${width}`, async ({ page }) => {
+    await open(page, width, 'light');
+    const list = page.getByRole('list', { name: 'Files, two selected' });
+    await list.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const rows = list.getByRole('listitem');
+    await expect(rows).toHaveCount(8);
+    await expect(list.getByRole('checkbox')).toHaveCount(7);
+    await expect(page.getByRole('toolbar', { name: 'Actions for 2/7 selected' })).toBeVisible();
+    // Its own actions are out of reach while the bar is there.
+    await expect(rows.first().locator('[inert] button')).toHaveCount(2);
+
+    // Boxes, tiles and names line up, also in the entry without a box; the tile is as far from the name as without boxes.
+    const left = await rows.evaluateAll((items) =>
+      items.map((li) => {
+        const x = (el: Element) => Math.round(el.getBoundingClientRect().left);
+        const tile = li.querySelector('[role="img"]')!;
+        return { tile: x(tile), gap: Math.round(li.querySelector('.font-medium')!.getBoundingClientRect().left - tile.getBoundingClientRect().right) };
+      }),
+    );
+    expect(new Set(left.map((l) => l.tile)).size).toBe(1);
+    expect(new Set(left.map((l) => l.gap)).size).toBe(1);
+
+    // 21px from the middle of the box still hit it, in every direction.
+    const box = rows.first().getByRole('checkbox');
+    await rows.first().evaluate((li) => li.scrollIntoView({ block: 'center' }));
+    const at = (await box.boundingBox())!;
+    for (const [dx, dy] of [[-21, 0], [21, 0], [0, -21], [0, 21]] as const) {
+      const before = await box.isChecked();
+      await page.mouse.click(at.x + 8 + dx, at.y + 8 + dy);
+      expect(await box.isChecked(), `${dx} ${dy}`).toBe(!before);
+    }
+
+    // Shift takes the range, a click on the words above takes all, Escape puts it down, and the bar goes with it.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('toolbar', { name: /^Actions for .*\/7 selected$/ })).toHaveCount(0);
+    await rows.nth(1).getByRole('checkbox').click();
+    await rows.nth(4).getByRole('checkbox').click({ modifiers: ['Shift'] });
+    await expect(page.getByRole('toolbar', { name: 'Actions for 4/7 selected' })).toBeVisible();
+    await page.locator('span', { hasText: /^Select all$/ }).last().click();
+    await expect(page.getByRole('toolbar', { name: 'Actions for 7/7 selected' })).toBeVisible();
+    await expect(rows.nth(7).getByRole('checkbox')).toHaveCount(0);
+  });
+}

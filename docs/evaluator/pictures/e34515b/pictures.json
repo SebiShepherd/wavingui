@@ -1,0 +1,96 @@
+{
+  "head": "e34515b",
+  "base": "943f986b0fc92f53822e60eaa86ac39c486d0a59",
+  "run": "my8jpnrf",
+  "pairs": true,
+  "states": [],
+  "beyond": [],
+  "examples": {
+    "compared": 212,
+    "first": false,
+    "undrawn": null,
+    "shown": [
+      {
+        "example": "file-list-selected",
+        "view": "wide-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-file-list-selected-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "wide-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-file-list-selected-wide-dark-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "narrow-light",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-file-list-selected-narrow-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "narrow-dark",
+        "kind": "new",
+        "before": null,
+        "after": {
+          "file": "example-file-list-selected-narrow-dark-after.png"
+        },
+        "equal": []
+      }
+    ],
+    "beyond": [],
+    "unsteady": [],
+    "gone": [],
+    "gaps": [
+      {
+        "file": "gallery/FilesSample.tsx",
+        "from": 179,
+        "to": 179,
+        "why": "did not run"
+      },
+      {
+        "file": "src/FileList.tsx",
+        "from": 109,
+        "to": 109,
+        "why": "did not run"
+      },
+      {
+        "file": "src/FileList.tsx",
+        "from": 116,
+        "to": 120,
+        "why": "did not run"
+      },
+      {
+        "file": "src/FileList.tsx",
+        "from": 122,
+        "to": 126,
+        "why": "did not run"
+      },
+      {
+        "file": "src/FileList.tsx",
+        "from": 128,
+        "to": 128,
+        "why": "did not run"
+      },
+      {
+        "file": "src/FileList.tsx",
+        "from": 174,
+        "to": 174,
+        "why": "did not run"
+      }
+    ]
+  }
+}

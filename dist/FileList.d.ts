@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 /**
  * The entries of one folder: kind, name, size, last change and the entry's
  * own actions.
@@ -16,6 +16,14 @@ import type { ReactNode } from 'react';
  * The product sorts, formats size and date in its own language, and brings
  * the actions (`IconButton`s named after the entry, at most four). Loading,
  * error and empty replace the list, as in `Table`.
+ *
+ * With `selection` every entry has a box in front, always there, and one for
+ * all of them stands above. Shift takes everything since the last box, Escape
+ * puts the selection down. The name still opens the entry: only the box
+ * selects. While something is selected the entries' own actions are switched
+ * off at their place, because beside a bar over several they read as its
+ * buttons (Carbon, data table, batch actions). The product shows that bar
+ * (`ActionBar`) and leaves room for it under the list.
  */
 export interface FileEntry {
     readonly key: string;
@@ -27,6 +35,13 @@ export interface FileEntry {
     readonly size?: string;
     readonly modified?: ReactNode;
     readonly actions?: ReactNode;
+    /** `false` for an entry nothing can be done with, such as a link: it has no box, and "select all" leaves it out. */
+    readonly selectable?: boolean;
+}
+export interface FileSelection {
+    /** The keys of the selected entries. */
+    readonly keys: ReadonlySet<string>;
+    readonly onChange: (keys: ReadonlySet<string>) => void;
 }
 interface FileListProps {
     /** The list's accessible name, e.g. the folder's path. */
@@ -38,6 +53,8 @@ interface FileListProps {
     readonly error?: ReactNode;
     /** Replaces the list when the folder is empty. The product says what to do next. */
     readonly empty: ReactNode;
+    /** Boxes to select several. Without it the list has none. */
+    readonly selection?: FileSelection | undefined;
 }
-export declare function FileList({ label, entries, loading, error, empty }: FileListProps): import("react").JSX.Element;
+export declare function FileList({ label, entries, loading, error, empty, selection }: FileListProps): import("react").JSX.Element;
 export {};

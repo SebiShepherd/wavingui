@@ -22,6 +22,19 @@ Taken: both. Before and after are drawn in one run on one machine, because "brow
 rendering can vary based on the host OS, version, settings, hardware"
 (<https://playwright.dev/docs/test-snapshots>, read 2026-12-27).
 
+## States
+
+- **Files, several selected** (packet 0005): two of eight entries, one of them
+  without a box, so a picture shows the washed rows, the box over all half
+  filled, the actions of the rows switched off at their place, and the bar with
+  its words on a wide page and with icons alone on a phone. Taken from Nextcloud
+  Files: a box per entry that is always there, shift for a range, Escape puts it
+  down
+  (<https://raw.githubusercontent.com/nextcloud/server/master/apps/files/src/components/FileEntry/FileEntryCheckbox.vue>,
+  read 2026-12-29). Not taken: a box that only shows on hover, which a phone does
+  not have. The behaviour stands in
+  [`../../specs/0011-file-selection.md`](../../specs/0011-file-selection.md).
+
 ## Lists
 
 None of its own. The samples have a fixed length, written in `gallery/`.

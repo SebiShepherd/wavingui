@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { Breadcrumb } from './Breadcrumb';
+import { Dialog } from './Dialog';
 import { FileList } from './FileList';
 import { LabelsProvider } from './labels';
 import { FileDrop, UploadButton, UploadList } from './Upload';
@@ -82,6 +84,93 @@ describe('FileList', () => {
     expect(screen.getByText('This folder is empty.')).toBeTruthy();
     rerender(<FileList label="Files" entries={entries} empty="" error="Could not read the folder." />);
     expect(screen.getByRole('alert').textContent).toBe('Could not read the folder.');
+  });
+});
+
+describe('FileList with a selection', () => {
+  const names = ['img', 'a.html', 'b.html', 'c.html', 'elsewhere'];
+  const entries = names.map((name) => ({
+    key: name,
+    name,
+    kind: name === 'img' ? ('folder' as const) : ('file' as const),
+    actions: <button type="button">{`Delete ${name}`}</button>,
+    ...(name === 'elsewhere' ? { selectable: false } : {}),
+  }));
+  function Sample({ dialog = false }: { readonly dialog?: boolean }) {
+    const [keys, onChange] = useState<ReadonlySet<string>>(new Set());
+    return (
+      <>
+        <FileList label="Files" entries={entries} empty="" selection={{ keys, onChange }} />
+        {dialog && (
+          <Dialog title="Ask" onClose={() => undefined}>
+            <button type="button">Fine</button>
+          </Dialog>
+        )}
+      </>
+    );
+  }
+  const box = (name: string) => screen.getByRole<HTMLInputElement>('checkbox', { name });
+  const chosen = () => names.slice(0, 4).filter((name) => box(`Select ${name}`).checked);
+
+  it('has no box without it', () => {
+    render(<FileList label="Files" entries={entries} empty="" />);
+    expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  });
+
+  it('gives every entry a box but the one nothing can be done with, and says the count', () => {
+    render(<Sample />);
+    expect(screen.getAllByRole('checkbox')).toHaveLength(5);
+    expect(screen.queryByRole('checkbox', { name: 'Select elsewhere' })).toBeNull();
+    fireEvent.click(box('Select a.html'));
+    expect(chosen()).toEqual(['a.html']);
+    expect(box('Select all').indeterminate).toBe(true);
+    expect(screen.getByRole('status').textContent).toBe('1/4 selected');
+  });
+
+  it('takes all with the box above, and puts all down with it', () => {
+    render(<Sample />);
+    fireEvent.click(box('Select a.html'));
+    fireEvent.click(box('Select all'));
+    expect(chosen()).toEqual(['img', 'a.html', 'b.html', 'c.html']);
+    expect(screen.getByRole('status').textContent).toBe('4/4 selected');
+    fireEvent.click(box('Select all'));
+    expect(chosen()).toEqual([]);
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
+  it('takes everything between two boxes with shift, in both directions', () => {
+    render(<Sample />);
+    fireEvent.click(box('Select c.html'));
+    fireEvent.click(box('Select a.html'), { shiftKey: true });
+    expect(chosen()).toEqual(['a.html', 'b.html', 'c.html']);
+    fireEvent.click(box('Select b.html'), { shiftKey: true });
+    expect(chosen()).toEqual(['c.html']);
+  });
+
+  it("switches the entries' own actions off while something is selected", () => {
+    render(<Sample />);
+    const actions = () => screen.getByText('Delete a.html').parentElement!;
+    expect(actions().hasAttribute('inert')).toBe(false);
+    fireEvent.click(box('Select b.html'));
+    expect(actions().hasAttribute('inert')).toBe(true);
+    fireEvent.click(box('Select b.html'));
+    expect(actions().hasAttribute('inert')).toBe(false);
+  });
+
+  it('puts the selection down with Escape, but leaves Escape to an open dialog', () => {
+    const { rerender } = render(<Sample />);
+    fireEvent.click(box('Select b.html'));
+    rerender(<Sample dialog />);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(chosen()).toEqual(['b.html']);
+    rerender(<Sample />);
+  });
+
+  it('puts the selection down with Escape', () => {
+    render(<Sample />);
+    fireEvent.click(box('Select b.html'));
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(chosen()).toEqual([]);
   });
 });
 

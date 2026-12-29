@@ -16,6 +16,8 @@ export interface Labels {
     readonly deselect: string;
     readonly deselectAll: string;
     readonly selected: (count: number, total?: number) => string;
+    /** The name of an `ActionBar`, around what `selected` says. */
+    readonly actionsFor: (subject: string) => string;
     readonly customColour: string;
     readonly noColour: string;
     readonly saturationBrightness: string;
@@ -43,6 +45,9 @@ export interface Labels {
     readonly file: string;
     readonly size: string;
     readonly modified: string;
+    /** `FileList` with a selection: the box above the entries, and the one of each. */
+    readonly selectAll: string;
+    readonly selectEntry: (name: string) => string;
     /** `UploadList`: a file that arrived. */
     readonly uploaded: string;
     /** `Tile` with `lines`: the line after the first two, for the rest. */

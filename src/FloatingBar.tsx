@@ -199,7 +199,9 @@ export function FloatingBar({
     });
     observer.observe(box);
     return () => observer.disconnect();
-  }, []);
+    // A dialog takes the bar away and brings back a new element: watched only
+    // once, the bar measured the old one, zero wide, and lost its words.
+  }, [modal]);
 
   if (modal) return null;
 
