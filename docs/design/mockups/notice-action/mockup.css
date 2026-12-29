@@ -1,0 +1,74 @@
+/*
+ * A mock-up, not the kit: the real `Notice` and `Button` with one block of rules
+ * per alternative, so the sponsor can choose from what the kit really draws.
+ * Outside every layer, so these rules win over the utilities.
+ */
+@import '../../../../css/wavingui.css';
+@source '../../../../src';
+@source './';
+
+:is(.alt-a, .alt-b, .alt-c) [data-notice] button:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* A: the words alone, as the toast already draws its action. */
+.alt-a [data-notice] button:not(:disabled) {
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.alt-a [data-notice] button:not(:disabled):hover {
+  background: var(--color-surface);
+}
+.alt-a [data-notice] button:disabled {
+  padding-inline: 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 600;
+}
+.alt-a [data-notice] > div:last-child:not(:first-child) {
+  margin-inline: 1rem -0.375rem;
+}
+
+/* B: a button on the kit's surface with the ink of the text; a second one is words alone. */
+.alt-b [data-notice] button:not(:disabled) {
+  color: var(--color-fg);
+}
+.alt-b [data-notice] button:first-child:not(:disabled) {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.alt-b [data-notice] button:not(:disabled):hover {
+  background: var(--color-surface-raised);
+}
+
+/* C: frame and words in the ink of the tone; a second one is words alone. */
+.alt-c [data-notice] button:not(:disabled) {
+  font-weight: 600;
+  color: var(--tone);
+}
+.alt-c [data-notice] button:first-child:not(:disabled) {
+  border-color: var(--tone);
+}
+.alt-c [data-notice] button:not(:disabled):hover {
+  background: var(--color-surface);
+}
+.alt-c [data-notice='info'] { --tone: var(--color-accent); }
+.alt-c [data-notice='success'] { --tone: var(--color-success); }
+.alt-c [data-notice='warning'] { --tone: var(--color-warning); }
+.alt-c [data-notice='danger'] { --tone: var(--color-danger); }
+
+/* D: every secondary button of the kit, wherever it stands. */
+.alt-d button.border-border:not(:disabled) {
+  border-color: var(--color-faint);
+  background: var(--color-surface);
+  color: var(--color-fg);
+}
+.alt-d button.border-border:not(:disabled):hover {
+  background: var(--color-surface-raised);
+}
+
+/* An application with an accent of its own, invented. */
+.own-accent { --color-accent: #0f766e; --color-accent-wash: #e0f4f1; }
+.dark .own-accent { --color-accent: #4fc4b8; --color-accent-wash: #12332f; }
