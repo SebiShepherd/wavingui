@@ -29,6 +29,13 @@ const copy = (works) => async (page) => {
   await press('Copy key', 1)(page);
 };
 
+/** Focus opens a tooltip. The browser's own outline on the sample's button is left out: its round edge came out one pixel different now and then. */
+const focusUnseen = (name) => async (page) => {
+  const button = page.getByRole('button', { name });
+  await button.evaluate((element) => (element.style.outline = 'none'));
+  await button.focus();
+};
+
 /** Section, and what is done in it before the picture of the whole window. */
 const OPENED = {
   'confirm-dialog-open': ['Confirm dialog', press('Delete limit')],
@@ -38,7 +45,7 @@ const OPENED = {
   'dialog-open-long': ['Dialog', press('Show every step')],
   'dialog-open-typing': ['Dialog', press('Type to confirm')],
   'split-button-open': ['Split button', press('Other statuses')],
-  'tooltip-open': ['Tooltip', (page) => page.getByRole('button', { name: 'Opens top' }).focus()],
+  'tooltip-open': ['Tooltip', focusUnseen('Opens top')],
   'toast-shown': ['Toast', press('Show one with Undo')],
   'toast-error-shown': ['Toast', press('Show an error')],
 };
