@@ -967,7 +967,7 @@ export function Gallery() {
             action={
               <>
                 <Button size="sm">Finish setting up a sync</Button>
-                <Button size="sm">See what is out of date</Button>
+                <Button size="sm">Show outdated calendars</Button>
               </>
             }
           >
@@ -975,7 +975,7 @@ export function Gallery() {
           </Notice>
           {/* A side column: narrow, whatever the window. */}
           <div className="my-4 max-w-80">
-            <Notice tone="danger" action={<Button size="sm">See when the room is free</Button>}>
+            <Notice tone="danger" action={<Button size="sm">Show the next free room</Button>}>
               The room was not booked. It is taken at that time.
             </Notice>
             <Notice
@@ -983,7 +983,7 @@ export function Gallery() {
               action={
                 <>
                   <Button size="sm">Finish setting up a sync</Button>
-                  <Button size="sm">See what is out of date</Button>
+                  <Button size="sm">Show outdated calendars</Button>
                 </>
               }
             >

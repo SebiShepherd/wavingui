@@ -1,6 +1,6 @@
 # Packet 0007: a notice follows its own width
 
-- Status: **done**
+- Status: **waiting for the sponsor**
 - Started: 2026-12-30T00:15:00+01:00
 - Issue: #80
 - Appetite: **sitting**
@@ -45,3 +45,4 @@ it at most. Half of 32rem holds a label of about 30 characters.
 - [x] gate: check-packet-done
 - [x] test: npm run check
 - [x] test: npm run e2e
+- [ ] human: as sponsor, on `gallery`, section "Notices", reads the invented sample texts in their state; they reach no product
