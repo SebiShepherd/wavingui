@@ -11,7 +11,8 @@
   mouse, keyboard and finger, and a screen reader hears the name of the bar over
   them in the product's own language
 - Output: `src/FileList.tsx`, `src/ActionBar.tsx`, `src/Checkbox.tsx`,
-  `src/labels.tsx`, a sample in the gallery, unit and browser tests,
+  `src/labels.tsx`, `src/FloatingBar.tsx` (after a dialog the bar measured an
+  element that was gone and lost its words; found in WavingPanel), a sample in the gallery, unit and browser tests,
   `docs/specs/0011-file-selection.md`
 - Tools: the unit tests, the browser tests and the drawn examples
 - Boundaries: a list without `selection` does not change. No dialog for a target

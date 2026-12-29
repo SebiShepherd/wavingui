@@ -114,6 +114,29 @@ describe('ActionBar', () => {
     expect(screen.getByText('#')).toBeTruthy();
   });
 
+  it('measures itself again after a dialog took it away', () => {
+    const watched: Element[] = [];
+    vi.stubGlobal('ResizeObserver', class {
+      observe(e: Element) { watched.push(e); }
+      disconnect() { watched.length = 0; }
+    });
+    function Dialog() {
+      useModalPresence();
+      return null;
+    }
+    const at = (asking: boolean) => (
+      <>
+        <ActionBar count={1} total={2} actions={[]} onClear={noop} />
+        {asking && <Dialog />}
+      </>
+    );
+    const { rerender } = render(at(false));
+    rerender(at(true));
+    rerender(at(false));
+    expect(watched.at(-1)).toBe(screen.getByRole('toolbar').parentElement);
+    vi.unstubAllGlobals();
+  });
+
   it('renders a menu verb the caller composed', () => {
     const actions: BarItem[] = [
       { key: 'tag', node: <button type="button">Tag</button> },
