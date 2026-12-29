@@ -1,6 +1,6 @@
 # Packet 0007: a notice follows its own width
 
-- Status: **waiting for the sponsor**
+- Status: **awaiting acceptance**
 - Started: 2026-12-30T00:15:00+01:00
 - Issue: #80
 - Appetite: **sitting**
