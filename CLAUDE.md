@@ -18,7 +18,7 @@ in `.github/kagami-version`, called `<kagami>` below.
   node <kagami>/tools/pictures.mjs --describe <pull request>
   ```
 
-  The run draws every example on main and on the branch, 192 pictures each time,
+  The run draws every example on main and on the branch, 208 pictures each time,
   narrow and wide, light and dark, and shows what differs. That takes 10 to 20
   minutes. A changed line no example drew is named as a gap: add the example. A
   state that needs a click gets a line in `OPENED` in `e2e/draw-examples.mjs`.

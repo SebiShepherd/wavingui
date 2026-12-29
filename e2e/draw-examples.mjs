@@ -38,6 +38,8 @@ const focusUnseen = (name) => async (page) => {
 
 /** Section, and what is done in it before the picture of the whole window. */
 const OPENED = {
+  // The kit's own ring, as the keyboard brings it. Not in "Buttons": the running ones there turn.
+  'button-focused': ['Page header', (page) => page.getByRole('button', { name: 'New limit' }).focus()],
   'confirm-dialog-open': ['Confirm dialog', press('Delete limit')],
   'copy-buttons-copied': ['Copy buttons', copy(true)],
   'copy-buttons-refused': ['Copy buttons', copy(false)],
