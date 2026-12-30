@@ -26,11 +26,15 @@ interface NoticeProps {
  * keeps 16px to whatever stands above and below it; block margins collapse, so
  * a neighbour's own distance does not add up.
  *
- * The icon stands on the first line, also in a box of several lines: that is
+ * The words take the width of the box and not a reading width of their own: a
+ * message is one or two sentences, and a cap left a single word on the second
+ * line of a box with room beside it (spec 0009, "The width of the words"). Where
+ * they wrap, `text-pretty` keeps the last line from being one word.
+ *
+ * Words and buttons beside each other share one middle, whichever of the two is
+ * higher. The icon stays on the first line, also in a box of several: that is
  * where reading starts, and Primer and Carbon do the same (spec 0009). With one
- * line that is the middle of the box. The toast centres its icon because it
- * has one line and buttons. Beside buttons the first line is on their middle:
- * it is 20px high and a small button 32px, so it begins 6px lower.
+ * line that is the middle of the box.
  *
  * The box decides and not the window: in a side column on a wide screen the
  * buttons left the words a letter's width (#80). They take half of the box at

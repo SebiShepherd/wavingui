@@ -19,11 +19,15 @@ const TONE = {
  * keeps 16px to whatever stands above and below it; block margins collapse, so
  * a neighbour's own distance does not add up.
  *
- * The icon stands on the first line, also in a box of several lines: that is
+ * The words take the width of the box and not a reading width of their own: a
+ * message is one or two sentences, and a cap left a single word on the second
+ * line of a box with room beside it (spec 0009, "The width of the words"). Where
+ * they wrap, `text-pretty` keeps the last line from being one word.
+ *
+ * Words and buttons beside each other share one middle, whichever of the two is
+ * higher. The icon stays on the first line, also in a box of several: that is
  * where reading starts, and Primer and Carbon do the same (spec 0009). With one
- * line that is the middle of the box. The toast centres its icon because it
- * has one line and buttons. Beside buttons the first line is on their middle:
- * it is 20px high and a small button 32px, so it begins 6px lower.
+ * line that is the middle of the box.
  *
  * The box decides and not the window: in a side column on a wide screen the
  * buttons left the words a letter's width (#80). They take half of the box at
@@ -31,5 +35,5 @@ const TONE = {
  */
 export function Notice({ tone = 'info', role, action, children, ref }) {
     const { ground, ink, Icon } = TONE[tone];
-    return (_jsx("div", { ref: ref, role: role, "data-notice": tone, className: `@container my-4 w-full scroll-my-4 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 ${ground}`, children: _jsxs("div", { className: "flex flex-col gap-3 @lg:flex-row @lg:items-start @lg:justify-between", children: [_jsxs("div", { className: `flex min-w-0 items-start gap-2 ${action ? '@lg:pt-1.5' : ''}`, children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 max-w-read break-words", children: typeof children === 'string' ? softBreaks(children) : children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2 @lg:max-w-1/2 @lg:justify-end", children: action })] }) }));
+    return (_jsx("div", { ref: ref, role: role, "data-notice": tone, className: `@container my-4 w-full scroll-my-4 rounded-field px-3.5 py-2.5 text-sm text-fg first:mt-0 last:mb-0 ${ground}`, children: _jsxs("div", { className: "flex flex-col gap-3 @lg:flex-row @lg:items-center @lg:justify-between", children: [_jsxs("div", { className: "flex min-w-0 items-start gap-2", children: [_jsx(Icon, { className: `mt-0.5 h-4 w-4 shrink-0 ${ink}`, "aria-hidden": true }), _jsx("div", { className: "min-w-0 text-pretty break-words", children: typeof children === 'string' ? softBreaks(children) : children })] }), action && _jsx("div", { className: "flex shrink-0 flex-wrap gap-2 @lg:max-w-1/2 @lg:justify-end", children: action })] }) }));
 }
