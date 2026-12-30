@@ -33,7 +33,7 @@ Width of the words, in a window of 1280px.
 
 | Box | Buttons | Before | After |
 | --- | --- | --- | --- |
-| 320px | one, a long label | 79px | 268px, buttons under them |
+| 320px | one, a long label | 69px | 268px, buttons under them |
 | 320px | two long labels, 23 and 24 characters | 0px, the first button over them | 268px, buttons under them |
 | width of the page | the same two | 495px | 495px |
 
