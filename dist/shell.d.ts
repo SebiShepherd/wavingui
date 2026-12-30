@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { type ThemeChoice } from './theme';
 /**
  * The application frame: a rail on the left, one global bar above the content,

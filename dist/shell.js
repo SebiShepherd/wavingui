@@ -1,8 +1,10 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { IconButton } from './Button';
 import { useLabels } from './labels';
 import { useLink } from './link';
+import { FADE_BELOW, moreBelow } from './scroll';
 import { resolveTheme } from './theme';
 import { Tooltip } from './Tooltip';
 /**
@@ -28,7 +30,9 @@ export function AppFrame({ rail, bar, children, }) {
 export function TopBar({ children }) {
     return (_jsx("header", { className: "flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4", children: children }));
 }
-const RAIL_TARGET = 'grid h-10 w-10 place-items-center rounded-[10px]';
+const RAIL_TARGET = 'grid h-10 w-10 shrink-0 scroll-my-8 place-items-center rounded-[10px]';
+/** The fade's height, and `scroll-my-8` for an entry reached by Tab: what is shown stands clear of it. */
+const REVEAL = 32;
 /**
  * Icons-only navigation, 56px wide.
  *
@@ -44,12 +48,32 @@ const RAIL_TARGET = 'grid h-10 w-10 place-items-center rounded-[10px]';
 export function Rail({ brand, items, footer, }) {
     const L = useLabels();
     const Link = useLink();
+    const nav = useRef(null);
+    const [more, setMore] = useState(false);
+    const active = items.find((item) => item.active)?.id;
+    // On a window too low for all entries (a phone held sideways) they scroll and
+    // the footer stays. The active one is brought into view, by the box alone:
+    // `scrollIntoView` would move the page around the rail too.
+    useEffect(() => {
+        const el = nav.current;
+        if (!el || typeof ResizeObserver === 'undefined')
+            return;
+        const observer = new ResizeObserver(() => {
+            const box = el.getBoundingClientRect();
+            const entry = el.querySelector('[aria-current]')?.getBoundingClientRect();
+            if (entry)
+                el.scrollTop += Math.max(0, entry.bottom + REVEAL - box.bottom) + Math.min(0, entry.top - REVEAL - box.top);
+            setMore(moreBelow(el));
+        });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [active, items.length]);
     return (
     // `--rail-top`: on a phone the page's own padding, so the brand mark is
     // level with the page title; from `sm`, and under a global bar
     // (`AppFrame`), 12px, as far from the top as from the sides. See
     // `--page-pad` in css/wavingui.css.
-    _jsxs("aside", { className: "flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2", children: [brand ? _jsx("div", { className: "mb-3", children: brand }) : null, _jsx("nav", { "aria-label": L.navigation, className: "flex flex-1 flex-col items-center gap-1", children: items.map((item) => item.soon ? (_jsx(Tooltip, { label: L.comingSoon(item.label), side: "right", children: _jsx("span", { "aria-label": L.comingSoon(item.label), "aria-disabled": true, className: `${RAIL_TARGET} cursor-not-allowed text-faint`, children: item.icon }) }, item.id)) : (_jsx(Tooltip, { label: item.label, side: "right", children: _jsx(Link, { href: item.href, "aria-label": item.label, "aria-current": item.active ? 'page' : undefined, className: `${RAIL_TARGET} transition-press ${item.active
+    _jsxs("aside", { className: "flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2", children: [brand ? _jsx("div", { className: "mb-3", children: brand }) : null, _jsx("nav", { ref: nav, "aria-label": L.navigation, onScroll: (event) => setMore(moreBelow(event.currentTarget)), className: `-mt-1 flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto pt-1 pb-1 -mb-1 [scrollbar-width:none] ${more ? FADE_BELOW : ''}`, children: items.map((item) => item.soon ? (_jsx(Tooltip, { label: L.comingSoon(item.label), side: "right", children: _jsx("span", { "aria-label": L.comingSoon(item.label), "aria-disabled": true, className: `${RAIL_TARGET} cursor-not-allowed text-faint`, children: item.icon }) }, item.id)) : (_jsx(Tooltip, { label: item.label, side: "right", children: _jsx(Link, { href: item.href, "aria-label": item.label, "aria-current": item.active ? 'page' : undefined, className: `${RAIL_TARGET} transition-press ${item.active
                             ? 'bg-accent-wash text-accent'
                             : 'text-muted hover:bg-surface-raised hover:text-fg'}`, children: item.icon }) }, item.id))) }), footer ? _jsx("div", { className: "mt-1 flex w-full flex-col items-center gap-1 px-1", children: footer }) : null] }));
 }

@@ -337,6 +337,28 @@ test.describe('where the rail mark sits (spec 0001, v0.7.1 and v0.7.2)', () => {
   });
 });
 
+test('in a low window the rail scrolls its destinations, keeps the foot and shows the active one (packet 0008)', async ({ page }) => {
+  await openGallery(page);
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Rail in a low window', exact: true }) });
+  const [first, second] = [section.locator('aside').first(), section.locator('aside').nth(1)];
+  // Both boxes in one look: the fonts may still move the page between two.
+  const inside = (rail: typeof first, name: string, part = 'nav') =>
+    rail.evaluate((aside, [name, part]) => {
+      const [box, target] = [part === 'aside' ? aside : aside.querySelector(part), aside.querySelector(`[aria-label="${name}"]`)].map((el) => el?.getBoundingClientRect());
+      if (!box || !target) throw new Error('rail parts not found');
+      return target.top >= box.top && target.bottom <= box.bottom;
+    }, [name, part] as const);
+  const fades = (rail: typeof first) => rail.locator('nav').evaluate((el) => getComputedStyle(el).maskImage !== 'none');
+  // The page around the rail stays where it is when the active destination is brought into view.
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect([await inside(first, 'Sign out', 'aside'), await inside(second, 'Sign out', 'aside')], 'the foot stays in the rail').toEqual([true, true]);
+  expect([await inside(first, 'Access'), await inside(first, 'Wiki'), await fades(first)]).toEqual([true, false, true]);
+  expect([await inside(second, 'Wiki'), await inside(second, 'Home'), await fades(second)]).toEqual([true, false, false]);
+
+  await first.getByRole('link', { name: 'Wiki' }).focus();
+  expect([await inside(first, 'Wiki'), await fades(first)], 'reached by keyboard').toEqual([true, false]);
+});
+
 test.describe('a running button (spec 0001, v0.7.2)', () => {
   test('keeps its width, its focus and its name, and takes no second click', async ({ page }) => {
     await openGallery(page);

@@ -39,5 +39,6 @@
   "kind-tiles": "Kind tiles",
   "kind-rows": "Rows with a kind and a status",
   "pager": "Pager",
-  "rail-beside-page": "Rail beside a page"
+  "rail-beside-page": "Rail beside a page",
+  "rail-low": "Rail in a low window"
 }
