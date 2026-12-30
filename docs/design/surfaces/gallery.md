@@ -37,6 +37,14 @@ rendering can vary based on the host OS, version, settings, hardware"
 - **Sites in rows on a phone, a notice with a button, the description of a page and
   of a card** (packet 0006): nothing new to see, each stands a few pixels better.
   `e2e/alignment.spec.ts` holds the distances.
+- **Rail in a low window** (packet 0008): a rail of 352px with seven
+  destinations, twice, with the second and with the last one active, so a
+  picture shows the fade where more follow, the controls at the foot in their
+  place, and the active destination in view. Taken from Flutter's navigation
+  rail: the destinations scroll, what stands at the end does not
+  (<https://raw.githubusercontent.com/flutter/flutter/master/packages/flutter/lib/src/material/navigation_rail.dart>,
+  read 2026-12-30). Not taken: its scrolling as an option, since a rail that does
+  not fit has no other use.
 
 ## Lists
 

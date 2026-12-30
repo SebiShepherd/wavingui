@@ -1,6 +1,6 @@
 # Packet 0008: the rail scrolls in a low window
 
-- Status: **done**
+- Status: **in progress**
 - Started: 2026-12-30T12:55:00+01:00
 - Issue: n/a, WavingPanel needs it before it gets a seventh destination
 - Appetite: **sitting**
@@ -42,3 +42,4 @@ A rail of seven destinations and two controls at its foot, 352px tall.
 - [x] gate: check-packet-done
 - [x] test: npm run check
 - [x] test: npm run e2e
+- [ ] human: as sponsor, on `gallery`, section "Rail in a low window" on a phone held sideways, scrolls the rail to its last entry and reads the section's text
