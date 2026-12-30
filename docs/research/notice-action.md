@@ -58,7 +58,8 @@ minimum", `balance` for headings: it makes all lines equally long, and a notice 
 lines would leave half of the box empty again. Measured in Chromium with five messages
 in boxes from 260 to 1080px, 497 cases with more than one line: left to itself the
 browser ends 80 of them with a single word, with `pretty` none. A browser that does not
-know the value breaks as before.
+know the value breaks as before; that is Firefox today, while Chrome has it since 130 and
+Safari since 26.
 
 ## Words and buttons on one middle
 
@@ -240,3 +241,5 @@ All read 2026-12-30.
 - https://unpkg.com/@fluentui/react-message-bar/lib/components/MessageBar/useMessageBarStyles.styles.raw.js,
   read 2026-12-30: `center`, and `start` in `rootMultiline`
 - https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style, read 2026-12-30
+- https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/text-wrap-style.json,
+  read 2026-12-30: which browsers know `pretty`
