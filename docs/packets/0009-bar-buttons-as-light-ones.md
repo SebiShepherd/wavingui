@@ -39,6 +39,13 @@ it did not follow, and "Move or copy" stood pale beside "Delete".
 A disabled verb of the bar takes the grey fill of a disabled `Button`; it was dimmed.
 It still names itself on hover where only its glyph is shown.
 
+## Reference
+
+- The look is the one the sponsor chose for the light button on 2026-12-30, built in
+  packet 0007. Its sources, among them the variants and inks of Primer, Polaris and Fluent,
+  are read and dated in `docs/research/notice-action.md`
+  (<https://raw.githubusercontent.com/primer/react/main/packages/react/src/Banner/Banner.tsx>, read 2026-12-30)
+
 ## Measured, before and after
 
 | What | Before | After |
@@ -56,3 +63,4 @@ On a phone, where the bar shows glyphs alone, no width changes.
 - [x] gate: check-packet-done
 - [x] test: npm run check
 - [x] test: npm run e2e
+- [ ] human: as sponsor, on `gallery`, section "Files" with two entries selected, reads the text on the buttons in the bar, made up and in no product
