@@ -961,6 +961,35 @@ export function Gallery() {
             The service has not answered for five minutes. What is shown may be out of date, and changes are not saved until it is back.
           </Notice>
           <Notice tone="danger">The name was not changed. A file with this name is already there.</Notice>
+          {/* Labels as long as a translation makes them. */}
+          <Notice
+            tone="warning"
+            action={
+              <>
+                <Button size="sm">Finish setting up a sync</Button>
+                <Button size="sm">Show outdated calendars</Button>
+              </>
+            }
+          >
+            The calendar has not been synced since Monday, and a room was booked twice.
+          </Notice>
+          {/* A side column: narrow, whatever the window. */}
+          <div className="my-4 max-w-80">
+            <Notice tone="danger" action={<Button size="sm">Show the next free room</Button>}>
+              The room was not booked. It is taken at that time.
+            </Notice>
+            <Notice
+              tone="warning"
+              action={
+                <>
+                  <Button size="sm">Finish setting up a sync</Button>
+                  <Button size="sm">Show outdated calendars</Button>
+                </>
+              }
+            >
+              The calendar has not been synced since Monday.
+            </Notice>
+          </div>
           <p className="text-sm text-muted">What follows the box.</p>
         </div>
       </Section>

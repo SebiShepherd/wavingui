@@ -37,6 +37,13 @@ rendering can vary based on the host OS, version, settings, hardware"
 - **Sites in rows on a phone, a notice with a button, the description of a page and
   of a card** (packet 0006): nothing new to see, each stands a few pixels better.
   `e2e/alignment.spec.ts` holds the distances.
+- **A notice in a side column, and one with long labels** (packet 0007): the buttons
+  stand under the words where the box is narrow, whatever the window, and beside
+  them they take half of the box at most, on one middle with the words. These use the
+  width of the box. Before and after, with one to four lines:
+  `../mockups/0007-notices-*.png`.
+- **The secondary button** (packet 0007): the ink of the text and a frame one step
+  stronger, so it is not taken for a disabled one.
 
 ## Lists
 

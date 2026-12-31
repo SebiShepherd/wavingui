@@ -149,7 +149,8 @@ by a hundredth and has no room to be small as well.
   tells a hint from the body is its colour and its place.
 - **No text that is read gets smaller.** The page title loses 2px.
 - **A line holds about 80 characters**: `max-w-read`, 55ch. Tailwind's
-  `max-w-prose` (65ch) holds 95 in this font.
+  `max-w-prose` (65ch) holds 95 in this font. The words of a notice are the
+  exception since packet 0007 (part 4).
 - The phone has the same sizes, as in five of six web systems.
 - Badge and `PHP` tile go from 11 to 12. Spec 0007 kept 11 on purpose, as
   Hikaru's smallest step and within Apple's minimum; one step less is what a
@@ -206,6 +207,23 @@ both read 2026-12-27. Reading starts at the first line, and beside the third of 
 lines the icon would point at nothing. With one line the first line is the middle
 of the box. The toast centres because it has one line and buttons.
 
+**Words and buttons beside each other share one middle**, with one line and with
+several (packet 0007). Before, only the first line stood on the middle of the buttons,
+so a text of two lines hung 10px under them. The sponsor refused that on 2026-12-30:
+"Text niedriger als mittig, Buttons rechts höher als mittig" (the text lower than the
+middle, the buttons higher).
+
+**The words take the width of the box** (packet 0007), and end their last line with
+more than one word (`text-pretty`). They had `max-w-read`, about 80 characters, for
+WCAG 1.4.8. That is level AAA, and it asks for "a mechanism", which a text that follows
+the width of the window already is (technique G204). In a wide box the cap left a
+single word on a second line with half of the box empty beside it. Primer, Atlassian,
+USWDS and Carbon set no width on the words of a message either; Carbon ends the whole
+box at 832px. The sources stand in `docs/research/notice-action.md`.
+
+**The box decides where the buttons stand**, and not the window (#80): under the words
+in a narrow box, beside them from 32rem of room, and then they take half of it at most.
+
 **A long host name** breaks only before its domain, by the toast's `softBreaks`,
 when the message is a string.
 
@@ -220,7 +238,11 @@ the text under a field for an error of that field.
 
 `e2e/type-scale.spec.ts`, at 390 and 1280px: every text of the gallery takes one
 of the five steps, a sentence has at least 14px and at most 90 characters in a
-line. On the sizes before this spec it fails.
+line, except in a notice. On the sizes before this spec it fails.
+
+`e2e/alignment.spec.ts`, at 720 and 1280px: the words of a notice and its buttons share
+one middle to 1px, with one, two and three lines and with one and two buttons; the words
+wrap only where they do not fit, and no last line is a single word.
 
 `e2e/field-spacing.spec.ts`, at 390 and 1280px over the gallery and in its
 "Type to confirm" dialog: no text sits closer to its field than its own line

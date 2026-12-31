@@ -9,6 +9,8 @@ export interface PaintedText {
   readonly sentence: boolean;
   /** Characters in its fullest line, an average line where it wraps. */
   readonly perLine: number;
+  /** In a `Notice`, whose words take the width of the box (spec 0009). */
+  readonly notice: boolean;
 }
 
 /** Every text on the page outside long-form prose and code, with the size it is painted in. */
@@ -30,7 +32,7 @@ export function textSizes(page: Page, root = 'body'): Promise<PaintedText[]> {
       const lines = new Set([...range.getClientRects()].filter((r) => r.width > 2).map((r) => Math.round(r.bottom / 4))).size;
       if (!lines) continue;
       const text = block.textContent!.trim().replace(/\s+/g, ' ');
-      out.push({ text: text.slice(0, 90), size: parseFloat(getComputedStyle(host).fontSize), sentence: /[.!?]$/.test(text) && text.includes(' '), perLine: Math.round(text.length / lines) });
+      out.push({ text: text.slice(0, 90), size: parseFloat(getComputedStyle(host).fontSize), sentence: /[.!?]$/.test(text) && text.includes(' '), perLine: Math.round(text.length / lines), notice: !!host.closest('[data-notice]') });
     }
     return out;
   }, root);
