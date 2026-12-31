@@ -10,7 +10,6 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -31,7 +30,8 @@ try {
   run(main, {}, 'npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund');
   // An update of Playwright brings another browser. Both sides are drawn with
   // main's, or the pictures would show the browser and not the change.
-  const browserOf = (at) => createRequire(join(at, 'package.json'))('@playwright/test').chromium.executablePath();
+  // Asked in a process each: Playwright refuses to be loaded twice in one.
+  const browserOf = (at) => execFileSync('node', ['-p', "require('@playwright/test').chromium.executablePath()"], { cwd: at, encoding: 'utf8' }).trim();
   if (!existsSync(browserOf(main))) run(main, {}, 'npx', 'playwright', 'install', 'chromium');
   const browser = browserOf(main) === browserOf(root) ? {} : { CHROMIUM_PATH: browserOf(main) };
   run(main, { ...browser, KAGAMI_EXAMPLES: before }, 'node', 'e2e/draw-examples.mjs');
