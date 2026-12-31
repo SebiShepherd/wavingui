@@ -37,6 +37,7 @@
     "gallery:build": "vite build gallery",
     "e2e": "playwright test",
     "examples": "node e2e/draw-examples.mjs",
+    "pictures": "node e2e/compare-pictures.mjs",
     "baselines": "RUN_VISUAL=1 playwright test e2e/states.spec.ts --grep @visual --update-snapshots",
     "gates": "node gates/run.mjs",
     "check": "npm run typecheck && npm run build && npm test && npm run gates"

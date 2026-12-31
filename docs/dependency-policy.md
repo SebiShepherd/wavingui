@@ -22,9 +22,10 @@ the pace above.
 
 The checks `main` requires: types, build, unit tests, `dist/` against a fresh
 build, the theme's contrast, the browser tests over the gallery and the
-framework's rules. A red one keeps the old version. The comparison of the
-gallery's pictures is not among them yet: it runs on an agent's machine and not in
-CI, so no machine sees an update that moves a picture and breaks no test.
+framework's rules. A red one keeps the old version. The job `gallery pictures`
+draws the gallery before and after and is red when a view differs by more than a redrawn
+icon (`docs/research/picture-tolerance.md`). An update cannot say that it is
+meant: who wants it all the same takes it on a branch of their own.
 
 ## What a merge sets off
 
