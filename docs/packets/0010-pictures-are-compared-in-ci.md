@@ -65,6 +65,14 @@ came with the task.
   before and after"
 - Outcome: kept
 
+## Classification
+
+- fact, low: Is a view compared with main drawn again, or with a picture kept in the repository?
+- fact, low: How far may a view differ from main before the check is red?
+- settled, low: Who may say that a changed view is meant?
+- settled, low: Does a red picture check hold a merge back, so that the job is a required check on main and not only a report?
+- fact, low: When an update brings another browser with Playwright, are both sides drawn with main's browser, so that the browser's own drawing is never judged?
+
 ## How a meant change gets green
 
 It takes the way it takes today, and nothing more: draw the pictures, commit them, show
