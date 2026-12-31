@@ -98,7 +98,9 @@ function Panel({ title, onClose, role = 'dialog', initialFocus, width = 'md', fo
         document.addEventListener('keydown', onKeyDown);
         return () => document.removeEventListener('keydown', onKeyDown);
     }, [onClose, leaving]);
-    return (_jsx("div", { className: `fixed inset-0 z-50 grid place-items-center bg-scrim p-4 ${leaving ? 'scrim-out pointer-events-none' : 'scrim-in'}`, onMouseDown: (event) => {
+    return (
+    // `m-0`: a parent with `space-y-*` gives every child but its last a margin, and the scrim ended that much above the window's edge.
+    _jsx("div", { className: `fixed inset-0 z-50 m-0 grid place-items-center bg-scrim p-4 ${leaving ? 'scrim-out pointer-events-none' : 'scrim-in'}`, onMouseDown: (event) => {
             if (event.target === event.currentTarget)
                 onClose();
         }, children: _jsxs("div", { ref: panel, onAnimationEnd: (event) => {

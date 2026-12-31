@@ -209,6 +209,7 @@ test('a dialog taller than a phone scrolls its body and keeps title and footer i
   const box = await dialog.boundingBox();
   expect(box!.y).toBeGreaterThanOrEqual(0);
   expect(box!.y + box!.height).toBeLessThanOrEqual(640);
+  expect(await dialog.locator('xpath=..').boundingBox(), 'the scrim covers the window').toEqual({ x: 0, y: 0, width: 390, height: 640 });
   await expect(page.getByRole('heading', { name: 'Every step of the import' })).toBeInViewport();
   const close = dialog.getByRole('button', { name: 'Close' });
   await expect(close).toBeInViewport({ ratio: 1 });

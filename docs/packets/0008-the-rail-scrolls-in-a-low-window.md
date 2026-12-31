@@ -64,6 +64,10 @@ The fades, upper and lower:
 | rail | 0 and 32px | 32 and 32px | 32 and 0px |
 | body of a long dialog | 0 and 32px | 32 and 32px | 32 and 0px |
 
+Seen in the pictures of the scrolled dialog and repaired with it: in a parent with
+`space-y-*` the scrim ended 16px above the lower edge of the window. It covers the
+window now.
+
 The active destination and whatever Tab reaches, down and up again, stand clear of both.
 
 ## Done when
