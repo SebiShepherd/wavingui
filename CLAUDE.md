@@ -37,7 +37,8 @@ in `.github/kagami-version`, called `<kagami>` below.
   (https://github.com/SebiShepherd/wavingui/issues/54).
 - **A new section of the gallery** gets a line in `e2e/states.json`, and is drawn
   from then on.
-- **Packages are raised by hand for now**, in groups and after a wait, as
-  `docs/dependency-policy.md` says. An action in a workflow names a commit.
+- **Packages are raised by Renovate**, by the rules in `docs/dependency-policy.md`, and by
+  hand until it runs here. Small updates merge on green. An action in a workflow
+  names a commit.
 - **This repository is public**, and so are its CI logs. Invented samples only,
   no private data, and no text out of kagami.
