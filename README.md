@@ -85,16 +85,13 @@ an exception in `package.json`, dated at most 31 days ahead:
 
 A new kit tag reaches the product as a Renovate pull request. `renovate.json`
 at the product's root extends this repository's `default.json`, which groups
-the kit with the brand, and leaves every other dependency to the product:
+the kit with the brand and says nothing about any other dependency. A product with
+rules of its own names them first in `extends`:
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>SebiShepherd/wavingui"],
-  "packageRules": [
-    { "matchPackageNames": ["*"], "enabled": false },
-    { "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"], "enabled": true }
-  ]
+  "extends": ["github>SebiShepherd/wavingui"]
 }
 ```
 
