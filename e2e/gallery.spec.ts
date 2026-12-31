@@ -276,6 +276,12 @@ test.describe('the v2 kit parts (spec 0007)', () => {
     ]);
     expect(off, 'the disabled fill is the secondary fill').not.toBe(on);
     expect(off, 'the disabled button has no fill on its section').not.toBe(ground);
+    // The ink of the text and not a grey, else it is told from a disabled one by its fill alone.
+    const ink = (el: Element) => getComputedStyle(el).color;
+    const heading = page.getByRole('heading', { name: 'Buttons', exact: true });
+    expect(await secondary.evaluate(ink), 'the ink of an enabled button').toBe(await heading.evaluate(ink));
+    const edge = await page.getByRole('button', { name: 'Secondary', exact: true }).nth(1).evaluate((el) => [getComputedStyle(el).borderTopColor, getComputedStyle(el).backgroundColor]);
+    expect(edge[0], 'the frame of a disabled one disappears into its fill').toBe(edge[1]);
   });
 });
 

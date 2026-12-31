@@ -6,8 +6,8 @@ import { opticalText } from './opticalText';
 import { Tooltip } from './Tooltip';
 /**
  * Disabled is a state of its own, not a paler variant: every framed variant
- * takes the same grey fill (`border`, which is also the secondary frame, so
- * the frame disappears into it) and `subtle` ink, as Carbon gives its filled
+ * takes the same grey fill (`border`, and the secondary frame takes that colour
+ * too, so it disappears) and `subtle` ink, as Carbon gives its filled
  * buttons one `$button-disabled` fill and one disabled ink whatever the
  * variant (carbondesignsystem.com/components/button/style, read 2026-12-14).
  * It used to drop the fill and draw the secondary frame instead, so a
@@ -31,6 +31,11 @@ const DISABLED_FILL = 'disabled:bg-border';
  * and `ghost` is a verb that lives inside another surface - a menu row, a bar -
  * and must not draw a second frame inside it.
  *
+ * `secondary` has the ink of the text and a frame one step stronger than a
+ * divider. With `muted` ink and the divider's own colour around it, it was told
+ * from a disabled button by its fill alone, at 1.24:1, and read as greyed out
+ * (docs/research/notice-action.md, packet 0007).
+ *
  * A sixth is a new meaning, and a new meaning is a decision that belongs in the
  * surface file rather than in a `className`. Overriding a variant's colour from
  * a caller is worse than either: the override and the variant set the same
@@ -50,7 +55,7 @@ const DISABLED_FILL = 'disabled:bg-border';
  */
 const VARIANT = {
     primary: `bg-accent text-accent-on font-semibold hover:bg-accent-strong ${DISABLED_FILL}`,
-    secondary: `border border-border bg-bg text-muted font-medium hover:text-fg hover:bg-surface ${DISABLED_FILL}`,
+    secondary: `border border-faint bg-surface text-fg font-medium hover:bg-surface-raised disabled:border-border ${DISABLED_FILL}`,
     danger: `bg-danger-wash text-danger font-semibold hover:brightness-95 ${DISABLED_FILL}`,
     'danger-solid': `bg-danger text-surface font-semibold hover:brightness-95 ${DISABLED_FILL}`,
     warning: `bg-warning-wash text-warning font-semibold hover:brightness-95 ${DISABLED_FILL}`,

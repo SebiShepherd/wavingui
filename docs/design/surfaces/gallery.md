@@ -37,14 +37,24 @@ rendering can vary based on the host OS, version, settings, hardware"
 - **Sites in rows on a phone, a notice with a button, the description of a page and
   of a card** (packet 0006): nothing new to see, each stands a few pixels better.
   `e2e/alignment.spec.ts` holds the distances.
-- **Rail in a low window** (packet 0008): a rail of 352px with seven
-  destinations, twice, with the second and with the last one active, so a
-  picture shows the fade where more follow, the controls at the foot in their
-  place, and the active destination in view. Taken from Flutter's navigation
+- **A notice in a side column, and one with long labels** (packet 0007): the buttons
+  stand under the words where the box is narrow, whatever the window, and beside
+  them they take half of the box at most, on one middle with the words. These use the
+  width of the box. Before and after, with one to four lines:
+  `../mockups/0007-notices-*.png`.
+- **The secondary button** (packet 0007): the ink of the text and a frame one step
+  stronger, so it is not taken for a disabled one.
+- **Rail in a low window** (packet 0008): a rail of 352px with seven destinations,
+  three times, with the first, the fifth and the last one active, so a picture shows
+  the fade at the lower end, at both ends and at the upper end, the controls at the foot
+  in their place, and the active destination in view. Taken from Flutter's navigation
   rail: the destinations scroll, what stands at the end does not
   (<https://raw.githubusercontent.com/flutter/flutter/master/packages/flutter/lib/src/material/navigation_rail.dart>,
   read 2026-12-30). Not taken: its scrolling as an option, since a rail that does
   not fit has no other use.
+- **A long dialog, scrolled** (packet 0008): halfway through its body, so both ends
+  fade, under the title and over the footer. Taken from Base UI's scroll area
+  (<https://base-ui.com/react/components/scroll-area.md>, read 2026-12-31).
 
 ## Lists
 
