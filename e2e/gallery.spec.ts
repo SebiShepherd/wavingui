@@ -299,6 +299,27 @@ test.describe('the v2 kit parts (spec 0007)', () => {
   });
 });
 
+test('every light button looks like `Button`, whichever part of the kit draws it (packet 0009)', async ({ page }) => {
+  await openGallery(page);
+  const look = (el: Element) => {
+    const { color, backgroundColor, borderTopColor, borderTopWidth, fontWeight, borderRadius } = getComputedStyle(el);
+    return { color, backgroundColor, borderTopColor, borderTopWidth, fontWeight, borderRadius };
+  };
+  const secondary = page.getByRole('button', { name: 'Secondary', exact: true });
+  const [on, off] = [await secondary.nth(0).evaluate(look), await secondary.nth(1).evaluate(look)];
+  const verb = page.getByRole('button', { name: 'Move or copy' });
+  expect(await verb.evaluate(look), 'a verb of the bar').toEqual(on);
+  expect(await page.getByRole('button', { name: 'No colour' }).evaluate(look), 'the way out of the colour picker').toEqual(on);
+
+  // A verb that cannot be pressed takes the grey of one, and with its word gone still says its name.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await verb.evaluate((el) => el.toggleAttribute('disabled', true));
+  await verb.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  expect(await verb.evaluate(look), 'a disabled verb').toEqual(off);
+  await verb.hover({ force: true });
+  await expect(page.locator('[data-tooltip]')).toHaveText('Move or copy');
+});
+
 /** How far each end of a scrolling box fades, the upper one first. */
 const fades = (el: Element) => {
   const [above = '0', below = '0'] = getComputedStyle(el).maskImage.match(/[\d.]+(?=px)/g) ?? [];

@@ -1,4 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { buttonLook } from './Button';
 import { Checkbox } from './Checkbox';
 import { BAR_ICON_ONLY, BAR_PAD, FloatingBar, FloatingBarDivider, useBarLabels, } from './FloatingBar';
 import { Tooltip } from './Tooltip';
@@ -17,8 +18,8 @@ function isMenu(item) {
 // The inset is not here: it is `BAR_PAD` when the word is on and `BAR_ICON_ONLY`
 // when it is off, picked once below. Carried in the base and overridden by
 // appending, it silently won above 384px and squeezed every glyph to six pixels.
-const BUTTON = 'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border border-border bg-surface text-sm text-muted transition-press hover:bg-surface-raised hover:text-fg disabled:opacity-40';
-const WARNING_BUTTON = 'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill bg-danger-wash text-sm font-semibold text-danger transition-press hover:brightness-95 disabled:opacity-40';
+// The look is `Button`'s and only the measures are the bar's.
+const MEASURES = 'h-8 gap-1.5 text-sm';
 /**
  * The one shape for "act on what is selected".
  *
@@ -82,5 +83,5 @@ function Contents({ subject, short, count, total, beyondView, onClear, actions, 
                 // tooltip on a control that shows its label is noise, and `title`
                 // on one that does not is unreachable by keyboard and invisible in
                 // a screenshot (docs/design/surfaces/icon-only-controls.md).
-                label: item.shortcut ? `${item.label} (${item.shortcut})` : item.label, disabled: labels, children: _jsxs("button", { type: "button", disabled: item.disabled || busy, onClick: item.onSelect, "aria-label": item.label, className: `${item.tone === 'warning' ? WARNING_BUTTON : BUTTON} ${tight ? BAR_ICON_ONLY : BAR_PAD}`, children: [item.icon, labels && _jsx("span", { children: item.label }), labels && item.shortcut && (_jsx("span", { "aria-hidden": true, className: "ml-0.5 flex items-center", children: _jsx(Kbd, { children: item.shortcut }) }))] }) }, item.key))), overflow] }));
+                label: item.shortcut ? `${item.label} (${item.shortcut})` : item.label, disabled: labels, children: _jsxs("button", { type: "button", disabled: item.disabled || busy, onClick: item.onSelect, "aria-label": item.label, className: `${buttonLook(item.tone === 'warning' ? 'danger' : 'secondary')} ${MEASURES} ${tight ? BAR_ICON_ONLY : BAR_PAD}`, children: [item.icon, labels && _jsx("span", { children: item.label }), labels && item.shortcut && (_jsx("span", { "aria-hidden": true, className: "ml-0.5 flex items-center", children: _jsx(Kbd, { children: item.shortcut }) }))] }) }, item.key))), overflow] }));
 }

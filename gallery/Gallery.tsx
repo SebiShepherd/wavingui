@@ -50,6 +50,8 @@ import {
   Badge,
   BrandMark,
   Button,
+  ButtonLink,
+  buttonLook,
   Card,
   CardTitle,
   Checkbox,
@@ -195,24 +197,22 @@ export function FrameSample() {
     >
       <Page>
         <PageHeader title="Sites" description="Every address the server answers." />
-        <button
-          type="button"
+        <Button
           onClick={() => toast.show({ message: '3 tickets moved to trash', undo: () => undefined })}
-          className={FILTER_PILL}
+          size="sm"
         >
           Show one with Undo
-        </button>
+        </Button>
         {/* Messages that once ran under Undo on a phone (spec 0001, "Changed in v0.8.2"). */}
         <div className="mt-3 flex flex-wrap gap-2">
           {LONG_TOASTS.map(([label, message]) => (
-            <button
+            <Button
               key={label}
-              type="button"
               onClick={() => toast.show({ message, undo: () => undefined })}
-              className={FILTER_PILL}
+              size="sm"
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
       </Page>
@@ -553,7 +553,7 @@ export function Gallery() {
               <button
                 type="button"
                 aria-label={`Opens ${side}`}
-                className="grid h-9 w-9 place-items-center rounded-pill border border-border text-muted"
+                className={`h-9 w-9 ${buttonLook('secondary')}`}
               >
                 <Bell className="h-4 w-4" aria-hidden />
               </button>
@@ -715,32 +715,29 @@ export function Gallery() {
           <Toast message="The mailbox could not be reached" tone="error" onDismiss={noop} />
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
+          <Button
             onClick={() =>
               toast.show({ message: '3 tickets moved to trash', undo: () => undefined })
             }
-            className={FILTER_PILL}
+            size="sm"
           >
             Show one with Undo
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => toast.show({ message: 'Export started' })}
-            className={FILTER_PILL}
+            size="sm"
           >
             Show one without
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => toast.show({ message: 'The mailbox could not be reached', tone: 'error' })}
-            className={FILTER_PILL}
+            size="sm"
           >
             Show an error
-          </button>
-          <a href="?frame" className={FILTER_PILL}>
+          </Button>
+          <ButtonLink href="?frame" size="sm">
             In a frame with a rail
-          </a>
+          </ButtonLink>
         </div>
       </Section>
       <Section

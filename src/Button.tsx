@@ -83,8 +83,19 @@ const SIZE: Record<ButtonSize, string> = {
   md: 'h-[38px] px-4 text-sm',
 };
 
-const BASE =
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:text-subtle disabled:shadow-none';
+const LOOK =
+  'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-pill transition-press aria-busy:cursor-progress focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:text-subtle disabled:shadow-none';
+
+/**
+ * Everything of a button but its measures, for a control whose height, gap and
+ * inset are its container's: the verbs of an `ActionBar`. They had a copy of
+ * the secondary look and kept the grey ink when `secondary` lost it (packet
+ * 0009). It leaves the pointer alone, because a disabled verb that shows only
+ * its glyph still needs its tooltip.
+ */
+export function buttonLook(variant: ButtonVariant): string {
+  return `${LOOK} ${VARIANT[variant]}`;
+}
 
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export function buttonClass(
@@ -92,7 +103,7 @@ export function buttonClass(
   size: ButtonSize = 'md',
   className?: string,
 ): string {
-  return `${BASE} ${SIZE[size]} ${VARIANT[variant]} ${className ?? ''}`;
+  return `${buttonLook(variant)} gap-2 disabled:pointer-events-none ${SIZE[size]} ${className ?? ''}`;
 }
 
 /**
