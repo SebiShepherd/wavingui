@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { FADING, fadeEnds } from './scroll';
 import { useDialogFocus, useModalPresence } from './modal';
 
 /**
@@ -108,19 +109,14 @@ function Panel({
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  // Whether more of the body waits below its edge: then its end fades (Carbon, modal overflow content).
-  const [more, setMore] = useState(false);
-  const measure = useCallback(() => {
-    const el = body.current;
-    if (el) setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
-  }, []);
   useEffect(() => {
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(measure);
-    if (body.current) observer.observe(body.current);
+    const el = body.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => fadeEnds(el));
+    observer.observe(el);
     if (content.current) observer.observe(content.current);
     return () => observer.disconnect();
-  }, [measure]);
+  }, []);
   useModalPresence();
   useDialogFocus(panel, initialFocus);
 
@@ -134,8 +130,9 @@ function Panel({
   }, [onClose, leaving]);
 
   return (
+    // `m-0`: a parent with `space-y-*` gives every child but its last a margin, and the scrim ended that much above the window's edge.
     <div
-      className={`fixed inset-0 z-50 grid place-items-center bg-scrim p-4 ${leaving ? 'scrim-out pointer-events-none' : 'scrim-in'}`}
+      className={`fixed inset-0 z-50 m-0 grid place-items-center bg-scrim p-4 ${leaving ? 'scrim-out pointer-events-none' : 'scrim-in'}`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -158,8 +155,8 @@ function Panel({
             {/* The 4px inset keeps a focused field's 3px ring from being cut at the scroll edge. */}
             <div
               ref={body}
-              onScroll={measure}
-              className={`-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? '[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2rem),transparent)]' : ''}`}
+              onScroll={(event) => fadeEnds(event.currentTarget)}
+              className={`-mx-1 min-h-0 px-1 pb-1 ${FADING}`}
             >
               {/* The body's distance from the title; a caller's own `mt-*` collapses into it. */}
               <div ref={content} className="mt-2.5">{children}</div>

@@ -465,7 +465,7 @@ export function Gallery() {
         </Button>
         <Dialog open={longOpen} title="Every step of the import" onClose={() => setLongOpen(false)} footer={<Button variant="secondary" onClick={() => setLongOpen(false)}>Close</Button>}>
           <ol className="mt-2.5 space-y-1.5 text-sm text-muted">
-            {Array.from({ length: 24 }, (_, i) => (
+            {Array.from({ length: 36 }, (_, i) => (
               <li key={i}>Step {i + 1}: read, checked and written back.</li>
             ))}
           </ol>
@@ -1333,6 +1333,39 @@ export function Gallery() {
               <PageHeader title="Sites" description="Every address the server answers." />
             </Page>
           </div>
+        </div>
+      </Section>
+
+      <Section
+        title="Rail in a low window"
+        note="352px tall, as a phone held sideways. The destinations scroll and fade at each end where more follow; the brand and the controls at the foot stay. The active destination is in view: the first, the fifth and the last of seven."
+      >
+        <div className="flex gap-3 sm:gap-6">
+          {['home', 'containers', 'wiki'].map((active) => (
+            <div key={active} className="flex h-88 min-w-0 flex-1 overflow-hidden rounded-field border border-border">
+              <Rail
+                brand={<BrandMark mark={wavingeye.mark} label="WavingEye" />}
+                items={[
+                  { id: 'home', label: 'Home', href: '#home', icon: <Home className="h-5 w-5" aria-hidden /> },
+                  { id: 'access', label: 'Access', href: '#access', icon: <KeyRound className="h-5 w-5" aria-hidden /> },
+                  { id: 'log', label: 'Log', href: '#log', icon: <ScrollText className="h-5 w-5" aria-hidden /> },
+                  { id: 'sites', label: 'Sites', href: '#sites', icon: <Globe className="h-5 w-5" aria-hidden /> },
+                  { id: 'containers', label: 'Containers', href: '#containers', icon: <Container className="h-5 w-5" aria-hidden /> },
+                  { id: 'mail', label: 'Mail', href: '#mail', icon: <Mail className="h-5 w-5" aria-hidden /> },
+                  { id: 'wiki', label: 'Wiki', href: '#wiki', icon: <Archive className="h-5 w-5" aria-hidden /> },
+                ].map((item) => ({ ...item, active: item.id === active }))}
+                footer={
+                  <div className="flex flex-col items-center gap-2">
+                    <ThemeToggle choice={theme} onChange={changeTheme} />
+                    <IconButton label="Sign out" tooltipSide="right">
+                      <LogOut className="h-[18px] w-[18px]" aria-hidden />
+                    </IconButton>
+                  </div>
+                }
+              />
+              <GalleryPane label="content" />
+            </div>
+          ))}
         </div>
       </Section>
     </div>

@@ -946,7 +946,8 @@ px, comment of 2026-12-21).
   (`overflow-y-auto`, `min-h-0`). A leading icon stays beside the title.
 - **More below.** While the body has more below its edge, its end fades out
   over 2rem (`mask-image`), and the fade goes once the end is reached. Carbon
-  asks overflowing modal content to show that it continues.
+  asks overflowing modal content to show that it continues. Since packet 0008 the
+  upper end fades as well once the body is scrolled.
 - **Focus ring.** The body keeps a 4px inset, so a focused field's 3px ring is
   not cut at the scroll edge.
 - **Unchanged.** Width, motion and focus handling. `ConfirmDialog` uses

@@ -36,6 +36,12 @@ const focusUnseen = (name) => async (page) => {
   await button.focus();
 };
 
+/** Halfway through a long dialog, where its body fades at both ends. */
+const longScrolled = async (page) => {
+  await press('Show every step')(page);
+  await page.getByRole('dialog').locator('.overflow-y-auto').evaluate((body) => (body.scrollTop = (body.scrollHeight - body.clientHeight) / 2));
+};
+
 /** Section, and what is done in it before the picture of the whole window. */
 const OPENED = {
   // The kit's own ring, as the keyboard brings it. Not in "Buttons": the running ones there turn.
@@ -45,6 +51,7 @@ const OPENED = {
   'copy-buttons-refused': ['Copy buttons', copy(false)],
   'dialog-open': ['Dialog', press('Lock for a while')],
   'dialog-open-long': ['Dialog', press('Show every step')],
+  'dialog-open-long-scrolled': ['Dialog', longScrolled],
   'dialog-open-typing': ['Dialog', press('Type to confirm')],
   'split-button-open': ['Split button', press('Other statuses')],
   'tooltip-open': ['Tooltip', focusUnseen('Opens top')],
