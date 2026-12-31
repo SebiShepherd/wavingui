@@ -12,7 +12,7 @@
 - Output: `src/Button.tsx` (the look apart from the measures), `src/ActionBar.tsx`,
   `src/HexColorPicker.tsx`, the gallery's own buttons, a browser test
 - Tools: the browser tests and the drawn examples
-- Boundaries: the measures of the bar stay. Filter pills do not change: they show
+- Boundaries: the measures of the bar stay, but for the oval below. Filter pills do not change: they show
   whether a filter is set, and grey is their resting state. No version, and no change
   in a product
 - Sources: n/a, the look and its sources are packet 0007 and `docs/research/notice-action.md`
@@ -55,8 +55,11 @@ It still names itself on hover where only its glyph is shown.
 | weight | 400 | 500 |
 | width of "Move or copy" | 133px | 135px |
 | width of the bar in the gallery, with three verbs | 457px | 460px |
+| a glyph in a bar whose pane is under 280px | 28 by 32px, an oval | 28 by 28px, a circle |
 
-On a phone, where the bar shows glyphs alone, no width changes.
+On a phone, where the bar shows glyphs alone, no width changes. The oval was there before,
+and the stronger frame made it plain: the bar's fixed height beat the one that belongs
+to the square.
 
 ## Done when
 

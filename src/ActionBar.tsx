@@ -89,8 +89,9 @@ interface ActionBarProps {
 // The inset is not here: it is `BAR_PAD` when the word is on and `BAR_ICON_ONLY`
 // when it is off, picked once below. Carried in the base and overridden by
 // appending, it silently won above 384px and squeezed every glyph to six pixels.
-// The look is `Button`'s and only the measures are the bar's.
-const MEASURES = 'h-8 gap-1.5 text-sm';
+// The height goes with it: `h-8` in the base beat the `h-7` of `BAR_ICON_ONLY`, and
+// in a pane under 280px the glyphs stood in ovals. The look is `Button`'s.
+const MEASURES = 'gap-1.5 text-sm';
 
 /**
  * The one shape for "act on what is selected".
@@ -269,7 +270,7 @@ function Contents({
               // aloud it turns "Move to trash" into "Move to trash number sign".
               aria-label={item.label}
               className={`${buttonLook(item.tone === 'warning' ? 'danger' : 'secondary')} ${MEASURES} ${
-                tight ? BAR_ICON_ONLY : BAR_PAD
+                tight ? BAR_ICON_ONLY : `h-8 ${BAR_PAD}`
               }`}
             >
               {item.icon}

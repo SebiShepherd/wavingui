@@ -313,11 +313,16 @@ test('every light button looks like `Button`, whichever part of the kit draws it
 
   // A verb that cannot be pressed takes the grey of one, and with its word gone still says its name.
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(verb, 'the bar has folded, which draws its buttons anew').toHaveText('');
   await verb.evaluate((el) => el.toggleAttribute('disabled', true));
   await verb.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   expect(await verb.evaluate(look), 'a disabled verb').toEqual(off);
   await verb.hover({ force: true });
   await expect(page.locator('[data-tooltip]')).toHaveText('Move or copy');
+
+  // In a pane under 280px too, a glyph stands in a circle and not in an oval.
+  const box = await page.getByRole('button', { name: 'Archive', exact: true }).boundingBox();
+  expect(box?.width, 'a glyph in a narrow bar').toBe(box?.height);
 });
 
 /** How far each end of a scrolling box fades, the upper one first. */

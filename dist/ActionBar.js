@@ -18,8 +18,9 @@ function isMenu(item) {
 // The inset is not here: it is `BAR_PAD` when the word is on and `BAR_ICON_ONLY`
 // when it is off, picked once below. Carried in the base and overridden by
 // appending, it silently won above 384px and squeezed every glyph to six pixels.
-// The look is `Button`'s and only the measures are the bar's.
-const MEASURES = 'h-8 gap-1.5 text-sm';
+// The height goes with it: `h-8` in the base beat the `h-7` of `BAR_ICON_ONLY`, and
+// in a pane under 280px the glyphs stood in ovals. The look is `Button`'s.
+const MEASURES = 'gap-1.5 text-sm';
 /**
  * The one shape for "act on what is selected".
  *
@@ -83,5 +84,5 @@ function Contents({ subject, short, count, total, beyondView, onClear, actions, 
                 // tooltip on a control that shows its label is noise, and `title`
                 // on one that does not is unreachable by keyboard and invisible in
                 // a screenshot (docs/design/surfaces/icon-only-controls.md).
-                label: item.shortcut ? `${item.label} (${item.shortcut})` : item.label, disabled: labels, children: _jsxs("button", { type: "button", disabled: item.disabled || busy, onClick: item.onSelect, "aria-label": item.label, className: `${buttonLook(item.tone === 'warning' ? 'danger' : 'secondary')} ${MEASURES} ${tight ? BAR_ICON_ONLY : BAR_PAD}`, children: [item.icon, labels && _jsx("span", { children: item.label }), labels && item.shortcut && (_jsx("span", { "aria-hidden": true, className: "ml-0.5 flex items-center", children: _jsx(Kbd, { children: item.shortcut }) }))] }) }, item.key))), overflow] }));
+                label: item.shortcut ? `${item.label} (${item.shortcut})` : item.label, disabled: labels, children: _jsxs("button", { type: "button", disabled: item.disabled || busy, onClick: item.onSelect, "aria-label": item.label, className: `${buttonLook(item.tone === 'warning' ? 'danger' : 'secondary')} ${MEASURES} ${tight ? BAR_ICON_ONLY : `h-8 ${BAR_PAD}`}`, children: [item.icon, labels && _jsx("span", { children: item.label }), labels && item.shortcut && (_jsx("span", { "aria-hidden": true, className: "ml-0.5 flex items-center", children: _jsx(Kbd, { children: item.shortcut }) }))] }) }, item.key))), overflow] }));
 }
