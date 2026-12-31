@@ -77,6 +77,34 @@ jobs:
       # machine and another machine's rasteriser would only add noise.
       - run: npm run e2e
 
+  # Every example of the gallery, drawn on main and on this branch, here in one
+  # job: Playwright says "Browser rendering can vary based on the host OS,
+  # version, settings, hardware" (https://playwright.dev/docs/test-snapshots,
+  # read 2026-12-31), so pictures from another machine would not do.
+  pictures:
+    name: gallery pictures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pictures
+      # Before (expected), after (actual) and the difference of each view.
+      - if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pictures that differ
+          path: pictures-differ
+          if-no-files-found: ignore
+          retention-days: 14
+
   # The framework's rules, at the version .github/kagami-version names. In this
   # workflow, so that the last job can wait for it and read what it refused. The
   # description is judged by pr-description.yml, which also speaks to a fork.
@@ -122,7 +150,7 @@ jobs:
   # Not `always()`: a run that a newer push ended has nothing to say.
   ready:
     name: ready for approval
-    needs: [unready, check, gallery, framework]
+    needs: [unready, check, gallery, pictures, framework]
     if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:

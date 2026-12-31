@@ -30,6 +30,9 @@ in `.github/kagami-version`, called `<kagami>` below.
   state that needs a click gets a line in `OPENED` in `e2e/draw-examples.mjs`.
   Set `GALLERY_PORT` when something else answers on 4310. Change a component
   after the run, and the pictures are old: run it again.
+- **A view that changed and is not in those pictures is red** in the job `gallery
+  pictures`: a fault, or a change nobody looked at. Before, after and the difference hang
+  on the run. `npm run pictures` does the same here.
 - **Tier 0 compares and photographs; nobody walks and nothing judges.** kagami
   asks more of a changed component, a run with a persona, and the gallery has
   none. The commit says so, `evaluator: n/a - <reason>`, until kagami has a rule
