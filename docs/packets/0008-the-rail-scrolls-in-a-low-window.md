@@ -1,6 +1,6 @@
 # Packet 0008: the rail scrolls in a low window
 
-- Status: **in progress**
+- Status: **awaiting acceptance**
 - Started: 2026-12-30T12:55:00+01:00
 - Issue: n/a, WavingPanel needs it before it gets a seventh destination
 - Appetite: **sitting**
