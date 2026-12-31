@@ -49,7 +49,7 @@ came with the task.
   limit; if not, two; if no update moves a pixel, none at all
 - Kind: fact
 - Level: low
-- Settled by: `npm run pictures`, over an update and nine planted faults, in
+- Settled by: `npm run pictures`, over an update and twelve planted faults, in
   `docs/research/picture-tolerance.md`
 - Outcome: changed
 
@@ -63,6 +63,29 @@ came with the task.
 - Level: low
 - Settled by: `docs/dependency-policy.md` and `CLAUDE.md`, "A changed component is shown
   before and after"
+- Outcome: kept
+
+### Does a red picture check hold a merge back, so that the job is a required check on main and not only a report?
+
+- Options: a required check; a report
+- First choice: a required check
+- Answers: small updates merge only behind required checks, so a report would hold none back
+- Kind: settled
+- Level: low
+- Settled by: `docs/dependency-policy.md`, "Condition for that". The setting is made after the
+  job was green on `main` once
+- Outcome: kept
+
+### When an update brings another browser with Playwright, are both sides drawn with main's browser, so that the browser's own drawing is never judged?
+
+- Options: each side with its own browser; both with main's
+- First choice: both with main's
+- Answers: if a new browser moves pixels by itself, both are drawn with main's; if not, each
+  with its own
+- Kind: fact
+- Level: low
+- Settled by: `npm run examples` with Playwright 1.64.1 and 1.66.0, in
+  `docs/research/picture-tolerance.md`
 - Outcome: kept
 
 ## Classification
