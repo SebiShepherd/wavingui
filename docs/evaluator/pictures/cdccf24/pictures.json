@@ -1,0 +1,284 @@
+{
+  "head": "cdccf24",
+  "base": "f249bc0d1de11c7bfcce3419111311020d5ad2a6",
+  "run": "myb2h2ln",
+  "pairs": true,
+  "states": [],
+  "beyond": [],
+  "examples": {
+    "compared": 220,
+    "first": false,
+    "undrawn": null,
+    "shown": [
+      {
+        "example": "brand-colour",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-brand-colour-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-brand-colour-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-file-list-selected-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-file-list-selected-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "floating-bar",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-floating-bar-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-floating-bar-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "frame",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-frame-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-frame-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "toast",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-toast-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-toast-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "toast-error-shown",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-toast-error-shown-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-toast-error-shown-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "toast-shown",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-toast-shown-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-toast-shown-wide-light-after.png"
+        },
+        "equal": []
+      },
+      {
+        "example": "tooltip",
+        "view": "wide-light",
+        "kind": "changed",
+        "before": {
+          "file": "example-tooltip-wide-light-before.png"
+        },
+        "after": {
+          "file": "example-tooltip-wide-light-after.png"
+        },
+        "equal": []
+      }
+    ],
+    "beyond": [
+      {
+        "example": "tooltip-open",
+        "view": "wide-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "brand-colour",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "floating-bar",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "frame",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-error-shown",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-shown",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip-open",
+        "view": "wide-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "brand-colour",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "floating-bar",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "frame",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-error-shown",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-shown",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip-open",
+        "view": "narrow-light",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "brand-colour",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "file-list-selected",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "floating-bar",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "frame",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-error-shown",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "toast-shown",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      },
+      {
+        "example": "tooltip-open",
+        "view": "narrow-dark",
+        "kind": "changed",
+        "equal": []
+      }
+    ],
+    "unsteady": [],
+    "gone": [],
+    "gaps": []
+  }
+}

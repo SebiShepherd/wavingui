@@ -44,6 +44,10 @@ rendering can vary based on the host OS, version, settings, hardware"
   `../mockups/0007-notices-*.png`.
 - **The secondary button** (packet 0007): the ink of the text and a frame one step
   stronger, so it is not taken for a disabled one.
+- **Every other light button** (packet 0009): the verbs of the action bar, "No colour" in
+  the colour picker and the gallery's own buttons have the same look, taken from
+  `Button`. A disabled verb takes the same grey fill. Before, each was drawn by hand.
+  Before and after: `../mockups/0009-light-buttons-before-after.png`.
 - **Rail in a low window** (packet 0008): a rail of 352px with seven destinations,
   three times, with the first, the fifth and the last one active, so a picture shows
   the fade at the lower end, at both ends and at the upper end, the controls at the foot

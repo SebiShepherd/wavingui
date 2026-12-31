@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Slash } from 'lucide-react';
+import { Button } from './Button';
 import { clamp, hexToHsv, hsvToHex, normaliseHex, readableOn, type Hsv } from './color';
 import { useLabels } from './labels';
 
@@ -458,26 +459,20 @@ function ColorPopover({
 
       <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
         {clearable ? (
-          <button
-            type="button"
+          <Button
             onClick={() => {
               write('');
               onClose();
             }}
-            className="whitespace-nowrap rounded-[10px] border border-border px-2.5 py-1.5 text-xs text-muted transition-press hover:border-accent/40 hover:text-fg"
           >
             No colour
-          </button>
+          </Button>
         ) : (
           <span />
         )}
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex h-[38px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-accent px-4 text-sm font-semibold text-accent-on transition-press hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-45"
-        >
+        <Button variant="primary" onClick={onClose}>
           Done
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { buttonLook } from './Button';
 import { Checkbox } from './Checkbox';
 import {
   BAR_ICON_ONLY,
@@ -88,10 +89,9 @@ interface ActionBarProps {
 // The inset is not here: it is `BAR_PAD` when the word is on and `BAR_ICON_ONLY`
 // when it is off, picked once below. Carried in the base and overridden by
 // appending, it silently won above 384px and squeezed every glyph to six pixels.
-const BUTTON =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border border-border bg-surface text-sm text-muted transition-press hover:bg-surface-raised hover:text-fg disabled:opacity-40';
-const WARNING_BUTTON =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill bg-danger-wash text-sm font-semibold text-danger transition-press hover:brightness-95 disabled:opacity-40';
+// The height goes with it: `h-8` in the base beat the `h-7` of `BAR_ICON_ONLY`, and
+// in a pane under 280px the glyphs stood in ovals. The look is `Button`'s.
+const MEASURES = 'gap-1.5 text-sm';
 
 /**
  * The one shape for "act on what is selected".
@@ -269,8 +269,8 @@ function Contents({
               // The shortcut is printed for the eye and hidden from the ear: read
               // aloud it turns "Move to trash" into "Move to trash number sign".
               aria-label={item.label}
-              className={`${item.tone === 'warning' ? WARNING_BUTTON : BUTTON} ${
-                tight ? BAR_ICON_ONLY : BAR_PAD
+              className={`${buttonLook(item.tone === 'warning' ? 'danger' : 'secondary')} ${MEASURES} ${
+                tight ? BAR_ICON_ONLY : `h-8 ${BAR_PAD}`
               }`}
             >
               {item.icon}

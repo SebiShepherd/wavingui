@@ -2,6 +2,14 @@ import { type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { type TooltipSide } from './Tooltip';
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'warning' | 'ghost';
 export type ButtonSize = 'sm' | 'md';
+/**
+ * Everything of a button but its measures, for a control whose height, gap and
+ * inset are its container's: the verbs of an `ActionBar`. They had a copy of
+ * the secondary look and kept the grey ink when `secondary` lost it (packet
+ * 0009). It leaves the pointer alone, because a disabled verb that shows only
+ * its glyph still needs its tooltip.
+ */
+export declare function buttonLook(variant: ButtonVariant): string;
 /** The class list for one button, for a caller that cannot render a `<button>`. */
 export declare function buttonClass(variant?: ButtonVariant, size?: ButtonSize, className?: string): string;
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
