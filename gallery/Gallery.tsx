@@ -465,7 +465,7 @@ export function Gallery() {
         </Button>
         <Dialog open={longOpen} title="Every step of the import" onClose={() => setLongOpen(false)} footer={<Button variant="secondary" onClick={() => setLongOpen(false)}>Close</Button>}>
           <ol className="mt-2.5 space-y-1.5 text-sm text-muted">
-            {Array.from({ length: 24 }, (_, i) => (
+            {Array.from({ length: 36 }, (_, i) => (
               <li key={i}>Step {i + 1}: read, checked and written back.</li>
             ))}
           </ol>
@@ -1338,10 +1338,10 @@ export function Gallery() {
 
       <Section
         title="Rail in a low window"
-        note="352px tall, as a phone held sideways. The destinations scroll and fade where more follow; the brand and the controls at the foot stay. The active destination is in view: on the left the second of seven, on the right the last."
+        note="352px tall, as a phone held sideways. The destinations scroll and fade at each end where more follow; the brand and the controls at the foot stay. The active destination is in view: the first, the fifth and the last of seven."
       >
-        <div className="flex gap-6">
-          {['access', 'wiki'].map((active) => (
+        <div className="flex gap-3 sm:gap-6">
+          {['home', 'containers', 'wiki'].map((active) => (
             <div key={active} className="flex h-88 min-w-0 flex-1 overflow-hidden rounded-field border border-border">
               <Rail
                 brand={<BrandMark mark={wavingeye.mark} label="WavingEye" />}

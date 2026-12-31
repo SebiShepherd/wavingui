@@ -213,14 +213,27 @@ test('a dialog taller than a phone scrolls its body and keeps title and footer i
   const close = dialog.getByRole('button', { name: 'Close' });
   await expect(close).toBeInViewport({ ratio: 1 });
   // The list scrolls inside the body, under the title and above the footer.
-  const last = dialog.getByText('Step 24:');
+  const last = dialog.getByText('Step 36:');
   await expect(last).not.toBeInViewport();
-  // More below the edge: the body's end fades, as Carbon asks of overflowing modal content.
+  // An end fades while more waits beyond it, and only then (packet 0008).
   const body = last.locator('xpath=ancestor::div[contains(@class,"overflow-y-auto")]');
-  await expect.poll(() => body.evaluate((el) => getComputedStyle(el).maskImage)).toContain('linear-gradient');
-  await last.scrollIntoViewIfNeeded();
+  await expect.poll(() => body.evaluate(fades)).toEqual([0, 32]);
+  await body.evaluate((el) => (el.scrollTop = 100));
+  await expect.poll(() => body.evaluate(fades)).toEqual([32, 32]);
+  await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
   await expect(last).toBeInViewport();
-  await expect.poll(() => body.evaluate((el) => getComputedStyle(el).maskImage)).toBe('none');
+  await expect.poll(() => body.evaluate(fades)).toEqual([32, 0]);
+  // Every step a control, for this test: what Tab reaches at the lower end, and Shift+Tab at the upper one, stands clear of the fade.
+  const steps = dialog.getByRole('listitem');
+  await steps.evaluateAll((all) => all.forEach((step) => ((step as HTMLElement).tabIndex = 0)));
+  for (const [key, from, end] of [['Tab', 13, 0], ['Shift+Tab', 22, 1e6]] as const) {
+    await body.evaluate((el, top) => (el.scrollTop = top), end);
+    await steps.nth(from).focus();
+    for (let press = 1; press <= 9; press++) {
+      await page.keyboard.press(key);
+      expect(await body.evaluate(clear, ':focus'), `${key}, ${press} times`).toBe(`Step ${from + 1 + (key === 'Tab' ? press : -press)}: read, checked and written back.`);
+    }
+  }
   await expect(close).toBeInViewport({ ratio: 1 });
   await close.click();
   await expect(dialog).toHaveCount(0);
@@ -285,6 +298,22 @@ test.describe('the v2 kit parts (spec 0007)', () => {
   });
 });
 
+/** How far each end of a scrolling box fades, the upper one first. */
+const fades = (el: Element) => {
+  const [above = '0', below = '0'] = getComputedStyle(el).maskImage.match(/[\d.]+(?=px)/g) ?? [];
+  return [Math.round(Number(above)), Math.round(Number(below))];
+};
+/** The name of a part of a scrolling box, if it lies inside it and clear of both fades; else where it lies. */
+const clear = (box: Element, part: string) => {
+  const target = box.querySelector(part);
+  if (!target) return `no ${part} in the box`;
+  const [edge, at] = [box.getBoundingClientRect(), target.getBoundingClientRect()];
+  const hidden = [box.scrollTop, box.scrollHeight - box.clientHeight - box.scrollTop].map((px) => Math.min(px, 32));
+  const from = [at.top - edge.top, edge.bottom - at.bottom];
+  const name = target.getAttribute('aria-label') ?? target.textContent;
+  return from.every((px, i) => px >= hidden[i]! - 1) ? name : `${name}: ${from.join(' and ')}px from the ends, which hide ${hidden.join(' and ')}px`;
+};
+
 /** Vertical centre of an element's box, and of the first line of a text element. */
 const centre = (el: Element) => {
   const box = el.getBoundingClientRect();
@@ -346,23 +375,37 @@ test.describe('where the rail mark sits (spec 0001, v0.7.1 and v0.7.2)', () => {
 test('in a low window the rail scrolls its destinations, keeps the foot and shows the active one (packet 0008)', async ({ page }) => {
   await openGallery(page);
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Rail in a low window', exact: true }) });
-  const [first, second] = [section.locator('aside').first(), section.locator('aside').nth(1)];
-  // Both boxes in one look: the fonts may still move the page between two.
-  const inside = (rail: typeof first, name: string, part = 'nav') =>
-    rail.evaluate((aside, [name, part]) => {
-      const [box, target] = [part === 'aside' ? aside : aside.querySelector(part), aside.querySelector(`[aria-label="${name}"]`)].map((el) => el?.getBoundingClientRect());
-      if (!box || !target) throw new Error('rail parts not found');
-      return target.top >= box.top && target.bottom <= box.bottom;
-    }, [name, part] as const);
-  const fades = (rail: typeof first) => rail.locator('nav').evaluate((el) => getComputedStyle(el).maskImage !== 'none');
-  // The page around the rail stays where it is when the active destination is brought into view.
+  // The page around the rails stays where it is when the active destination is brought into view.
   expect(await page.evaluate(() => scrollY)).toBe(0);
-  expect([await inside(first, 'Sign out', 'aside'), await inside(second, 'Sign out', 'aside')], 'the foot stays in the rail').toEqual([true, true]);
-  expect([await inside(first, 'Access'), await inside(first, 'Wiki'), await fades(first)]).toEqual([true, false, true]);
-  expect([await inside(second, 'Wiki'), await inside(second, 'Home'), await fades(second)]).toEqual([true, false, false]);
+  for (const [at, active, ends] of [
+    [0, 'Home', [0, 32]],
+    [1, 'Containers', [32, 32]],
+    [2, 'Wiki', [32, 0]],
+  ] as const) {
+    const rail = section.locator('aside').nth(at);
+    const nav = rail.locator('nav');
+    await expect.poll(() => nav.evaluate(fades), `${active}: the fades`).toEqual(ends);
+    expect(await nav.evaluate(clear, '[aria-current]'), 'the active destination stands clear of them').toBe(active);
+    const foot = await rail.evaluate((aside) => aside.getBoundingClientRect().bottom - aside.querySelector('[aria-label="Sign out"]')!.getBoundingClientRect().bottom);
+    expect(foot, 'the foot stays in the rail').toBeGreaterThanOrEqual(0);
+  }
 
-  await first.getByRole('link', { name: 'Wiki' }).focus();
-  expect([await inside(first, 'Wiki'), await fades(first)], 'reached by keyboard').toEqual([true, false]);
+  // By keyboard through all seven, down and up again.
+  const nav = section.locator('aside').first().locator('nav');
+  await nav.getByRole('link', { name: 'Home' }).focus();
+  const reached: string[] = [];
+  for (const key of [...Array(6).fill('Tab'), ...Array(6).fill('Shift+Tab')]) {
+    await page.keyboard.press(key);
+    reached.push(await nav.evaluate(clear, ':focus'));
+  }
+  expect(reached).toEqual(['Access', 'Log', 'Sites', 'Containers', 'Mail', 'Wiki', 'Mail', 'Containers', 'Sites', 'Log', 'Access', 'Home']);
+  await expect.poll(() => nav.evaluate(fades)).toEqual([0, 32]);
+});
+
+test('a rail with room for all its destinations fades nowhere', async ({ page }) => {
+  await openGallery(page);
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Rail beside a page', exact: true }) });
+  expect(await section.locator('aside nav').first().evaluate(fades)).toEqual([0, 0]);
 });
 
 test.describe('a running button (spec 0001, v0.7.2)', () => {

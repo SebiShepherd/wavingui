@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FADE_BELOW, moreBelow } from './scroll';
+import { FADING, fadeEnds } from './scroll';
 import { useDialogFocus, useModalPresence } from './modal';
 /**
  * How long an exit may take before the overlay is removed anyway. The exit
@@ -76,22 +76,16 @@ function Panel({ title, onClose, role = 'dialog', initialFocus, width = 'md', fo
     const panel = useRef(null);
     const body = useRef(null);
     const content = useRef(null);
-    const [more, setMore] = useState(false);
-    const measure = useCallback(() => {
-        const el = body.current;
-        if (el)
-            setMore(moreBelow(el));
-    }, []);
     useEffect(() => {
-        if (typeof ResizeObserver === 'undefined')
+        const el = body.current;
+        if (!el || typeof ResizeObserver === 'undefined')
             return;
-        const observer = new ResizeObserver(measure);
-        if (body.current)
-            observer.observe(body.current);
+        const observer = new ResizeObserver(() => fadeEnds(el));
+        observer.observe(el);
         if (content.current)
             observer.observe(content.current);
         return () => observer.disconnect();
-    }, [measure]);
+    }, []);
     useModalPresence();
     useDialogFocus(panel, initialFocus);
     useEffect(() => {
@@ -110,5 +104,5 @@ function Panel({ title, onClose, role = 'dialog', initialFocus, width = 'md', fo
         }, children: _jsxs("div", { ref: panel, onAnimationEnd: (event) => {
                 if (leaving && event.target === event.currentTarget)
                     onExited();
-            }, role: role, "aria-modal": "true", "aria-label": title, className: `${leaving ? 'pop-out' : 'pop-in'} flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-[18px] border border-border bg-overlay p-6 shadow-popover ${width === 'lg' ? 'max-w-lg' : 'max-w-md'}`, children: [_jsxs("div", { className: "flex min-h-0 gap-3", children: [leading && _jsx("div", { className: "shrink-0", children: leading }), _jsxs("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: [_jsx("h2", { className: "shrink-0 text-lg font-semibold text-fg", children: title }), _jsx("div", { ref: body, onScroll: measure, className: `-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? FADE_BELOW : ''}`, children: _jsx("div", { ref: content, className: "mt-2.5", children: children }) })] })] }), footer && _jsx("div", { className: "mt-5 flex shrink-0 flex-wrap items-center justify-end gap-2.5", children: footer })] }) }));
+            }, role: role, "aria-modal": "true", "aria-label": title, className: `${leaving ? 'pop-out' : 'pop-in'} flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-[18px] border border-border bg-overlay p-6 shadow-popover ${width === 'lg' ? 'max-w-lg' : 'max-w-md'}`, children: [_jsxs("div", { className: "flex min-h-0 gap-3", children: [leading && _jsx("div", { className: "shrink-0", children: leading }), _jsxs("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: [_jsx("h2", { className: "shrink-0 text-lg font-semibold text-fg", children: title }), _jsx("div", { ref: body, onScroll: (event) => fadeEnds(event.currentTarget), className: `-mx-1 min-h-0 px-1 pb-1 ${FADING}`, children: _jsx("div", { ref: content, className: "mt-2.5", children: children }) })] })] }), footer && _jsx("div", { className: "mt-5 flex shrink-0 flex-wrap items-center justify-end gap-2.5", children: footer })] }) }));
 }

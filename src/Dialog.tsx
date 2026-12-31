@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { FADE_BELOW, moreBelow } from './scroll';
+import { FADING, fadeEnds } from './scroll';
 import { useDialogFocus, useModalPresence } from './modal';
 
 /**
@@ -109,18 +109,14 @@ function Panel({
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState(false);
-  const measure = useCallback(() => {
-    const el = body.current;
-    if (el) setMore(moreBelow(el));
-  }, []);
   useEffect(() => {
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(measure);
-    if (body.current) observer.observe(body.current);
+    const el = body.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => fadeEnds(el));
+    observer.observe(el);
     if (content.current) observer.observe(content.current);
     return () => observer.disconnect();
-  }, [measure]);
+  }, []);
   useModalPresence();
   useDialogFocus(panel, initialFocus);
 
@@ -158,8 +154,8 @@ function Panel({
             {/* The 4px inset keeps a focused field's 3px ring from being cut at the scroll edge. */}
             <div
               ref={body}
-              onScroll={measure}
-              className={`-mx-1 min-h-0 overflow-y-auto px-1 pb-1 ${more ? FADE_BELOW : ''}`}
+              onScroll={(event) => fadeEnds(event.currentTarget)}
+              className={`-mx-1 min-h-0 px-1 pb-1 ${FADING}`}
             >
               {/* The body's distance from the title; a caller's own `mt-*` collapses into it. */}
               <div ref={content} className="mt-2.5">{children}</div>

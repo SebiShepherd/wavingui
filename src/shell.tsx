@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { IconButton } from './Button';
 import { useLabels } from './labels';
 import { useLink } from './link';
-import { FADE_BELOW, moreBelow } from './scroll';
+import { FADE, FADING, fadeEnds } from './scroll';
 import { resolveTheme, type ThemeChoice } from './theme';
 import { Tooltip } from './Tooltip';
 
@@ -68,9 +68,7 @@ export interface RailItem {
   readonly soon?: boolean;
 }
 
-const RAIL_TARGET = 'grid h-10 w-10 shrink-0 scroll-my-8 place-items-center rounded-[10px]';
-/** The fade's height, and `scroll-my-8` for an entry reached by Tab: what is shown stands clear of it. */
-const REVEAL = 32;
+const RAIL_TARGET = 'grid h-10 w-10 shrink-0 place-items-center rounded-[10px]';
 
 /**
  * Icons-only navigation, 56px wide.
@@ -97,19 +95,19 @@ export function Rail({
   const L = useLabels();
   const Link = useLink();
   const nav = useRef<HTMLElement>(null);
-  const [more, setMore] = useState(false);
   const active = items.find((item) => item.active)?.id;
   // On a window too low for all entries (a phone held sideways) they scroll and
   // the footer stays. The active one is brought into view, by the box alone:
-  // `scrollIntoView` would move the page around the rail too.
+  // `scrollIntoView` would move the page around the rail too. It stands clear of
+  // the fade at either end.
   useEffect(() => {
     const el = nav.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(() => {
       const box = el.getBoundingClientRect();
       const entry = el.querySelector('[aria-current]')?.getBoundingClientRect();
-      if (entry) el.scrollTop += Math.max(0, entry.bottom + REVEAL - box.bottom) + Math.min(0, entry.top - REVEAL - box.top);
-      setMore(moreBelow(el));
+      if (entry) el.scrollTop += Math.max(0, entry.bottom + FADE - box.bottom) + Math.min(0, entry.top - FADE - box.top);
+      fadeEnds(el);
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -121,13 +119,13 @@ export function Rail({
     // `--page-pad` in css/wavingui.css.
     <aside className="flex h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface pt-(--rail-top) pb-2">
       {brand ? <div className="mb-3">{brand}</div> : null}
-      {/* No scrollbar: it would take a quarter of 56px. The fade says that more follows. The 4px
+      {/* No scrollbar: it would take a quarter of 56px. The fades say that more follows. The 4px
           inset keeps a focus ring from being cut at the edge. */}
       <nav
         ref={nav}
         aria-label={L.navigation}
-        onScroll={(event) => setMore(moreBelow(event.currentTarget))}
-        className={`-mt-1 flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto pt-1 pb-1 -mb-1 [scrollbar-width:none] ${more ? FADE_BELOW : ''}`}
+        onScroll={(event) => fadeEnds(event.currentTarget)}
+        className={`-mt-1 flex min-h-0 w-full flex-1 flex-col items-center gap-1 pt-1 pb-1 -mb-1 [scrollbar-width:none] ${FADING}`}
       >
         {items.map((item) =>
           item.soon ? (
