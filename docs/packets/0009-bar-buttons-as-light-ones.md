@@ -1,6 +1,6 @@
 # Packet 0009: every light button looks like Button
 
-- Status: **in progress**
+- Status: **awaiting acceptance**
 - Started: 2026-12-31T04:16:00+01:00
 - Issue: n/a, seen in a product that took v0.13.0
 - Appetite: **sitting**

@@ -1,6 +1,6 @@
 # Packet 0010: the gallery's pictures are compared in CI
 
-- Status: **in progress**
+- Status: **awaiting acceptance**
 - Started: 2026-12-31T20:36:00+01:00
 - Issue: #84
 - Appetite: **sitting**
