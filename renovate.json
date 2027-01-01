@@ -1,16 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Updates follow the rules every project shares (docs/dependency-policy.md). Below them only what is this project's own.",
+  "description": "Updates follow the rules every project shares (docs/dependency-policy.md). The brand follows the rules this repository gives its products, in default.json.",
   "extends": [
     "local>SebiShepherd/kagami//renovate/dependency-policy",
-    "local>SebiShepherd/kagami//renovate/framework-pin"
-  ],
-  "packageRules": [
-    {
-      "description": "Our own brand: no stranger's release to wait out, and a pull request of its own, because it moves pictures.",
-      "matchDepNames": ["@wavingeye/brand"],
-      "groupName": "WavingEye brand",
-      "minimumReleaseAge": "0 days"
-    }
+    "local>SebiShepherd/kagami//renovate/framework-pin",
+    "local>SebiShepherd/wavingui"
   ]
 }
