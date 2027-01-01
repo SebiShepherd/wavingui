@@ -61,3 +61,10 @@ offered a product on v0.12.0 the older v0.9.4. The rest was asked first.
 - Level: high
 - Settled by: `docs/research/kit-updates.md`
 - Outcome: kept
+
+## Classification
+
+- settled, high: Does a new version of the kit or the brand wait before a product is offered it?
+- fact, high: What keeps an update of the kit or the brand from merging without a person?
+- fact, high: Is a product that is on the newest version left alone?
+- settled, high: Must a person look at a kit or brand update from 1.0 on before it merges, although small updates merge without a person in every project?
