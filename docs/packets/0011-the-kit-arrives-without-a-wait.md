@@ -1,6 +1,6 @@
 # Packet 0011: the kit arrives without a wait
 
-- Status: **in progress**
+- Status: **awaiting acceptance**
 - Started: 2027-01-01T10:10:00+01:00
 - Issue: n/a, seen in a rehearsal of the nightly update job
 - Appetite: **sitting**
@@ -8,7 +8,8 @@
 ## Brief
 
 - Objective: a product is offered the newest version of the kit and the brand in the next
-  run of the update job, and takes it only when somebody has looked at its pictures
+  run of the update job, and while it is below 1.0 takes it only when somebody has looked at
+  its pictures
 - Output: `default.json`, its words in `README.md`, `docs/research/kit-updates.md`
 - Tools: Renovate's documentation and its dry run, which writes nothing
 - Boundaries: no rule for any other package. The framework's shared rules stay as they
@@ -60,7 +61,19 @@ offered a product on v0.12.0 the older v0.9.4. The rest was asked first.
 - Kind: fact
 - Level: high
 - Settled by: `docs/research/kit-updates.md`
-- Outcome: kept
+- Outcome: changed
+
+### Must a person look at a kit or brand update from 1.0 on before it merges, although small updates merge without a person in every project?
+
+- Options: yes, always; only below 1.0, and then as the shared rules say
+- First choice: always
+- Answers: small updates merge without a person in every project, by the sponsor's decision of
+  2026-12-31, and a package held back from that is an exception he approves. None is
+  asked for here
+- Kind: settled
+- Level: high
+- Settled by: `docs/dependency-policy.md`, "Why"
+- Outcome: changed
 
 ## Classification
 
@@ -68,3 +81,9 @@ offered a product on v0.12.0 the older v0.9.4. The rest was asked first.
 - fact, high: What keeps an update of the kit or the brand from merging without a person?
 - fact, high: Is a product that is on the newest version left alone?
 - settled, high: Must a person look at a kit or brand update from 1.0 on before it merges, although small updates merge without a person in every project?
+
+## Done when
+
+- [x] gate: check-packet-done
+- [x] test: renovate-config-validator
+- [x] test: Renovate's dry run on made-up projects, in `docs/research/kit-updates.md`
