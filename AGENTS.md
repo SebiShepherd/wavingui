@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This repository works under kagami, a private framework whose rules are gates in
 CI. If a gate refuses, its message says how to settle it. Its messages call it

@@ -49,8 +49,8 @@ try {
 if (failed) {
   console.error(
     branch.startsWith('renovate/')
-      ? '\nAn update changes how the gallery looks. It is not merged by itself. To take it all the same, make a branch of your own with it and show the pictures there (CLAUDE.md).'
-      : '\nThe gallery looks different from main, and this branch does not show that as meant. A fault: repair it. Meant: draw the pictures, commit them and show them in the description (CLAUDE.md, "A changed component is shown before and after").',
+      ? '\nAn update changes how the gallery looks. It is not merged by itself. To take it all the same, make a branch of your own with it and show the pictures there (AGENTS.md).'
+      : '\nThe gallery looks different from main, and this branch does not show that as meant. A fault: repair it. Meant: draw the pictures, commit them and show them in the description (AGENTS.md, "A changed component is shown before and after").',
   );
   process.exit(1);
 }

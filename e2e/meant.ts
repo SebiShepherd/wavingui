@@ -11,7 +11,7 @@ interface Listed {
 
 /**
  * The views this branch changes on purpose: those in the `pictures.json` it
- * commits with its pictures, which the description then shows (CLAUDE.md, "A
+ * commits with its pictures, which the description then shows (AGENTS.md, "A
  * changed component is shown before and after"). Nothing else counts, so a
  * change nobody has looked at stays red, also beside one that is meant.
  *
