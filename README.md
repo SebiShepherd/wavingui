@@ -85,8 +85,10 @@ an exception in `package.json`, dated at most 31 days ahead:
 
 A new kit tag reaches the product as a Renovate pull request. `renovate.json`
 at the product's root extends this repository's `default.json`, which groups
-the kit with the brand and says nothing about any other dependency. A product with
-rules of its own names them first in `extends`:
+the kit with the brand and says nothing about any other dependency. Both are offered
+without a waiting time, and below 1.0 they never merge by themselves, because a version
+changes screens: somebody takes it with pictures. A product with rules of its own names
+them first in `extends`:
 
 ```json
 {

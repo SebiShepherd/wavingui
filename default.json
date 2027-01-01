@@ -3,8 +3,17 @@
   "description": "The WavingEye kit and brand move together: one pull request per release round.",
   "packageRules": [
     {
+      "description": "No wait: it is there for a stranger's release somebody broke into. `bump` leaves a product on the newest version alone; the lockfile names 0.1.0 for every version, so Renovate would offer it the one it has (docs/research/kit-updates.md).",
       "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"],
-      "groupName": "WavingEye kit"
+      "groupName": "WavingEye kit",
+      "minimumReleaseAge": "0 days",
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Below 1.0 nothing merges without a person, as the shared rules say. Said again here, because they look for `0.` and a tag begins with `v0.`.",
+      "matchDepNames": ["@wavingeye/ui", "@wavingeye/brand"],
+      "matchCurrentValue": "/^v?0\\./",
+      "automerge": false
     }
   ]
 }
