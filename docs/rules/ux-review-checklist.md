@@ -2,7 +2,7 @@
 
 > Carried over from Hikaru, where these rules were learned. Issue numbers such as #352 refer to `SebiShepherd/hikaru`; "the sponsor" is whoever owns the product applying the rule.
 
-The UX half of the evaluator pass (operating model in `CLAUDE.md`) judges
+The UX half of the evaluator pass (operating model in `AGENTS.md`) judges
 screenshots of every new or changed screen against this list. It exists because
 each entry is a defect class we actually shipped once: a generic "does it look
 good?" prompt missed all of them.

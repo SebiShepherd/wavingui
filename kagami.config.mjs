@@ -155,7 +155,7 @@ export default {
     },
   },
 
-  /** Nobody walks the gallery: a run compares and photographs it (CLAUDE.md). */
+  /** Nobody walks the gallery: a run compares and photographs it (AGENTS.md). */
   unwalked: {
     gallery: 'A page of samples: nobody has a task on it. People walk the products that use the kit.',
   },
